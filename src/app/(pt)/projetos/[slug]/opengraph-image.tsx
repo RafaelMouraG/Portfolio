@@ -18,5 +18,5 @@ export default async function Image({
   const { slug } = await params;
   const projeto = projetos.find((p) => p.slug === slug);
   if (!projeto) notFound();
-  return ogImage(projeto.titulo, projeto.resumo);
+  return ogImage(projeto.titulo, projeto.resumo, `${projeto.codigo} · ${projeto.escalaRotulo}`);
 }

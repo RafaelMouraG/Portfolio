@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Home } from "@/components/Home";
+import { lerLente, lerModo } from "@/lib/estado";
 
 export const metadata: Metadata = {
   alternates: {
@@ -8,10 +9,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Espelho em inglês da home pt, com a mesma razão para ler searchParams no
-// servidor: /en?area=dev chega com a lista já filtrada no HTML.
 export default async function HomeEn({ searchParams }: PageProps<"/en">) {
-  const { area } = await searchParams;
-  const filtro = area === "dados" || area === "dev" ? `?area=${area}` : "";
-  return <Home idioma="en" destinoIdioma={`/${filtro}`} />;
+  const params = await searchParams;
+  const modo = lerModo(params.modo);
+  const lente = lerLente(params.lente ?? params.area);
+  return <Home idioma="en" modoInicial={modo} lenteInicial={lente} />;
 }

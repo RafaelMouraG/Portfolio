@@ -1,81 +1,245 @@
-import type { Perfil } from './perfil'
+import type { Perfil } from "./perfil";
 
-// Versão em inglês de content/perfil.ts. Mesma estrutura, mesmo tom.
-// Ao editar um dos dois arquivos, edite o outro na sequência.
 export const perfilEn: Perfil = {
-  nome: 'Rafael Ganascini de Moura',
+  nome: "Rafael Ganascini de Moura",
+  nomeCurto: "Rafael Moura",
+  serial: "FU-01",
 
   posicionamento:
-    'Backend in Java and Python, grounded in data and computer vision',
+    "Software engineering, backend, and applied AI — from messy manual operations to production systems.",
 
   tese: {
-    forte: 'Backend and data.',
-    suave: 'Systems that stay up when a piece fails.',
+    forte: "From real problems to live software.",
+    suave: "Backend systems, integrations, and practical AI built for daily use.",
   },
 
-  disponibilidade: 'Intern at Business Tec · Software Engineering at PUC Minas',
+  origemLinha:
+    "I grew up on Fazenda Moura in western Bahia. Today I study Software Engineering at PUC Minas and build software that replaces messy manual work.",
 
-  cidade: 'Belo Horizonte',
-  idiomasResumo: 'PT native · EN advanced',
+  statusLinha: "Intern at Business Tec · PUC Minas",
+  focoVagas: "Open to Software Engineering & Forward Deployed Engineer roles",
+  cidade: "Belo Horizonte",
+  rota: "Western Bahia ↔ BH",
+  idiomasResumo: "PT native · EN working proficiency (B1 Pearson)",
 
-  sobreTitulo: 'I care more about measuring right than training more.',
+  estagioAtual: {
+    etiqueta: "Current role",
+    empresa: "Business Tec",
+    papel: "Java Software Engineering Intern · remote",
+    periodo: "Aug 2026 – Aug 2027",
+    resumo30s:
+      "Working on the company’s live Java portals: I documented Portal Useligas and now unify login and permissions across separate portals.",
+    detalhe3min:
+      "Day-to-day work inside an active legacy codebase (JSF, PrimeFaces, Hibernate, Tomcat), untangling workflows spread across separate portals and aligning access rules without disrupting existing operators.",
+    notaLossless:
+      "Also ramping up on Angular and TypeScript on the job. Legacy code teaches a discipline greenfield repos skip: before rewriting any screen, document the contract and lock down the auth boundary.",
+    entregas: [
+      "Technical documentation for Portal Useligas",
+      "Unified login & permissions across portals",
+      "Production Java web maintenance and features",
+    ],
+    stack: ["Java", "JSF", "PrimeFaces", "Hibernate", "Tomcat", "Angular"],
+  },
+
+  sobreTitulo: "I’d rather measure right than polish a vanity metric.",
   sobre: [
-    'I study Software Engineering at PUC Minas and intern at Business Tec, working with Java and PrimeFaces on both back and front ends.',
-    'Outside work, I keep going in backend with Java and Python: async messaging, API integrations and systems that tolerate failure. In data and computer vision, I prefer an honest number to a pretty one.',
+    "I come from western Bahia, where my family runs Fazenda Moura (soybeans), and I’m a junior Software Engineering student at PUC Minas in Belo Horizonte, graduating in December 2027.",
+    "I’m drawn to the messy edge where software meets operators, legacy systems, and noisy real-world data: gathering requirements from real clients, normalizing ugly bank statements, shipping fault-tolerant backends, and questioning any model whose accuracy looks too clean too early.",
   ],
 
   techsPrincipais: [
-    'Java',
-    'Spring Boot',
-    'Python',
-    'FastAPI',
-    'RabbitMQ',
-    'Redis',
-    'PostgreSQL',
-    'PyTorch',
-    'ONNX',
-    'Docker',
-    'k6',
+    {
+      grupo: "Backend & production",
+      itens: ["Java 21/25", "Spring Boot", "Hibernate", "Python", "FastAPI", "PostgreSQL", "MySQL", "Flyway"],
+    },
+    {
+      grupo: "Messaging, search & infra",
+      itens: ["RabbitMQ", "Redis", "OpenSearch", "Docker", "Caddy", "Testcontainers", "k6", "Linux"],
+    },
+    {
+      grupo: "Data, vision & geo",
+      itens: ["PyTorch", "ONNX", "Sentinel-2 / STAC", "GeoTIFF (COG)", "QGIS"],
+    },
+    {
+      grupo: "Clients & systems",
+      itens: ["Rust (GPUI)", "Flutter / SQLite", "JSF / PrimeFaces", "TypeScript (learning)"],
+    },
   ],
 
   links: {
-    github: 'https://github.com/RafaelMouraG',
-    linkedin: 'https://www.linkedin.com/in/rafael-ganascini-de-moura-719107271',
-    email: 'rafaelganascinidemoura@gmail.com',
+    github: "https://github.com/RafaelMouraG",
+    linkedin: "https://www.linkedin.com/in/rafael-ganascini-de-moura-719107271",
+    email: "rafaelganascinidemoura@gmail.com",
   },
 
-  // Na versão em inglês, o currículo em inglês é o principal.
   curriculos: [
-    { rotulo: 'Résumé · EN', href: '/cv-dev-en.pdf', principal: true },
-    { rotulo: 'Dev · PT-BR', href: '/cv-dev-ptbr.pdf', principal: false },
-    { rotulo: 'Data · PT-BR', href: '/cv-dados-ptbr.pdf', principal: false },
+    { rotulo: "Dev · EN", href: "/cv-dev-en.pdf", principal: true },
+    { rotulo: "Dev · PT-BR", href: "/cv-dev-ptbr.pdf", principal: false },
+    { rotulo: "Data · PT-BR", href: "/cv-dados-ptbr.pdf", principal: false },
   ],
 
   experiencia: [
-    { local: 'Business Tec', papel: 'intern, Java and PrimeFaces', periodo: 'now' },
-    { local: 'Hortifruti Santa Luzia', papel: 'backend for a real client, team of 6', periodo: 'project' },
-    { local: 'PUC Minas', papel: 'Software Engineering', periodo: '2024 to 2027' },
+    { local: "Business Tec", papel: "Java web intern, docs & unified auth", periodo: "Aug 2026 – now" },
+    { local: "Hortifruti Santa Luzia", papel: "backend & integrations · real client (team of 6)", periodo: "project" },
+    { local: "Ávila Lótus", papel: "1st real client · 26 functional requirements", periodo: "project" },
+    { local: "PUC Minas", papel: "B.Sc. in Software Engineering", periodo: "2024 – 2027" },
   ],
 
   reconhecimentos: [
     {
-      destaque: '3×',
-      titulo: 'Best project in class.',
-      descricao: 'Biblioo, Ávila Lótus and FeedbackFusion, in interdisciplinary coursework.',
+      destaque: "3×",
+      titulo: "Best project in cohort.",
+      descricao: "Biblioo, Ávila Lótus, and FeedbackFusion across PUC Minas interdisciplinary capstones.",
     },
   ],
 
-  outrosProjetos: [
+  complementares: [
     {
-      nome: 'Ávila Lótus',
+      nome: "FieldFlow",
+      categoria: "12 km · solo",
       descricao:
-        'Scheduling and anamnesis for a massage therapist. First real client, 26 functional requirements.',
-      link: 'https://avila-lotus.onrender.com/',
+        "Event-driven agricultural services marketplace (FastAPI, RabbitMQ, PostgreSQL, Flutter). Consumer idempotency via event_id and DLQ.",
+      href: "/en/projects/fieldflow",
+      interno: true,
+      etiqueta: "full case",
     },
     {
-      nome: 'FeedbackFusion',
-      descricao: 'Corporate feedback platform with gamification.',
-      link: '',
+      nome: "Graph library & music network",
+      categoria: "10 ms · data",
+      descricao:
+        "One abstract API over matrix and adjacency list, validated on 156,422 Spotify artists and 300,379 collaborations.",
+      href: "/en/projects/biblioteca-de-grafos",
+      interno: true,
+      etiqueta: "full case",
+    },
+    {
+      nome: "Software Experimentation Lab",
+      categoria: "0 · research",
+      descricao:
+        "Team of 3 (with Athos & Mateus): code review intensity vs. module coupling + DORA metrics, AI vs. manual coding, hypothesis tests, and pentesting (OWASP ZAP vs. Nuclei).",
+      href: "https://github.com/RafaelMouraG/Laboratorio-de-Experimentacao-de-Software",
+      etiqueta: "repo ↗",
+    },
+    {
+      nome: "Ávila Lótus",
+      categoria: "1 m · real client",
+      descricao:
+        "Scheduling, intake, and Gmail API billing for an independent massage therapist. 26 functional requirements · best project in cohort.",
+      href: "https://avila-lotus.onrender.com/",
+      etiqueta: "demo ↗",
+    },
+    {
+      nome: "Modeling skills",
+      categoria: "0 · tooling",
+      descricao:
+        "Custom agent skills (modelagem-requisitos and modelagem-caso-uso) producing FR/NFR/BR tables, traceability matrices, and PlantUML diagrams.",
+      etiqueta: "internal",
+    },
+    {
+      nome: "FeedbackFusion",
+      categoria: "1 m · team",
+      descricao:
+        "Corporate feedback platform with gamification · best project in cohort (PUC Minas).",
+      etiqueta: "awarded",
     },
   ],
-}
+
+  agora: {
+    atualizadoEm: "December 2026",
+    abertura:
+      "A short snapshot of what is actually moving right now — no endless backlog, just active threads.",
+    entradas: [
+      {
+        frente: "Internship",
+        escala: "1 m",
+        titulo: "Unifying login & permissions at Business Tec",
+        detalhe:
+          "Consolidating authentication and role access across Portal Useligas and scheduling portals in Java web (JSF, PrimeFaces, Hibernate, Tomcat), following the Useligas documentation pass.",
+      },
+      {
+        frente: "Research · 6th term",
+        escala: "0 · meta",
+        titulo: "Code review intensity vs. module coupling",
+        detalhe:
+          "Studying with Athos and Mateus (advised by Prof. Danilo Maia) whether stricter review intensity slows or shifts structural coupling growth across commit histories.",
+      },
+      {
+        frente: "Coursework",
+        escala: "786 km",
+        titulo: "Geoprocessing, Software Testing & Measurement",
+        detalhe:
+          "Wrapping up the term with argos-ndvi (Sentinel-2 L2A / STAC / COG) alongside Software Testing, Measurement & Experimentation, and Engineering Economics.",
+      },
+      {
+        frente: "Personal builds",
+        escala: "0 · craft",
+        titulo: "Rodagem, Enki, and llm-bench",
+        detalhe:
+          "Refining Rodagem’s offline-first sync workflow with supervised agents in Orca, polishing the native Rust/GPUI timer Enki, and locking down parameters for llm-bench’s official collection.",
+      },
+    ],
+    foraDoCodigo:
+      "Unwinding with Valorant or CS and listening to full progressive rock and grunge albums on dedicated headphones.",
+  },
+
+  colophon: {
+    abertura:
+      "Designed as a field instrument: restrained visuals inspired by Braun and Teenage Engineering Field, tuned for 30-second recruiter scans and deep technical inspection alike.",
+    arquitetura: [
+      {
+        item: "Stack",
+        detalhe: "Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4. No CMS, no database — all content is typed and versioned in src/content/.",
+      },
+      {
+        item: "Localization",
+        detalhe: "Real routes (/ and /en, /projetos/[slug] and /en/projects/[slug]) with dedicated root layouts, html lang, canonical URLs, and cross-linked hreflang.",
+      },
+      {
+        item: "Diagrams & experiments",
+        detalhe: "Thin-line SMIL/CSS SVGs (paused under prefers-reduced-motion) plus 3 deterministic browser micro-experiments with zero paid backend dependency.",
+      },
+      {
+        item: "Typography",
+        detalhe: "Funnel Display (headings & highlights) and Funnel Sans (UI & prose), paired with crisp Lucide icons.",
+      },
+      {
+        item: "Tactile audio",
+        detalhe: "Muted by default. When toggled in the top strip, synthesizes a tiny mechanical detent click via the Web Audio API — zero audio files.",
+      },
+    ],
+    agentesTitulo: "Agent transparency",
+    agentesTexto:
+      "I’m still early in my TypeScript/frontend curve — my home turf is Java and Python backend, data, and requirements engineering. This site was built and iterated with coding agents (inside Orca) from my own curation, real repositories, and strict verification of every published number. Nothing here is inflated or fabricated.",
+    enkiNota:
+      "Slot reserved for the real CSV/Wrapped snapshot exported directly from Enki (local SQLite). Rather than fabricating pomodoro counts, it stays visibly pending until the session export is attached.",
+    bandas: [
+      "Porcupine Tree",
+      "Dream Theater",
+      "Pearl Jam",
+      "Alice in Chains",
+      "Led Zeppelin",
+    ],
+    setup: [
+      {
+        nome: "LarpMachine",
+        papel: "Personal projects, ML training & Rust builds",
+        spec: "Ubuntu 26.04 · AMD RX 7800 XT · ROCm",
+      },
+      {
+        nome: "MacBook",
+        papel: "Internship & macOS builds (Enki / Metal)",
+        spec: "macOS · Java / Angular development",
+      },
+      {
+        nome: "Audio chain",
+        papel: "Deep work & long sessions",
+        spec: "TRN Black Pearl (DAC) → FiiO FT1",
+      },
+      {
+        nome: "Workflow",
+        papel: "Specification & orchestration",
+        spec: "Orca · Claude Code · custom requirements/use-case skills",
+      },
+    ],
+  },
+};

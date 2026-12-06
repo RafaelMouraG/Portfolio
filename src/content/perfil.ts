@@ -1,116 +1,312 @@
-// A mesma forma vale para os dois idiomas: perfil.ts (pt) e perfil.en.ts
-// declaram este tipo, e o compilador acusa se as estruturas divergirem.
+export type ItemComplementar = {
+  nome: string;
+  categoria: string;
+  descricao: string;
+  href?: string;
+  interno?: boolean;
+  etiqueta?: string;
+};
+
+export type EntradaAgora = {
+  frente: string;
+  titulo: string;
+  detalhe: string;
+  escala: string;
+};
+
 export type Perfil = {
-  nome: string
-  // Fonte dos metadados e da imagem OG. Na página, quem fala é a `tese`.
-  posicionamento: string
-  // Frase de abertura da coluna fixa: `forte` sai em tinta cheia e `suave`
-  // continua a frase em cinza, no mesmo corpo.
-  tese: { forte: string; suave: string }
-  // Linha de status embaixo da tese, com o ponto pulsante. Curta.
-  disponibilidade: string
-  cidade: string
-  idiomasResumo: string
-  // Bloco "Sobre": uma frase grande de título e parágrafos curtos embaixo.
-  sobreTitulo: string
-  sobre: string[]
-  // Etiquetas de stack do bloco "Sobre". REGRA: só entra o que aguenta
-  // sabatina em entrevista.
-  techsPrincipais: string[]
-  links: { github: string; linkedin: string; email: string }
-  curriculos: Array<{ rotulo: string; href: string; principal: boolean }>
-  // Linha do tempo curta: onde está + projetos com cliente real + formação.
-  // Sem datas inventadas: o período é "atual", "projeto" ou a conclusão.
-  experiencia: Array<{ local: string; papel: string; periodo: string }>
-  // Prêmios acadêmicos (Trabalhos Interdisciplinares). `destaque` é o número
-  // grande ao lado ("3×"). `pendente` marca o que ainda está em disputa e
-  // troca o número pelo ponto pulsante, para não vender o que não aconteceu.
+  nome: string;
+  nomeCurto: string;
+  serial: string;
+  posicionamento: string;
+  tese: { forte: string; suave: string };
+  origemLinha: string;
+  statusLinha: string;
+  focoVagas: string;
+  cidade: string;
+  rota: string;
+  idiomasResumo: string;
+  estagioAtual: {
+    etiqueta: string;
+    empresa: string;
+    papel: string;
+    periodo: string;
+    resumo30s: string;
+    detalhe3min: string;
+    notaLossless: string;
+    entregas: string[];
+    stack: string[];
+  };
+  sobreTitulo: string;
+  sobre: string[];
+  // Regra: só entra o que aguenta sabatina em entrevista.
+  techsPrincipais: Array<{ grupo: string; itens: string[] }>;
+  links: { github: string; linkedin: string; email: string };
+  curriculos: Array<{ rotulo: string; href: string; principal: boolean }>;
+  experiencia: Array<{ local: string; papel: string; periodo: string }>;
   reconhecimentos: Array<{
-    titulo: string
-    descricao: string
-    destaque?: string
-    pendente?: boolean
-  }>
-  outrosProjetos: Array<{ nome: string; descricao: string; link: string }>
-}
+    titulo: string;
+    descricao: string;
+    destaque: string;
+  }>;
+  complementares: ItemComplementar[];
+  agora: {
+    atualizadoEm: string;
+    abertura: string;
+    entradas: EntradaAgora[];
+    foraDoCodigo: string;
+  };
+  colophon: {
+    abertura: string;
+    arquitetura: Array<{ item: string; detalhe: string }>;
+    agentesTitulo: string;
+    agentesTexto: string;
+    enkiNota: string;
+    bandas: string[];
+    setup: Array<{ nome: string; papel: string; spec: string }>;
+  };
+};
 
 export const perfil: Perfil = {
-  nome: 'Rafael Ganascini de Moura',
+  nome: "Rafael Ganascini de Moura",
+  nomeCurto: "Rafael Moura",
+  serial: "FU-01",
 
   posicionamento:
-    'Backend em Java e Python, com base em dados e visão computacional',
+    "Engenharia de software, backend e IA aplicada — do processo manual com cliente real ao sistema em produção.",
 
   tese: {
-    forte: 'Backend e dados.',
-    suave: 'Sistemas que continuam de pé quando uma peça falha.',
+    forte: "Do problema real ao sistema no ar.",
+    suave: "Backend, integrações e IA feita para funcionar no dia a dia.",
   },
 
-  disponibilidade: 'Estagiário na Business Tec · Eng. de Software na PUC Minas',
+  origemLinha:
+    "Cresci na Fazenda Moura, no oeste da Bahia. Hoje estudo Engenharia de Software na PUC Minas e construo sistemas que resolvem trabalho manual de verdade.",
 
-  cidade: 'Belo Horizonte',
-  idiomasResumo: 'PT nativo · EN avançado',
+  statusLinha: "Estagiário na Business Tec · PUC Minas",
+  focoVagas: "Aberto a oportunidades em Desenvolvimento e Engenharia de Campo (FDE)",
+  cidade: "Belo Horizonte",
+  rota: "Oeste da BA ↔ BH",
+  idiomasResumo: "PT nativo · EN técnico (B1 Pearson)",
 
-  sobreTitulo: 'Gosto mais de medir certo do que de treinar mais.',
+  estagioAtual: {
+    etiqueta: "Trabalho atual",
+    empresa: "Business Tec",
+    papel: "Estagiário de Desenvolvimento Java · remoto",
+    periodo: "ago/2026 – ago/2027",
+    resumo30s:
+      "Atuo nos sistemas Java da empresa: escrevi a documentação do Portal Useligas e hoje unifico o login e as permissões entre diferentes portais.",
+    detalhe3min:
+      "Rotina de engenharia dentro de base legada real (JSF, PrimeFaces, Hibernate e Tomcat), mapeando fluxos que antes viviam espalhados entre portais e alinhando regras de acesso sem interromper quem já usa o sistema.",
+    notaLossless:
+      "Também venho evoluindo em Angular e TypeScript no estágio. Trabalhar com legado ensina disciplina que projeto verde não dá: antes de reescrever qualquer tela, documente o contrato e proteja a fronteira de autenticação.",
+    entregas: [
+      "Documentação técnica do Portal Useligas",
+      "Unificação de login e permissões entre portais",
+      "Manutenção e evolução Java web em produção",
+    ],
+    stack: ["Java", "JSF", "PrimeFaces", "Hibernate", "Tomcat", "Angular"],
+  },
+
+  sobreTitulo: "Prefiro medir certo a mostrar um número bonito.",
   sobre: [
-    'Estudo Engenharia de Software na PUC Minas e estagio na Business Tec, onde trabalho com Java e PrimeFaces no back e no front.',
-    'Fora do trabalho, sigo em backend com Java e Python: mensageria assíncrona, integrações com APIs e sistemas que aguentam falha. Em dados e visão computacional, prefiro um número honesto a um número bonito.',
+    "Sou do oeste da Bahia, onde minha família toca a Fazenda Moura (soja), e hoje curso o 6º período de Engenharia de Software na PUC Minas, em Belo Horizonte (formatura prevista para dezembro de 2027).",
+    "Gosto de ficar na fronteira onde o software encosta em gente, operação e dado imperfeito: conversar com o cliente, ler extrato bancário inconsistente, sustentar sistema legado, desenhar backend que aguenta falha e desconfiar de modelo de IA que pontua alto demais cedo demais.",
   ],
 
   techsPrincipais: [
-    'Java',
-    'Spring Boot',
-    'Python',
-    'FastAPI',
-    'RabbitMQ',
-    'Redis',
-    'PostgreSQL',
-    'PyTorch',
-    'ONNX',
-    'Docker',
-    'k6',
+    {
+      grupo: "Backend & produção",
+      itens: ["Java 21/25", "Spring Boot", "Hibernate", "Python", "FastAPI", "PostgreSQL", "MySQL", "Flyway"],
+    },
+    {
+      grupo: "Mensageria, busca & infra",
+      itens: ["RabbitMQ", "Redis", "OpenSearch", "Docker", "Caddy", "Testcontainers", "k6", "Linux"],
+    },
+    {
+      grupo: "Dados, visão & geo",
+      itens: ["PyTorch", "ONNX", "Sentinel-2 / STAC", "GeoTIFF (COG)", "QGIS"],
+    },
+    {
+      grupo: "Clientes & sistemas",
+      itens: ["Rust (GPUI)", "Flutter / SQLite", "JSF / PrimeFaces", "TypeScript (em evolução)"],
+    },
   ],
 
   links: {
-    github: 'https://github.com/RafaelMouraG',
-    linkedin: 'https://www.linkedin.com/in/rafael-ganascini-de-moura-719107271',
-    email: 'rafaelganascinidemoura@gmail.com',
+    github: "https://github.com/RafaelMouraG",
+    linkedin: "https://www.linkedin.com/in/rafael-ganascini-de-moura-719107271",
+    email: "rafaelganascinidemoura@gmail.com",
   },
 
-  // Três versões do currículo, todas em public/ com exatamente esses nomes.
-  // A principal é o link "Currículo" da coluna fixa; o contato lista as três.
   curriculos: [
-    { rotulo: 'Dev · PT-BR', href: '/cv-dev-ptbr.pdf', principal: true },
-    { rotulo: 'Dev · EN', href: '/cv-dev-en.pdf', principal: false },
-    { rotulo: 'Dados · PT-BR', href: '/cv-dados-ptbr.pdf', principal: false },
+    { rotulo: "Dev · PT-BR", href: "/cv-dev-ptbr.pdf", principal: true },
+    { rotulo: "Dev · EN", href: "/cv-dev-en.pdf", principal: false },
+    { rotulo: "Dados · PT-BR", href: "/cv-dados-ptbr.pdf", principal: false },
   ],
 
   experiencia: [
-    { local: 'Business Tec', papel: 'estagiário, Java e PrimeFaces', periodo: 'atual' },
-    { local: 'Hortifruti Santa Luzia', papel: 'backend com cliente real, equipe de 6', periodo: 'projeto' },
-    { local: 'PUC Minas', papel: 'Engenharia de Software', periodo: '2024 a 2027' },
+    { local: "Business Tec", papel: "estágio em Java web, doc e unificação de acesso", periodo: "ago/2026 – atual" },
+    { local: "Hortifruti Santa Luzia", papel: "backend e integrações · cliente real (equipe de 6)", periodo: "projeto" },
+    { local: "Ávila Lótus", papel: "1º cliente real · 26 requisitos funcionais", periodo: "projeto" },
+    { local: "PUC Minas", papel: "Bacharelado em Engenharia de Software", periodo: "2024 – 2027" },
   ],
 
   reconhecimentos: [
     {
-      destaque: '3×',
-      titulo: 'Melhor trabalho da turma.',
-      descricao: 'Biblioo, Ávila Lótus e FeedbackFusion, nos Trabalhos Interdisciplinares.',
+      destaque: "3×",
+      titulo: "Melhor trabalho da turma.",
+      descricao: "Biblioo, Ávila Lótus e FeedbackFusion nos Trabalhos Interdisciplinares da PUC Minas.",
     },
   ],
 
-  // Lista compacta no fim do bloco "Sobre". Só nome, uma linha e link.
-  // Sem card, sem página de case.
-  outrosProjetos: [
+  complementares: [
     {
-      nome: 'Ávila Lótus',
+      nome: "FieldFlow",
+      categoria: "12 km · solo",
       descricao:
-        'Agendamento e anamnese para uma massoterapeuta. Primeiro cliente real, 26 requisitos funcionais.',
-      link: 'https://avila-lotus.onrender.com/', // CONFERIR se ainda responde
+        "Marketplace rural orientado a eventos (FastAPI, RabbitMQ, PostgreSQL, Flutter). Idempotência por event_id e DLQ.",
+      href: "/projetos/fieldflow",
+      interno: true,
+      etiqueta: "case completo",
     },
     {
-      nome: 'FeedbackFusion',
-      descricao: 'Plataforma corporativa de feedback com gamificação.',
-      link: '', // PREENCHER ou remover o item; enquanto vazio, aparece sem link
+      nome: "Biblioteca de grafos & rede musical",
+      categoria: "10 ms · dados",
+      descricao:
+        "Uma API abstrata sobre matriz e lista de adjacência, testada em 156.422 artistas e 300.379 colaborações do Spotify.",
+      href: "/projetos/biblioteca-de-grafos",
+      interno: true,
+      etiqueta: "case completo",
+    },
+    {
+      nome: "Lab. de Experimentação de Software",
+      categoria: "0 · pesquisa",
+      descricao:
+        "Em trio (com Athos e Mateus): pesquisa de intensidade de code review × acoplamento + métricas DORA, IA vs. manual, testes de hipótese e pentest (OWASP ZAP × Nuclei).",
+      href: "https://github.com/RafaelMouraG/Laboratorio-de-Experimentacao-de-Software",
+      etiqueta: "repo ↗",
+    },
+    {
+      nome: "Ávila Lótus",
+      categoria: "1 m · cliente real",
+      descricao:
+        "Agendamento, anamnese e cobrança com Gmail API para massoterapeuta. 26 requisitos funcionais · melhor trabalho da turma.",
+      href: "https://avila-lotus.onrender.com/",
+      etiqueta: "demo ↗",
+    },
+    {
+      nome: "Skills de modelagem",
+      categoria: "0 · tooling",
+      descricao:
+        "Skills autorais modelagem-requisitos e modelagem-caso-uso (RF/RNF/RN, rastreabilidade e UML/PlantUML) usadas com agentes.",
+      etiqueta: "uso interno",
+    },
+    {
+      nome: "FeedbackFusion",
+      categoria: "1 m · equipe",
+      descricao:
+        "Plataforma corporativa de feedback com gamificação · melhor trabalho da turma (TI PUC Minas).",
+      etiqueta: "premiado",
     },
   ],
-}
+
+  agora: {
+    atualizadoEm: "dezembro de 2026",
+    abertura:
+      "Um registro curto do que está rodando hoje — sem backlog infinito, só as frentes realmente ativas.",
+    entradas: [
+      {
+        frente: "Estágio",
+        escala: "1 m",
+        titulo: "Unificação de login e permissões na Business Tec",
+        detalhe:
+          "Consolidando autenticação e controle de acesso entre o Portal Useligas e os portais de programação em Java web (JSF, PrimeFaces, Hibernate, Tomcat), depois de fechar a documentação do Useligas.",
+      },
+      {
+        frente: "Pesquisa · 6º período",
+        escala: "0 · meta",
+        titulo: "Code review × acoplamento entre módulos",
+        detalhe:
+          "Investigando com Athos e Mateus (orientação do prof. Danilo Maia) se revisões de código mais intensas desaceleram ou deslocam o crescimento de acoplamento ao longo do histórico.",
+      },
+      {
+        frente: "Faculdade",
+        escala: "786 km",
+        titulo: "Geoprocessamento, Teste de Software e Medição",
+        detalhe:
+          "Fechando o semestre com a entrega do argos-ndvi (Sentinel-2 L2A / STAC / COG) e disciplinas de Teste de Software, Medição e Experimentação e Engenharia Econômica.",
+      },
+      {
+        frente: "Construção pessoal",
+        escala: "0 · craft",
+        titulo: "Rodagem, Enki e llm-bench",
+        detalhe:
+          "Evoluindo o fluxo offline-first do Rodagem com agentes supervisionados no Orca, refinando o timer nativo Enki em Rust/GPUI e calibrando os parâmetros da coleta oficial do llm-bench.",
+      },
+    ],
+    foraDoCodigo:
+      "Fechando o dia com Valorant ou CS e ouvindo álbuns inteiros de rock progressivo e grunge no fone aberto.",
+  },
+
+  colophon: {
+    abertura:
+      "Este portfólio foi pensado como um instrumento de campo: visual contido inspirado em Braun e Teenage Engineering Field, foco em leitura rápida para recrutadores e profundidade real para quem quer auditar decisões.",
+    arquitetura: [
+      {
+        item: "Stack",
+        detalhe: "Next.js 16 (App Router), React 19, TypeScript e Tailwind CSS v4. Sem CMS e sem banco — o conteúdo vive versionado em src/content/.",
+      },
+      {
+        item: "Idiomas",
+        detalhe: "Rotas reais (/ e /en, /projetos/[slug] e /en/projects/[slug]) com layouts próprios, html lang, canonical e hreflang cruzado.",
+      },
+      {
+        item: "Diagramas & experimentos",
+        detalhe: "SVGs em traço fino animados com SMIL/CSS (pausados em prefers-reduced-motion) e 3 micro-experimentos determinísticos sem backend pago.",
+      },
+      {
+        item: "Tipografia",
+        detalhe: "Funnel Display (títulos e destaques) e Funnel Sans (interface e leitura), com ícones finos do Lucide.",
+      },
+      {
+        item: "Som tátil",
+        detalhe: "Desligado por padrão. Quando ativado no topo, sintetiza um clique curto via Web Audio API — zero arquivos externos.",
+      },
+    ],
+    agentesTitulo: "Transparência sobre agentes",
+    agentesTexto:
+      "Eu me considero iniciante em TypeScript/frontend — meu chão é backend em Java e Python, dados e engenharia de requisitos. Este site foi construído e iterado com auxílio de agentes de programação (no fluxo do Orca), partindo da minha curadoria, dos meus repositórios reais e de revisão crítica de cada métrica publicada. Nenhum número aqui foi inflado ou inventado.",
+    enkiNota:
+      "Espaço reservado para o snapshot CSV/Wrapped exportado diretamente do Enki (SQLite local). Em vez de inventar uma contagem falsa de pomodoros, o bloco fica marcado como pendente até plugar o export real da sessão.",
+    bandas: [
+      "Porcupine Tree",
+      "Dream Theater",
+      "Pearl Jam",
+      "Alice in Chains",
+      "Led Zeppelin",
+    ],
+    setup: [
+      {
+        nome: "LarpMachine",
+        papel: "Projetos pessoais, treino ML e builds Rust",
+        spec: "Ubuntu 26.04 · AMD RX 7800 XT · ROCm",
+      },
+      {
+        nome: "MacBook",
+        papel: "Estágio e testes macOS (Enki / Metal)",
+        spec: "macOS · desenvolvimento Java / Angular",
+      },
+      {
+        nome: "Cadeia de áudio",
+        papel: "Foco e escuta longa",
+        spec: "TRN Black Pearl (DAC) → FiiO FT1",
+      },
+      {
+        nome: "Fluxo de trabalho",
+        papel: "Especificação e orquestração",
+        spec: "Orca · Claude Code · skills autorais de requisitos/casos de uso",
+      },
+    ],
+  },
+};

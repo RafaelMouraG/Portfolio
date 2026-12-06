@@ -1,151 +1,347 @@
 @import "tailwindcss";
 
 /*
- * Paleta "névoa": cinza frio claro, painéis quase brancos, tinta quase preta
- * e um único laranja. O laranja é reservado ao que está vivo: partículas dos
- * diagramas, o ponto de status, a métrica corrigida e o foco. Nada de
- * decoração em laranja.
- *
- * O tema segue o sistema: claro por padrão, escuro sob prefers-color-scheme.
- * Os componentes consomem só os tokens, então nenhum precisa de `dark:`.
- *
- * ink-2 é o cinza de TEXTO (acima de 4,5:1 sobre bg e panel). ink-3 só leva
- * texto grande (a segunda metade da tese) ou decoração.
+ * Paleta Magnesium Field Day (padrão) + Night Ops (toggle manual DAY/NIGHT).
+ * Chassi claro quente (#eae6dc / #f7f5ef) emoldurando visores escuros
+ * verde-obsidiana (#111916) para alto contraste nos laboratórios interativos.
+ * Tipografia limpa: Funnel Display (títulos/destaques) + Funnel Sans (UI e leitura).
  */
 :root {
   color-scheme: light;
 
-  --bg: #eeefec;
-  --panel: #f8f8f6;
-  --ink: #17181a;
-  --ink-2: #5b5e63;
-  --ink-3: #86898e;
-  --line: #dcddd9;
-  --accent: #d9481e;
+  --bg: #eae6dc;
+  --surface: #f7f5ef;
+  --surface-hi: #fcfbf8;
+  --recess: #ded9cc;
+  --ink: #171e1a;
+  --ink-2: #434d47;
+  --ink-3: #6c7670;
+  --line: #cfc9ba;
+  --line-strong: #aba494;
+
+  --accent: #c8421b;
+  --accent-soft: color-mix(in srgb, #c8421b 10%, transparent);
+  --ok: #1b6e49;
+  --ok-soft: color-mix(in srgb, #1b6e49 10%, transparent);
+  --warn: #9a6010;
+  --warn-soft: color-mix(in srgb, #9a6010 12%, transparent);
+
+  /* Visores escuros embutidos (OLED verde-obsidiana) */
+  --screen: #111916;
+  --screen-2: #18241f;
+  --screen-line: #283a32;
+  --screen-ink: #eaf4ee;
+  --screen-muted: #97b2a4;
+  --screen-sig: #6cf0a0;
+  --screen-amber: #f4b84c;
+  --screen-hot: #ff6b4a;
+
+  --shadow-plate:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 2px 6px rgba(22, 29, 25, 0.045),
+    0 14px 30px -20px rgba(22, 29, 25, 0.12);
+  --shadow-recess:
+    0 1px 2px rgba(22, 29, 25, 0.1) inset,
+    0 1px 0 rgba(255, 255, 255, 0.5);
+  --shadow-key:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 1px 2px rgba(22, 29, 25, 0.1);
+  --shadow-screen:
+    0 2px 10px rgba(0, 0, 0, 0.3) inset,
+    0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+:root[data-theme="night"] {
+  color-scheme: dark;
 
-    --bg: #0f1011;
-    --panel: #17181a;
-    --ink: #ecede9;
-    --ink-2: #a3a6ab;
-    --ink-3: #6c6f75;
-    --line: #26282b;
-    --accent: #ff7447;
-  }
+  --bg: #0d1210;
+  --surface: #141c18;
+  --surface-hi: #1b2520;
+  --recess: #0b100e;
+  --ink: #eaf0eb;
+  --ink-2: #a9b8af;
+  --ink-3: #78897f;
+  --line: #24312b;
+  --line-strong: #394b42;
+
+  --accent: #ff6f45;
+  --accent-soft: color-mix(in srgb, #ff6f45 14%, transparent);
+  --ok: #5be896;
+  --ok-soft: color-mix(in srgb, #5be896 14%, transparent);
+  --warn: #f4b84c;
+  --warn-soft: color-mix(in srgb, #f4b84c 14%, transparent);
+
+  --screen: #090e0c;
+  --screen-2: #101915;
+  --screen-line: #21322a;
+  --screen-ink: #eaf5ee;
+  --screen-muted: #8ea99b;
+  --screen-sig: #63f09c;
+  --screen-amber: #f4b84c;
+  --screen-hot: #ff6e4d;
+
+  --shadow-plate:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 28px -18px rgba(0, 0, 0, 0.65);
+  --shadow-recess:
+    0 1px 3px rgba(0, 0, 0, 0.5) inset,
+    0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-key:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-screen:
+    0 2px 12px rgba(0, 0, 0, 0.6) inset,
+    0 0 0 1px rgba(99, 240, 156, 0.05);
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-surface-hi: var(--surface-hi);
+  --color-recess: var(--recess);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-screen: var(--screen);
+  --color-screen-2: var(--screen-2);
+  --color-screen-line: var(--screen-line);
+  --color-screen-ink: var(--screen-ink);
+  --color-screen-muted: var(--screen-muted);
+  --color-screen-sig: var(--screen-sig);
+  --color-screen-amber: var(--screen-amber);
+  --color-screen-hot: var(--screen-hot);
 
   --font-display: var(--font-funnel-display);
   --font-sans: var(--font-funnel-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-funnel-sans), "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  --font-mono: var(--font-funnel-sans);
 }
 
 html {
-  scrollbar-color: var(--line) var(--bg);
+  scrollbar-color: var(--line-strong) var(--bg);
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-funnel-sans), "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 180ms ease;
+}
+
+/* Superfícies táteis limpas */
+.plate {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-plate);
+}
+
+.recess-well {
+  background: var(--recess);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-recess);
+}
+
+.detent-ativo {
+  background: var(--surface-hi);
+  color: var(--ink);
+  box-shadow: var(--shadow-key);
+}
+
+.key-cap {
+  background: var(--surface-hi);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-key);
+  transition: transform 80ms ease, border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.key-cap:hover {
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.key-cap:active {
+  transform: translateY(1px);
+}
+
+/* Visor escuro limpo (sem scanlines pesadas) */
+.oled-screen {
+  background-color: var(--screen);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--screen-sig) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--screen-sig) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-screen);
+  color: var(--screen-ink);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 ::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 60;
+  padding: 8px 14px;
   background: var(--ink);
   color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 12px;
 }
 
-/* Ponto de status com halo que se expande: o único pulso fora dos diagramas. */
-.pulso {
-  position: relative;
+/* Sliders táteis */
+input[type="range"].field-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
 }
-.pulso::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
+input[type="range"].field-range::-webkit-slider-runnable-track {
+  height: 4px;
   border-radius: 9999px;
-  border: 1px solid var(--accent);
-  opacity: 0;
-  animation: halo 2.4s ease-out infinite;
+  background: var(--screen-line);
 }
-@keyframes halo {
-  0% {
-    transform: scale(0.4);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.4);
-    opacity: 0;
-  }
+input[type="range"].field-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--screen-hot);
+  border: 1.5px solid var(--screen-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  margin-top: -8px;
+}
+input[type="range"].field-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--screen-line);
+}
+input[type="range"].field-range::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--screen-hot);
+  border: 1.5px solid var(--screen-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- diagramas vivos ---------- */
+input[type="range"].field-range-light {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].field-range-light::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--line-strong);
+}
+input[type="range"].field-range-light::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 1.5px solid var(--surface-hi);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  margin-top: -8px;
+}
+input[type="range"].field-range-light::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--line-strong);
+}
+input[type="range"].field-range-light::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 1.5px solid var(--surface-hi);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- diagramas vivos (sobre tela OLED escura) ---------- */
 .d-line {
-  stroke: var(--ink);
+  stroke: var(--screen-ink);
   stroke-width: 1.4;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .d-soft {
-  stroke: var(--ink-3);
-  stroke-width: 1.2;
+  stroke: color-mix(in srgb, var(--screen-muted) 60%, transparent);
+  stroke-width: 1.15;
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.d-fill-soft {
+  fill: color-mix(in srgb, var(--screen-sig) 8%, transparent);
 }
 .d-dot {
-  fill: var(--ink);
+  fill: var(--screen-sig);
 }
 .d-acc {
-  fill: var(--accent);
+  fill: var(--screen-hot);
 }
 .d-acc-line {
-  stroke: var(--accent);
-  stroke-width: 1.6;
+  stroke: var(--screen-hot);
+  stroke-width: 1.65;
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .d-lbl {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 10px;
-  fill: var(--ink-2);
-  letter-spacing: 0.02em;
+  font-family: var(--font-funnel-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--screen-muted);
 }
 .d-lbl-acc {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 10px;
-  fill: var(--accent);
+  font-family: var(--font-funnel-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--screen-amber);
 }
 
-/* Conciliação: cada curva se desenha e o lançamento correspondente acende. */
 .d-match {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: desenha 6s cubic-bezier(0.5, 0, 0.2, 1) infinite;
 }
 .d-hit {
-  fill: var(--ink-3);
+  fill: var(--screen-muted);
   animation: acende 6s ease infinite;
 }
 .d-orfao {
@@ -169,15 +365,15 @@ html {
 @keyframes acende {
   0%,
   14% {
-    fill: var(--ink-3);
+    fill: var(--screen-muted);
   }
   20%,
   80% {
-    fill: var(--accent);
+    fill: var(--screen-sig);
   }
   92%,
   100% {
-    fill: var(--ink-3);
+    fill: var(--screen-muted);
   }
 }
 @keyframes orfao {
@@ -187,7 +383,7 @@ html {
   }
   25%,
   80% {
-    opacity: 0.55;
+    opacity: 0.65;
   }
   92%,
   100% {
@@ -195,12 +391,11 @@ html {
   }
 }
 
-/* Grafos: o pulso atravessa as arestas da ponte. */
 .d-ponte {
-  stroke: var(--accent);
+  stroke: var(--screen-sig);
   stroke-width: 1.4;
   stroke-dasharray: 3 7;
-  animation: flui 1.2s linear infinite;
+  animation: flui 1.3s linear infinite;
 }
 @keyframes flui {
   to {
@@ -208,18 +403,60 @@ html {
   }
 }
 
-/*
- * Sob movimento reduzido, as animações CSS param num quadro que ainda conta a
- * história (curvas desenhadas, lançamentos acesos). As animações SMIL dos
- * diagramas são pausadas pelo próprio DiagramaVivo.
- */
+.d-anel {
+  stroke: var(--screen-sig);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: anel 8s linear infinite;
+}
+@keyframes anel {
+  0% {
+    stroke-dashoffset: 290;
+  }
+  82% {
+    stroke-dashoffset: 48;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 290;
+  }
+}
+
+.d-scl {
+  animation: scl 4.8s ease-in-out infinite;
+}
+@keyframes scl {
+  0%,
+  18% {
+    opacity: 0.2;
+  }
+  42%,
+  72% {
+    opacity: 0.9;
+  }
+  95%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .pulso::after,
-  .d-ponte {
+  .d-ponte,
+  .d-scl,
+  .d-anel {
     animation: none;
+  }
+  .d-anel {
+    stroke-dashoffset: 92;
+  }
+  .d-scl {
+    opacity: 0.72;
   }
   .d-match {
     animation: none;
@@ -227,10 +464,10 @@ html {
   }
   .d-hit {
     animation: none;
-    fill: var(--accent);
+    fill: var(--screen-sig);
   }
   .d-orfao {
     animation: none;
-    opacity: 0.55;
+    opacity: 0.6;
   }
 }

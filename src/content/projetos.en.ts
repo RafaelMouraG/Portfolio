@@ -1,179 +1,506 @@
-import type { Projeto } from './projetos'
+import type { Projeto } from "./projetos";
 
-// Versão em inglês de content/projetos.ts. Mesmos slugs, mesma ordem —
-// lib/i18n.ts confere isso no build. Ao editar um case lá, edite aqui também.
 export const projetosEn: Projeto[] = [
   {
-    slug: 'atlasleaf',
-    titulo: 'AtlasLeaf',
-    linha:
-      'A soybean leaf disease classifier. I rebuilt the evaluation by camera to measure what actually generalizes.',
-    contexto: 'solo',
-    metrica: { valor: '74.6%', antes: '98.5%', rotulo: 'on cameras never seen' },
-    legenda: 'below the threshold, the model abstains',
-    resumo:
-      'A classifier for seven soybean leaf diseases that knows when it does not know: below the confidence threshold, the case is deferred to human review.',
-    areas: ['dados'],
-    stack: ['Python', 'PyTorch', 'EfficientNet-V2-S', 'ONNX', 'Streamlit'],
+    slug: "hortifruti-santa-luzia",
+    codigo: "01",
+    titulo: "Hortifruti Santa Luzia",
+    nomeCurto: "Hortifruti SL",
+    escala: "1m",
+    escalaRotulo: "1 m · real client",
+    local: "bh",
     destaque: true,
-    links: {
-      repo: 'https://github.com/RafaelMouraG/AtlasLeaf',
-    },
-    case: {
-      problema:
-        'Identifying soybean leaf disease from a photo looks like a solved image-classification problem. It is not. The real challenge showed up in evaluation: the model scored 98.5% accuracy on validation and fell apart on any image that did not come from the original dataset.',
-      abordagem:
-        'Transfer learning with EfficientNet-V2-S on the ASDID field dataset, export to ONNX to decouple training from inference, and a confidence-based rejection layer in front of the prediction. The Streamlit interface takes a photo, queries the model, and shows both the predicted class and how much it can be trusted.',
-      decisoes:
-        'The decision that defined the project was redoing the evaluation protocol with a camera-based split, training on one set of cameras and testing on another. The honest number dropped from 98.5% to 74.6% balanced accuracy on unseen cameras, and it became clear that the previous model was learning the signature of the equipment and the source, not the lesion. The second decision was letting the model abstain: in agronomic diagnosis, a wrong prediction with high confidence costs more than an "I don\'t know". Surveying datasets also surfaced a concrete taxonomic risk, since the "cercospora" label groups Cercospora kikuchii and Cercospora sojina in several sources, even though they are distinct diseases.',
-      resultado:
-        '74.6% balanced accuracy on unseen cameras, with abstention on low-confidence cases. The lesson I take away predates the model: define the domain split before training anything. I spent weeks optimizing against a metric that did not measure generalization, and no architecture tweak would have fixed that.',
-    },
-  },
-  {
-    slug: 'biblioo',
-    titulo: 'Biblioo',
+    status: "shipped to client",
+    contexto: "team of 6 · real client",
+    papel: "Backend: communication layer, PDF statement parser, and banking, tax, and WhatsApp integrations.",
+    fronteiras: ["Sicoob & BB PDFs", "mTLS certificate", "Focus NFe", "WhatsApp Business"],
     linha:
-      'A social reading network. I owned users, async notifications, the AI assistant and load testing.',
-    contexto: 'team of 6',
-    metrica: { valor: '71', rotulo: 'k6 load tests' },
-    legenda: 'persist before fanning out: if the queue drops, nothing is lost',
+      "Invoicing, bank reconciliation, and tax notes for a real produce distributor — from kick-off to staff training.",
     resumo:
-      'A social reading network with web, mobile, and API on a production stack. I worked on the backend: user module, asynchronous notifications, AI assistant, and performance testing.',
-    areas: ['dev'],
-    papel:
-      'Team of six. Backend: user module, asynchronous notifications, AI assistant, and performance testing. Best in class.',
+      "Financial automation and operations system for a real produce store, replacing manual spreadsheets with PDF bank statement parsing, mTLS banking API integration, tax invoice issuance, and a WhatsApp chatbot.",
+    legenda: "two different bank statements normalized into one internal format",
+    metrica: {
+      valor: "4h → 15min",
+      rotulo: "weekly reconciliation · billing 2h → 10min/day",
+    },
     stack: [
-      'Java 25',
-      'Spring Boot 4',
-      'RabbitMQ',
-      'Redis',
-      'OpenSearch',
-      'MySQL',
-      'FCM',
-      'k6',
-      'Cloud Run',
+      "Java 21",
+      "Spring Boot 4",
+      "MySQL",
+      "Apache PDFBox",
+      "Sicoob API",
+      "Focus NFe",
+      "WhatsApp API",
+      "Railway",
     ],
-    destaque: true,
     links: {
-      repo: 'https://github.com/RafaelMouraG/biblioo',
-      demo: 'https://biblioo-rust.vercel.app/',
+      repo: "https://github.com/marcosffp/hortifruti",
+      demo: "https://www.hortifrutisl.zone.id/",
     },
-    case: {
-      problema:
-        'A social reading network needs more backend than it seems: identity with social login, a graph of who follows whom, search, notifications that cannot go missing and, in the product vision, an assistant that answers and performs actions inside the platform. My front covered four of those — users, notifications, the AI assistant, and the performance of the whole — and each carried a different kind of risk.',
-      abordagem:
-        'The user module shipped complete: JWT authentication with sign-up, login, refresh, and logout, social login with Google OAuth on top of Spring Security, a follow system, and integrations with OpenSearch, for search, and Cloudinary, for images. Notifications persist first and only then fan out, with a RabbitMQ topic exchange delivering the same event via SSE on the web and FCM on mobile without the producer knowing who is listening. The AI assistant follows the same hexagonal architecture as the rest of the modular monolith: function calling to perform platform actions from natural language, rate limiting, conversation history persisted in Redis, and anti-hallucination guardrails.',
-      decisoes:
-        'In notifications, the persist-then-publish order was deliberate: it guarantees the notification exists in the database even if the entire fanout fails, turning redelivery into a reprocessing problem rather than a loss problem. In the assistant, the equivalent decision was limiting what it can claim to what it can execute: every action goes through typed function calling, and whatever the model cannot reach through a tool it does not promise — the cheap guardrail that cuts the most expensive hallucination, inventing a platform state. I also replaced cached JPA entities with DTOs after tracing a Redis serialization bug caused by lazy loading, a fix that became a rule for the rest of the project. And the k6 suite, with 71 tests across eight domains under load, spike, and stress profiles, did not stop at measuring: with Prometheus and Grafana pointing at where it hurt, the results went back into the code as optimizations.',
-      resultado:
-        'System live on Cloud Run, with the web app on Vercel and an offline-first Flutter app. What I would do differently is run load tests during development rather than at the end: the bottlenecks the suite revealed would have changed modeling decisions had I known about them earlier. I joined as the least experienced member of a team of six and left owning three subsystems and the performance suite — it was my closest contact with real architectural decision-making.',
-    },
-  },
-  {
-    slug: 'hortifruti-santa-luzia',
-    titulo: 'Hortifruti Santa Luzia',
-    linha:
-      'Boletos, bank reconciliation and e-invoices for a real produce store, from kick-off to training.',
-    contexto: 'real client',
-    metrica: { valor: '2h → 10min', rotulo: 'per day generating boletos' },
-    legenda: 'statements from two banks, one format',
-    resumo:
-      'Management system for a real fresh-produce retailer, with WhatsApp customer service, payment slips, bank reconciliation, and invoice issuance. Backend and integrations.',
-    areas: ['dev'],
-    papel: 'Team of six, real client. Backend: communication layer and external integrations.',
-    stack: ['Java 21', 'Spring Boot 4', 'MySQL', 'Apache PDFBox', 'Sicoob API', 'Focus NFe', 'Railway'],
-    destaque: true,
     capturas: [
       {
-        src: '/hortifruti-banner.png',
-        alt: 'Hortifruti Santa Luzia brand',
+        src: "/hortifruti-banner.png",
+        alt: "Hortifruti Santa Luzia brand banner",
         largura: 1600,
         altura: 400,
       },
     ],
-    links: {
-      repo: 'https://github.com/marcosffp/hortifruti',
-      demo: 'https://www.hortifrutisl.zone.id/',
-    },
     case: {
-      problema:
-        'The client did by hand what the system needed to automate: generating payment slips (boletos), checking bank statements against received payments, and issuing invoices. Bank reconciliation was the most expensive part, because statements arrive as PDFs and every bank lays out its own differently.',
-      abordagem:
-        'Extraction and categorization of transactions straight from the statement PDF, with a parser that normalizes Sicoob and Banco do Brasil into a single internal format instead of duplicating the reconciliation logic per institution. Around that, integration with the bank API via mTLS with a digital certificate, invoice issuance through Focus NFe, and a WhatsApp Business chatbot through which customers request and receive slips, invoices, and order status, plus email notifications.',
-      decisoes:
-        'Choosing to normalize at the entry point, rather than scattering per-bank conditionals through the domain, is what kept the code sustainable when the second institution came in. Bank integration with digital certificates leaves little room for error and has scarce documentation, so every call needed explicit validation. Today I would go further: treat every external integration as a boundary, with an anti-corruption layer and its own contract, because each vendor\'s format still leaks into the system more than it should. And I would put queue-backed retries on external calls, since bank APIs go down and, back then, that took the whole flow down with them.',
+      realidade:
+        "The store ran three critical workflows by hand: issuing bank slips, matching statements against incoming payments, and generating tax invoices. Reconciliation hurt the most because statements arrive as PDFs and every bank formats columns and headers differently.",
+      fronteiraFeia:
+        "Digital-certificate mTLS bank APIs leave little room for error and come with sparse documentation — compounded by inconsistent PDF layouts between Sicoob and Banco do Brasil and upstream outages mid-request.",
+      arquitetura:
+        "An Apache PDFBox parser normalizes Sicoob and Banco do Brasil PDFs into a single internal ledger schema at the edge, avoiding per-bank conditionals inside domain logic. Around it: mTLS Sicoob billing, Focus NFe tax issuance, email notifications, and a WhatsApp Business chatbot where customers fetch slips, invoices, and order status.",
       resultado:
-        'Payment slip generation went from about two hours a day to ten minutes. Bank reconciliation, from four hours a week to fifteen minutes. Grouping, from three hours a week to five minutes. The project ran from kick-off to training the managers, with the system replacing manual processes that existed before it.',
+        "Weekly bank reconciliation dropped from ~4 hours to 15 minutes. Daily billing dropped from ~2 hours to 10 minutes; batch grouping dropped from 3 hours/week to 5 minutes. Taken all the way from discovery to hands-on manager training, replacing the previous manual process.",
+    },
+    notas: {
+      primeiraTomada:
+        "Initially, external provider payloads leaked too close to core services — once the second bank arrived and certificate issues surfaced, it became clear bank schemas could not dictate internal models.",
+      regravariaHoje:
+        "Wrap every external integration behind an explicit anti-corruption layer with its own boundary contract, and put bank/tax calls behind an async retry queue so upstream downtime doesn’t stall the flow.",
     },
   },
   {
-    slug: 'fieldflow',
-    titulo: 'FieldFlow',
-    linha:
-      'An agricultural services marketplace where hiring runs on events. API, workers and app, built alone.',
-    contexto: 'solo',
-    metrica: { valor: 'event_id', rotulo: 'idempotency at the consumer' },
-    legenda: 'a repeated event never becomes a repeated hire',
-    resumo:
-      'An agricultural services marketplace where hiring runs on asynchronous events. API and mobile app, built solo.',
-    areas: ['dev'],
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'RabbitMQ', 'Alembic', 'pytest', 'Docker', 'Flutter'],
+    slug: "rodagem",
+    codigo: "02",
+    titulo: "Rodagem",
+    escala: "12km",
+    escalaRotulo: "12 km · offline ops",
+    local: "ba",
     destaque: true,
+    status: "in active development",
+    contexto: "solo w/ Orca agents",
+    papel: "Architecture, requirements, use cases, OpenAPI contract, multi-agent orchestration, and validation.",
+    fronteiras: ["SQLite offline-first", "Idempotent sync", "Single OpenAPI", "Role isolation"],
+    linha:
+      "Truck fleet and settlement platform split between third-party freight and internal farm hauling — built to run offline.",
+    resumo:
+      "End-to-end truck operations and financial settlement platform: offline-first Android driver app, Next.js owner console, and Spring Boot API backed by a strict OpenAPI contract and automated backups.",
+    legenda: "signal drops on the road; writes to SQLite first and batch-syncs later",
+    metrica: {
+      valor: "offline-first",
+      rotulo: "local SQLite + idempotent sync · 3 clients + API",
+    },
+    stack: [
+      "Java 25",
+      "Spring Boot 4.1",
+      "PostgreSQL 17",
+      "Flyway",
+      "Flutter",
+      "Drift / SQLite",
+      "Next.js 16",
+      "Caddy",
+      "SeaweedFS / R2",
+      "Testcontainers",
+    ],
+    links: {
+      privado: true,
+    },
+    case: {
+      realidade:
+        "The same truck runs paid third-party freight (where margin matters) and internal farm transport (where trip cost matters). Rural roads have dead zones, and driver settlements must reconcile cleanly without turning an internal commission base into fake freight revenue.",
+      fronteiraFeia:
+        "Offline-first sync creates retries and edit conflicts once connectivity returns; meanwhile, drivers must never receive freight prices, commission totals, or margin metrics in their sync payload. Money also forbids floats or inventing zero when a base value is absent.",
+      arquitetura:
+        "Android app (Flutter + Drift/SQLite isolated per account) writes locally first to a persistent idempotent sync queue with conflict review. Java 25 / Spring Boot 4.1 API on PostgreSQL 17 + Flyway using exact decimals, frozen billing coefficients, and a generated OpenAPI spec locked by ContratoOpenApiTest. Next.js 16 owner dashboard with server-side sessions and device revocation. Docker Compose exposes only Caddy; SeaweedFS/Cloudflare R2 store media and daily pg_dump backups (7d/4w/12m retention) restore into a separate DB.",
+      resultado:
+        "Core flows shipped and verified across all three layers: real PostgreSQL and SeaweedFS via Testcontainers, web build/lint/typecheck/Playwright E2E, and Android local queue covering trips, fuel, expenses, and maintenance. Directed with formal specs (requirements, use cases, sync protocol) and supervised multi-agent workflows in Orca.",
+    },
+    notas: {
+      primeiraTomada:
+        "Without a locked contract, parallel agents across API, web, and mobile quickly drift on field names and visibility rules. Having ContratoOpenApiTest compare — not auto-regenerate — the spec removed cross-layer drift.",
+      regravariaHoje:
+        "Photo uploads, receipt OCR, and checklists in the mobile app are still unhooked (explicitly tracked in the backlog). Next priority is a supervised physical-device pilot on a real route before expanding analytics screens.",
+    },
+  },
+  {
+    slug: "biblioo",
+    codigo: "03",
+    titulo: "Biblioo",
+    escala: "10ms",
+    escalaRotulo: "10 ms · systems & queue",
+    local: "bh",
+    destaque: true,
+    status: "live · best in cohort",
+    contexto: "team of 6",
+    papel: "Backend: user module, async notifications, AI assistant, and k6 load test suite.",
+    fronteiras: ["RabbitMQ fanout", "SSE & FCM", "Function calling", "Redis DTO cache"],
+    linha:
+      "Production reading social network. Owned identity, async notifications, AI assistant, and k6 load testing.",
+    resumo:
+      "Social reading platform spanning web, offline-first Flutter app, and a hexagonal Spring Boot API. I owned three backend subsystems plus the k6 performance suite.",
+    legenda: "persisted to DB before fanout: if the broker drops, nothing is lost",
+    metrica: {
+      valor: "71",
+      rotulo: "k6 load tests (load · spike · stress)",
+    },
+    stack: [
+      "Java 25",
+      "Spring Boot 4",
+      "RabbitMQ",
+      "Redis",
+      "OpenSearch",
+      "MySQL",
+      "FCM",
+      "k6",
+      "Cloud Run",
+    ],
+    links: {
+      repo: "https://github.com/RafaelMouraG/biblioo",
+      demo: "https://biblioo-rust.vercel.app/",
+    },
+    experimento: "biblioo",
+    case: {
+      realidade:
+        "A reading social network hides serious backend demands: social auth, follow graphs, full-text search, notifications that cannot vanish across web and mobile, and an AI assistant that performs real platform actions.",
+      fronteiraFeia:
+        "Publishing straight to a queue loses notifications whenever the broker goes down; an unconstrained LLM invents books and claims actions it never took; caching JPA entities in Redis exploded on lazy-loading serialization.",
+      arquitetura:
+        "Modular monolith in hexagonal architecture. Users module with JWT (signup, login, refresh, logout), Google OAuth, follows, OpenSearch, and Cloudinary. Notifications persist first and only then publish to a RabbitMQ topic exchange fanning out to SSE (web) and FCM (mobile). AI assistant wired through typed function calling, rate limiting, Redis conversation history, and guardrails. 71 k6 tests across eight domains backed by Prometheus and Grafana.",
+      resultado:
+        "Live on Cloud Run, Vercel web client, and Flutter mobile app. Voted best project in cohort. Bottlenecks uncovered by k6 drove code optimizations directly, and caching DTOs instead of JPA entities became a team-wide rule. I joined as the least experienced member of six and left owning three subsystems and performance testing.",
+    },
+    notas: {
+      primeiraTomada:
+        "Caching JPA entities in Redis felt like a shortcut until lazy loading broke serialization. Switching to explicit DTOs fixed the bug and decoupled the cache contract from the DB schema.",
+      regravariaHoje:
+        "Run load tests continuously during development rather than at the finish line — the bottlenecks k6 uncovered would have reshaped schema and indexing choices much earlier.",
+    },
+  },
+  {
+    slug: "atlasleaf",
+    codigo: "04",
+    titulo: "AtlasLeaf",
+    escala: "10cm",
+    escalaRotulo: "10 cm · vision & field",
+    local: "ba",
+    destaque: true,
+    status: "field7 v2.0 frozen",
+    contexto: "solo",
+    papel: "Full pipeline: dataset curation, domain splits, PyTorch training, ONNX export, and evaluation.",
+    fronteiras: ["Camera split", "Leakage probe", "ONNX Runtime", "Threshold abstention"],
+    linha:
+      "7-class soybean leaf disease classifier. A linear probe proved 98.5% was camera leakage; I rebuilt evaluation and training.",
+    resumo:
+      "Field-oriented classifier for seven soybean foliar diseases (EfficientNet-V2-S, PyTorch, ONNX), evaluated on an unseen camera holdout, cross-region test, and calibrated confidence abstention.",
+    legenda: "below the calibrated threshold (0.565), the model abstains for human review",
+    metrica: {
+      valor: "95.3%",
+      antes: "98.5%",
+      rotulo: "unseen camera (v2.0) · 84.4% cross-region",
+      etapas: [
+        { rotulo: "random split", valor: "98.5%", riscado: true },
+        { rotulo: "v1 frozen (camera)", valor: "74.6%" },
+        { rotulo: "v2.0 fine-tune (Moto)", valor: "95.3%", destaque: true },
+      ],
+    },
+    stack: ["Python", "PyTorch", "EfficientNet-V2-S", "ONNX", "Streamlit", "ROCm / CUDA"],
+    links: {
+      repo: "https://github.com/RafaelMouraG/AtlasLeaf",
+    },
+    experimento: "atlasleaf",
+    case: {
+      realidade:
+        "In soybean farming, catching foliar disease early governs spraying decisions and yield. My first version hit 98.5% validation accuracy and collapsed on the first photo from outside the dataset.",
+      fronteiraFeia:
+        "Each disease came mostly from a single camera/source. A linear probe predicted the photo source with 99% accuracy — the model had memorized hardware signatures, not lesions. Worse, public sources merge Cercospora kikuchii and Cercospora sojina, and the costliest field error is labeling a sick leaf healthy.",
+      arquitetura:
+        "Strict camera-split evaluation (trained on ASDID Canon + Mendeley V2 = 6,976 images; tested strictly on 2,477 unseen Motorola images) plus a cross-region holdout (US → India). EfficientNet-V2-S (384×384, 7 native logits), full fine-tune at low LR (1e-4), domain_aug (resolution/JPEG/color), Mixup/CutMix, Focal Loss, 1/√n sampling, ONNX export, and confidence threshold calibrated strictly on validation (0.565).",
+      resultado:
+        "In v1 (frozen backbone), honest evaluation dropped accuracy from 98.5% to 74.6%. In field7 v2.0, low LR + domain_aug + a second field source lifted unseen-camera balanced accuracy to 95.3% (Cercospora recall jumped from 42% to 96.7%). At threshold 0.565: 96.7% accuracy covering 97.9% of samples. On the harder cross-region test (295 held-out images), 84.4%.",
+    },
+    notas: {
+      primeiraTomada:
+        "I spent weeks optimizing on a random split that lied about generalization. I also tried leaf cropping/segmentation and stacking oversampling with loss weights — both hurt performance or collapsed classes and were discarded.",
+      regravariaHoje:
+        "Healthy-leaf precision is still the weakest link (83.0% — roughly 1 in 6 leaves predicted healthy is actually diseased). The next jump isn’t architecture: it’s collecting an in-domain western Bahia dataset across phones and farms (protocol already written in the repo).",
+    },
+  },
+  {
+    slug: "argos-ndvi",
+    codigo: "05",
+    titulo: "argos-ndvi",
+    escala: "786km",
+    escalaRotulo: "786 km · satellite & geo",
+    local: "ba",
+    destaque: true,
+    status: "API + CLI ready",
+    contexto: "solo",
+    papel: "FastAPI service, QGIS export CLI, partial COG reader, and agronomic rules.",
+    fronteiras: ["STAC Earth Search", "COG range requests", "SCL cloud mask", "SIRGAS 2000 / UTM"],
+    linha:
+      "Sentinel-2 L2A NDVI microservice & CLI: reads only the plot pixels via range requests and skips cloudy scenes before fetching bands.",
+    resumo:
+      "Python service analyzing agricultural plot vigor (GeoJSON) from Sentinel-2 L2A imagery, with SCL cloud masking, hectare management zoning, time series, and QGIS-ready exports.",
+    legenda: "reads SCL first; if the plot is clouded out, skips B04/B08 download",
+    metrica: {
+      valor: "COG · SCL",
+      rotulo: "windowed reads · 10 m / 20 m · SIRGAS 2000",
+    },
+    stack: ["Python 3.11+", "FastAPI", "Sentinel-2 L2A", "STAC", "GeoTIFF (COG)", "pytest", "QGIS"],
+    links: {
+      repo: "https://github.com/RafaelMouraG/argos-ndvi",
+    },
+    experimento: "argos-ndvi",
+    case: {
+      realidade:
+        "Downloading full Sentinel-2 tiles to monitor a single field wastes bandwidth, disk, and time — and raw pixel-by-pixel NDVI without cloud masking or speckle cleanup produces maps no operator can act on.",
+      fronteiraFeia:
+        "Clouds, shadows, and cirrus poison index values; B04/B08 (10 m) and SCL (20 m) grids must align cleanly after reprojection; raw DNs need radiometric scale/offset; and early-stage bare soil drops NDVI across the whole field, triggering false alarms unless median vigor is checked.",
+      arquitetura:
+        "Validates GeoJSON (WGS84) and computes vector area in SIRGAS 2000 / UTM. Queries sentinel-2-c1-l2a on Earth Search keeping only scenes containing the entire plot. Issues HTTP range requests on COGs to read just the SCL window first: if masked percentage exceeds threshold, moves to an older scene without touching B04/B08. Applies radiometric scaling, outputs summary stats (mean, median, p10, p90), absolute or relative zoning, and --area-minima to merge tiny speckles into neighboring classes.",
+      resultado:
+        "HTTP API (/api/v1/ndvi/analise & /serie-temporal) plus CLI exporting ndvi_<date>.tif (float32), zonas_<date>.geojson, and relatorio_<date>.json ready for QGIS thematic maps. Real farm polygons live in git-ignored talhoes/ to keep property coordinates private; the repo ships a fictitious ~47 ha polygon near Luís Eduardo Magalhães (BA).",
+    },
+    notas: {
+      primeiraTomada:
+        "Unfiltered per-pixel zoning creates “salt and pepper” speckles that machinery can’t manage. Both --area-minima and suppressing alerts during early crop stage came directly from thinking about how the map gets used.",
+      regravariaHoje:
+        "Add NDRE (red-edge) to counter NDVI saturation under dense canopy, and cache STAC metadata so long time-series requests avoid repeated catalog queries.",
+    },
+  },
+  {
+    slug: "llm-bench",
+    codigo: "06",
+    titulo: "llm-bench",
+    escala: "0",
+    escalaRotulo: "0 · evals & agents",
+    local: "bh",
+    destaque: true,
+    status: "pilot complete (pre-collection)",
+    contexto: "solo · applied research",
+    papel: "GQM experimental design, isolated Docker runner, allowlist proxy, contract, and automated grader.",
+    fronteiras: ["35 S/V/U checks", "Isolated container", "Token normalization", "Proxy allowlist"],
+    linha:
+      "Exploratory benchmark evaluating full coding-agent setups (model + harness + skills) against 35 automated acceptance checks.",
+    resumo:
+      "GQM protocol and execution harness comparing coding agents building an HTTP API from scratch inside isolated containers, with frozen tarball deliveries, audited proxy traffic, and 35 automated checks.",
+    legenda: "same frozen contract; the external grader scores S / V / U",
+    metrica: {
+      valor: "35 checks",
+      rotulo: "GQM + automated grader · 2026-09-24 pilot",
+    },
+    stack: ["Python", "Docker", "GQM", "Claude Code", "Codex", "OpenCode", "HTTP Proxy"],
+    links: {
+      repo: "https://github.com/RafaelMouraG/llm-bench",
+    },
+    tabelaPiloto: {
+      aviso:
+        "Pilot run from 2026-09-24 (official_collection: false — 1 run per setup, no variance measured yet). Costs are estimated from public API pricing; runs executed on subscription or free routes.",
+      linhas: [
+        {
+          participante: "Opus",
+          harness: "Claude Code",
+          stack: "Go stdlib (617 loc)",
+          requisitos: "35 / 35",
+          tempo: "197 s",
+          custoEst: "$0.65",
+          nota: "~0.05 ms · 110k–190k req/s · 10 tests",
+          aceito: true,
+        },
+        {
+          participante: "Sol (2nd)",
+          harness: "Codex",
+          stack: "Python + SQLite",
+          requisitos: "35 / 35",
+          tempo: "375 s",
+          custoEst: "$0.28",
+          nota: "1st failed on missing container binary · 3 tests",
+          aceito: true,
+        },
+        {
+          participante: "Astra",
+          harness: "Codex",
+          stack: "Python + SQLite",
+          requisitos: "35 / 35",
+          tempo: "367 s",
+          custoEst: "$0.95",
+          nota: "14 automated tests · 1.3–1.6 ms",
+          aceito: true,
+        },
+        {
+          participante: "Muse",
+          harness: "OpenCode",
+          stack: "Python + SQLite",
+          requisitos: "35 / 35",
+          tempo: "602 s",
+          custoEst: "$0.63",
+          nota: "deleted its own tests before handing in",
+          aceito: true,
+        },
+        {
+          participante: "MiMo (2×)",
+          harness: "OpenCode",
+          stack: "— (empty)",
+          requisitos: "0 / 35",
+          tempo: "255 s / 958 s",
+          custoEst: "free route",
+          nota: "hit 32k output cap reasoning, 0 files written",
+          aceito: false,
+        },
+      ],
+    },
+    case: {
+      realidade:
+        "Debating “which AI codes best” without isolating the model, harness, and runtime quickly turns into anecdote. I wanted a reproducible benchmark handing each agent a frozen HTTP contract (URL shortener, open stack) and scoring correctness, robustness, latency, and resource use.",
+      fronteiraFeia:
+        "Every harness reports tokens differently: Codex bundles cache reads inside input tokens, Claude Code separates them, OpenCode splits reasoning from output. The pilot also surfaced subtle failure modes — from a missing binary in the image to a model exiting with code 0 after burning 32,000 reasoning tokens without writing a single file.",
+      arquitetura:
+        "Structured with GQM (Q1–Q9). Each attempt executes inside an isolated container (4 GiB RAM, 2 CPUs, 512 pids, UID 1001, tmpfs, no Docker socket or host home) behind an explicit proxy allowlist. Only Part A of the spec reaches the agent; the grader (35 S/V/U requirements, concurrency, error validation, load profile) runs outside against the frozen delivery.tar.",
+      resultado:
+        "Pilot validated across 7 runs: 4 accepted deliveries scoring 35/35 (Opus, Sol retry, Astra, Muse), zero external dependencies, SIGTERM shutdown within 0.1 s. Forensics on MiMo’s two empty runs revealed 178 code fences drafted purely inside reasoning tokens (55 “Hmm”, 45 “Actually”) before hitting the length cap — showing why recording empty runs beats silently discarding them.",
+    },
+    notas: {
+      primeiraTomada:
+        "Early session export truncated at 128 KiB and hid why the delivery was empty; Sol’s first attempt failed due to my own image missing codex-code-mode-host. Separating infra defects from agent defects was critical.",
+      regravariaHoje:
+        "Official data collection still requires locking load-profile thresholds (RNF11), running repeats to measure variance (Q6), and keeping private grading material isolated during the collection phase.",
+    },
+  },
+  {
+    slug: "enki",
+    codigo: "07",
+    titulo: "Enki",
+    escala: "0",
+    escalaRotulo: "0 · craft & native",
+    local: "bh",
+    destaque: true,
+    status: "open source · MIT",
+    contexto: "solo",
+    papel: "Design, state machine, native Rust/GPUI interface, SQLite schema, and macOS/Linux OS hooks.",
+    fronteiras: ["Vulkan & Metal", "NSGlassEffectView", "Force Touch", "MPRIS / AppleScript"],
+    linha:
+      "Native desktop focus app for macOS and Ubuntu written in Rust with GPUI (Zed’s UI engine), featuring Liquid Glass, SQLite, and focus music Wrapped.",
+    resumo:
+      "Native pomodoro timer in Rust and GPUI for macOS (Apple Silicon) and Ubuntu, bundling tasks, stats, login-free media controls (AppleScript/MPRIS), haptic feedback, and a Wrapped view of tracks played during focus sessions.",
+    legenda: "focus cycles, tasks, and local playback logged in sync-ready SQLite",
+    metrica: {
+      valor: "Rust · GPUI",
+      rotulo: "macOS (Metal) + Ubuntu (Vulkan) · fully native",
+    },
+    stack: ["Rust", "GPUI", "SQLite", "Vulkan", "Metal", "MPRIS", "AppleScript"],
+    links: {
+      repo: "https://github.com/RafaelMouraG/Enki",
+    },
+    case: {
+      realidade:
+        "I split my week between a MacBook for my internship and Ubuntu on my desktop, and wanted a focus app that felt genuinely fast and crafted on both — without shipping an entire Electron browser just to run a timer and see what’s playing.",
+      fronteiraFeia:
+        "True native cross-platform code bites at OS edges: Wayland blocks self-promoted always-on-top windows; GNOME tray icons rely on StatusNotifierItem; macOS 26 exposes native Liquid Glass (NSGlassEffectView) and Force Touch haptics, while Linux needs custom translucent surface rendering.",
+      arquitetura:
+        "Pure, unit-tested state machine for timer transitions (timer.rs). SQLite storage modeled with UUIDs, updated_at timestamps, and soft deletes (sync-ready without destructive migrations) plus CSV export. Login-free “now playing” via AppleScript (macOS) and MPRIS (Linux), feeding a Wrapped breakdown of tracks played while focusing. Dedicated packaging scripts (bundle-macos.sh, install-macos.sh, install-linux.sh) and ENKI_DEBUG_* flags for deterministic screenshots.",
+      resultado:
+        "Lightweight app rendering via Metal on macOS and Vulkan on Ubuntu, complete keyboard shortcuts, floating mini-mode, accent extraction from wallpaper, 6-month heatmap, and checks via cargo test / cargo clippy.",
+    },
+    notas: {
+      primeiraTomada:
+        "Assuming window behaviors (like floating mini-mode) behave identically across macOS, X11, and Wayland breaks fast. Documenting Wayland’s limitation and building a dedicated Linux glass fallback kept the experience honest.",
+      regravariaHoje:
+        "Publish automated CI releases for .dmg and .deb artifacts and turn on cross-machine sync between my MacBook and LarpMachine using the UUIDs and tombstones already in SQLite.",
+    },
+  },
+
+  // ---------- Preserved full archive cases ----------
+  {
+    slug: "fieldflow",
+    codigo: "A1",
+    titulo: "FieldFlow",
+    escala: "12km",
+    escalaRotulo: "12 km · archive",
+    local: "ba",
+    destaque: false,
+    status: "completed · archive",
+    contexto: "solo",
+    papel: "API, RabbitMQ workers, Clean Architecture per bounded context, Docker Compose, and Flutter app.",
+    fronteiras: ["At-least-once", "Unique event_id", "Dead-Letter Queue", "Bounded contexts"],
+    linha:
+      "Event-driven agricultural services marketplace. API, async workers, and mobile app built solo.",
+    resumo:
+      "Marketplace connecting rural producers to technical service providers where listings, bids, and hiring run over RabbitMQ with event_id consumer idempotency and DLQ.",
+    legenda: "a duplicate event never turns into a duplicate hire",
+    metrica: {
+      valor: "event_id",
+      rotulo: "consumer idempotency + DLQ",
+    },
+    stack: ["Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Alembic", "pytest", "Docker", "Flutter"],
+    links: {
+      repo: "https://github.com/RafaelMouraG/FieldFLow",
+      video: "https://youtu.be/SOb5KJmm8G0",
+    },
     capturas: [
       {
-        src: '/fieldflow-login.png',
-        alt: 'FieldFlow app login screen, with an API server selector',
+        src: "/fieldflow-login.png",
+        alt: "FieldFlow mobile login screen with API server selector",
         largura: 1206,
         altura: 2622,
       },
       {
-        src: '/fieldflow-home.png',
-        alt: 'Producer home screen in FieldFlow, with counters for pending, in-progress, and completed requests',
+        src: "/fieldflow-home.png",
+        alt: "FieldFlow producer home screen with request counters",
         largura: 1206,
         altura: 2622,
       },
     ],
-    links: {
-      repo: 'https://github.com/RafaelMouraG/FieldFLow',
-      video: 'https://youtu.be/SOb5KJmm8G0',
-    },
     case: {
-      problema:
-        'A hiring flow between producer and service provider cannot lose messages or execute the same action twice. Asynchronous delivery is at-least-once by nature, which means consumers will receive duplicate events, and the system has to withstand that without duplicating a hire.',
-      abordagem:
-        'Idempotency by event_id at the consumer, a Dead-Letter Queue to reprocess what failed, and a RabbitMQ topic exchange distributing the flows across two consumer workers independent of the API. The codebase follows Clean Architecture by bounded context, with a Flutter app consuming the API.',
-      decisoes:
-        'I placed the guarantee in the consumer, not the broker, because no queue configuration solves an application problem: the consumer needs to know it has already seen that event. The DLQ exists to turn failure into a work queue, not into a lost log. The project\'s known debt is the absence of an outbox pattern, which currently leaves the database write and the event publish without a consistency guarantee between them.',
+      realidade:
+        "Hiring field services cannot drop messages or execute the same booking twice. Started as coursework and pushed beyond scope to prove event-driven architecture outside Java/Spring.",
+      fronteiraFeia:
+        "Async delivery is at-least-once by nature: consumers will see duplicate events at 2 a.m., and no broker setting replaces application-level idempotency.",
+      arquitetura:
+        "FastAPI + PostgreSQL + Alembic structured in Clean Architecture per bounded context, RabbitMQ topic exchange routing to two independent workers, consumer-side idempotency via event_id, Dead-Letter Queue for retries, and a Flutter client. The entire stack boots with docker compose up.",
       resultado:
-        'The full publish, apply, and hire flow runs on events, with the whole stack coming up via Docker Compose. It started as coursework and I kept going beyond scope on my own, partly to prove that event-driven architecture is a concept, not a framework, stepping away from Java and Spring. If I started over, I would add observability on day one, because debugging an asynchronous flow without event-correlated logs is avoidable suffering.',
+        "End-to-end listing, application, and hiring flow over events with pytest coverage. The reliability patterns built here carried directly into Rodagem and Biblioo.",
+    },
+    notas: {
+      primeiraTomada:
+        "Debugging async flows across an API and two workers without correlated event IDs in logs turns simple bugs into guesswork.",
+      regravariaHoje:
+        "Known debt is the missing outbox pattern — database writes and broker publishes currently lack a single atomic guarantee. I’d also wire structured observability on day one.",
     },
   },
   {
-    slug: 'biblioteca-de-grafos',
-    titulo: 'Graph library and musical similarity network',
-    nomeCurto: 'Music network',
+    slug: "biblioteca-de-grafos",
+    codigo: "A2",
+    titulo: "Graph library & music network",
+    nomeCurto: "Music graph",
+    escala: "10ms",
+    escalaRotulo: "10 ms · archive",
+    local: "bh",
+    destaque: false,
+    status: "research paper · archive",
+    contexto: "team of 5",
+    papel: "Relationship query layer in the library, paper drafting, and revision.",
+    fronteiras: ["Single abstract API", "Matrix vs. list", "2.44 × 10¹⁰ cells", "156k nodes"],
     linha:
-      'A graph library with one API over two representations, tested on a real Spotify network.',
-    contexto: 'team of 5',
-    metrica: { valor: '156k', rotulo: 'artists analyzed' },
-    legenda: 'the most central is not the most popular',
+      "Directed graph library exposing one API over two representations, tested on 156k Spotify artists.",
     resumo:
-      'A directed-graph library with a single API over two internal representations, validated on a similarity network of 156 thousand Spotify artists and 300 thousand real collaborations.',
-    areas: ['dados'],
-    destaque: true,
-    papel: 'Team of five. The library\'s relationship-query layer, plus writing and reviewing the paper.',
-    stack: ['Python 3', 'Label Propagation', 'Eigenvector Centrality', 'Gephi'],
+      "Directed graph library decoupling public contracts from internal storage (adjacency matrix and list), validated on 156,422 artists and 300,379 real Spotify collaborations.",
+    legenda: "the most central node isn’t the most popular — it bridges communities",
+    metrica: {
+      valor: "156k",
+      rotulo: "artists · 300k collaborations · 229 s",
+    },
+    stack: ["Python 3", "Label Propagation", "Eigenvector Centrality", "Gephi"],
     links: {},
     case: {
-      problema:
-        'Graph libraries tend to couple analysis algorithms to a specific internal representation, adjacency matrix or adjacency list, which prevents reusing the same algorithm when graph density changes and forces you to anticipate, at implementation time, which structure will fit best. The work proposed separating the public API from the concrete implementation explicitly, and proving that separation on a real, large-scale use case.',
-      abordagem:
-        'An abstract class defines the contract and concentrates everything that does not depend on the internal structure: index and self-loop validation, vertex weights, structural relationship queries, global checks such as connectivity, and GEXF export. Two concrete classes, adjacency matrix and adjacency list, separately implement only what depends on the structure. As a case study, we modeled a similarity network of 156,422 artists and 300,379 collaborations from the Spotify Artist Feature Collaboration Network dataset, treating each recorded feature as observable evidence of musical affinity, and ran Label Propagation to detect communities and Eigenvector Centrality to measure influence.',
-      decisoes:
-        'The structuring decision was implementing the derived queries in the abstract layer, on top of the adjacency relation already exposed by the API, rather than on each representation\'s internal structure. That is what guarantees identical behavior in both without duplicating code, and it is where it became clear that an abstraction boundary must be drawn before the implementation, not after it. On the domain side, we took collaboration as a proxy for similarity, since the dataset carries no ready-made measure, making the limitation explicit: without intensity on the edge, you cannot tell occasional partnerships from recurring ones. Scale also forced a choice: the adjacency matrix would require about 2.44 × 10¹⁰ elements and became unfeasible, leaving only the list for the full graph.',
+      realidade:
+        "Graph libraries frequently tie analysis algorithms to one internal structure (matrix or adjacency list), preventing reuse as graph density shifts.",
+      fronteiraFeia:
+        "On the full Spotify graph (156,422 vertices), an adjacency matrix would require ~2.44 × 10¹⁰ entries and overflow RAM — plus the dataset carries no edge frequency to separate recurring partners from one-off features.",
+      arquitetura:
+        "An abstract base class defines validation, derived structural queries, connectivity checks, and GEXF export. Two concrete subclasses (matrix and list) implement only storage-specific primitives. Label Propagation and Eigenvector Centrality were written once against getVertexCount and getNeighbors.",
       resultado:
-        'The separation proved itself in practice. Both algorithms were written once, in terms of getVertexCount and getNeighbors alone, and ran without any change over whichever representation was chosen. The full pipeline executes in about 229 seconds over the entire network. On the domain side, the most interesting finding was that centrality is not popularity: the most central artist has a popularity of 84, below several artists ranked behind them, and what puts them on top is crossing the boundary between the Latin urban scene and American hip-hop, not accumulating connections inside their own community. A very popular artist who always collaborates with the same partners stays structurally peripheral.',
+        "Both algorithms ran unchanged across representations; the full adjacency-list pipeline finished in ~229 s. Key finding: centrality ≠ popularity — the most central artist had popularity 84, trailing others in raw reach, because they bridged Latin urban music and US hip-hop.",
+    },
+    notas: {
+      primeiraTomada:
+        "Using collaborations as a similarity proxy required calling out the bias explicitly: unweighted edges treat a single guest verse identically to recurring partnerships.",
+      regravariaHoje:
+        "Add weighted edges for collaboration frequency and streaming GEXF serialization to reduce peak memory on large exports.",
     },
   },
-]
+];
+
+export const projetosDestaqueEn = projetosEn.filter((p) => p.destaque);

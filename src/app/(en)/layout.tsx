@@ -6,7 +6,7 @@ import { Documento } from "@/components/Documento";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${perfilEn.nome} — Data, AI & Software Development`,
+    default: `${perfilEn.nome} — Backend, FDE & Applied AI`,
     template: `%s — ${perfilEn.nome}`,
   },
   description: perfilEn.posicionamento,
@@ -18,5 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function LayoutEn({ children }: LayoutProps<"/">) {
-  return <Documento lang="en">{children}</Documento>;
+  return (
+    <Documento lang="en" idioma="en">
+      {children}
+    </Documento>
+  );
 }

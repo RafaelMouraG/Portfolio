@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Home } from "@/components/Home";
+import { lerLente, lerModo } from "@/lib/estado";
 
 export const metadata: Metadata = {
   alternates: {
@@ -8,14 +9,10 @@ export const metadata: Metadata = {
   },
 };
 
-/*
- * A página lê searchParams no servidor (renderização dinâmica) para que um
- * link direto como /?area=dev chegue com a lista já filtrada no HTML, sem
- * flash na hidratação. O filtro ativo também entra no destino do seletor de
- * idioma, para a troca preservá-lo.
- */
 export default async function HomePt({ searchParams }: PageProps<"/">) {
-  const { area } = await searchParams;
-  const filtro = area === "dados" || area === "dev" ? `?area=${area}` : "";
-  return <Home idioma="pt" destinoIdioma={`/en${filtro}`} />;
+  const params = await searchParams;
+  const modo = lerModo(params.modo);
+  // Mantém compatibilidade com links antigos (?area=dados).
+  const lente = lerLente(params.lente ?? params.area);
+  return <Home idioma="pt" modoInicial={modo} lenteInicial={lente} />;
 }
