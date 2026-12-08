@@ -4,7 +4,7 @@ Portfólio pessoal reconstruído no conceito **Field Unit** (inspirado em instru
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4. Sem CMS e sem banco — todo o conteúdo vive tipado em `src/content/`.
 
-**Tipografia & ícones:** `Funnel Display` (títulos e destaques) · `Funnel Sans` (texto e interface) · `lucide-react` (ícones finos, sem emojis).
+**Tipografia & ícones:** `Funnel Display` (títulos e destaques) · `Funnel Sans` (texto e interface) · `JetBrains Mono` (visores, métricas e rótulos serigrafados `.silk`) · `lucide-react` (ícones finos, sem emojis).
 
 ## Rodando
 
@@ -15,7 +15,7 @@ npm run dev
 
 ## Rotas
 
-- `/` e `/en` — Home *Field Unit* (aceita `?modo=30s|3min|lossless` e `?lente=fde|dados`, além de compatibilidade com `?area=dados`).
+- `/` e `/en` — Home *Field Unit* (aceita `?modo=30s|3min|lossless` e `?lente=fde|dados`, além de compatibilidade com `?area=dados`). A lente não tem chave na tela: vem da URL (ex.: links do currículo de dados) ou do `⌘K` e só reordena os projetos.
 - `/projetos/[slug]` e `/en/projects/[slug]` — Encarte completo (*Liner Notes*) para os 7 projetos principais (`hortifruti-santa-luzia`, `rodagem`, `biblioo`, `atlasleaf`, `argos-ndvi`, `llm-bench`, `enki`) e 2 casos de arquivo preservados (`fieldflow`, `biblioteca-de-grafos`).
 - `/agora` e `/en/now` — Field log do que está ativo no momento.
 - `/colophon` e `/en/colophon` — Arquitetura do site, transparência sobre agentes, slot reservado para export CSV do `Enki`, bandas em rotação e setup (`LarpMachine`, MacBook, áudio).
@@ -29,9 +29,10 @@ npm run dev
 
 - **Paleta Magnesium Field Day + toggle físico `DAY | NIGHT`:** chassi claro em pedra/magnésio quente com telas **OLED verde-obsidiana embutidas** (fósforo esmeralda, âmbar e vermelhão), alternável para chassi escuro *Night Ops* na barra superior (ou via `⌘K`).
 - **Console OLED interativo no hero (`ConsoleHero.tsx`):** 4 canais com teclas físicas — `SIGNAL` (osciloscópio `<canvas>` reativo ao cursor + filtro SNR), `ROTA BA/BH` (arco geodésico clicável), `PITCH×REAL` (auditor honesto) e `BENCH` (comparador do piloto `llm-bench`).
-- **Sintonizador de escala arrastável (`ReguaEscala.tsx`):** faixa milimétrica dedicada com agulha deslizante (clique ou arraste), `IntersectionObserver` na rolagem e coordenadas `BH ↔ Oeste da BA`.
-- **Visão `Cards | Matriz` (`MatrizProjetos.tsx`):** matriz de adjacência interativa (homenagem à biblioteca de grafos) cruzando projetos × capacidades FDE com crosshair e inspetor OLED.
-- **Chave de profundidade (`30s · 3min · Lossless`):** radio group acessível por setas que expande os cards inline e sincroniza com a URL.
+- **Hierarquia de projetos:** 3 cases em destaque com lab completo (`Hortifruti`, `Biblioo`, `AtlasLeaf`) e os demais em grade compacta com mini-visor; cada card mostra um número medido, ou um selo quando não há número.
+- **Seção Comparar (`MatrizProjetos.tsx`):** matriz de adjacência interativa (homenagem à biblioteca de grafos) cruzando projetos × capacidades FDE com crosshair e inspetor OLED.
+- **Chave de profundidade (`30s · 3min · Lossless`):** radio group acessível por setas, no cabeçalho de Projetos, que expande os cards inline e sincroniza com a URL.
+- **Tokens de chassi (`globals.css`):** raios curtos de instrumento, escala de texto miúdo (`text-3xs`, `text-2xs`, `text-md`) e `.tema-visor`, que leva blocos feitos com os tokens claros para dentro do visor escuro (usado nos simuladores dos cases).
 - **7 mini-labs OLED jogáveis direto na home (`LabsCompactos.tsx`) + 3 labs completos nos cases:**
   - `Hortifruti Santa Luzia`: parser/conciliador de extratos `Sicoob.pdf` e `BB.pdf`.
   - `Rodagem`: fila offline-first no SQLite + isolamento de valores financeiros (`motorista × dono`).

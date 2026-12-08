@@ -181,7 +181,7 @@ export const perfil: Perfil = {
     },
     {
       nome: "Lab. de Experimentação de Software",
-      categoria: "0 · pesquisa",
+      categoria: "sem escala · pesquisa",
       descricao:
         "Em trio (com Athos e Mateus): pesquisa de intensidade de code review × acoplamento + métricas DORA, IA vs. manual, testes de hipótese e pentest (OWASP ZAP × Nuclei).",
       href: "https://github.com/RafaelMouraG/Laboratorio-de-Experimentacao-de-Software",
@@ -197,7 +197,7 @@ export const perfil: Perfil = {
     },
     {
       nome: "Skills de modelagem",
-      categoria: "0 · tooling",
+      categoria: "sem escala · tooling",
       descricao:
         "Skills autorais modelagem-requisitos e modelagem-caso-uso (RF/RNF/RN, rastreabilidade e UML/PlantUML) usadas com agentes.",
       etiqueta: "uso interno",
@@ -225,7 +225,7 @@ export const perfil: Perfil = {
       },
       {
         frente: "Pesquisa · 6º período",
-        escala: "0 · meta",
+        escala: "sem escala · meta",
         titulo: "Code review × acoplamento entre módulos",
         detalhe:
           "Investigando com Athos e Mateus (orientação do prof. Danilo Maia) se revisões de código mais intensas desaceleram ou deslocam o crescimento de acoplamento ao longo do histórico.",
@@ -239,7 +239,7 @@ export const perfil: Perfil = {
       },
       {
         frente: "Construção pessoal",
-        escala: "0 · craft",
+        escala: "sem escala · craft",
         titulo: "Rodagem, Enki e llm-bench",
         detalhe:
           "Evoluindo o fluxo offline-first do Rodagem com agentes supervisionados no Orca, refinando o timer nativo Enki em Rust/GPUI e calibrando os parâmetros da coleta oficial do llm-bench.",
@@ -251,7 +251,7 @@ export const perfil: Perfil = {
 
   colophon: {
     abertura:
-      "Este portfólio foi pensado como um instrumento de campo: visual contido inspirado em Braun e Teenage Engineering Field, foco em leitura rápida para recrutadores e profundidade real para quem quer auditar decisões.",
+      "Este portfólio é desenhado como uma folha topográfica: a geografia real entre o oeste da Bahia e Belo Horizonte, e uma régua de escala que vai da folha de soja (10 cm) à órbita do satélite (786 km). Leitura rápida para quem recruta e profundidade para quem quer auditar as decisões.",
     arquitetura: [
       {
         item: "Stack",
@@ -267,11 +267,11 @@ export const perfil: Perfil = {
       },
       {
         item: "Tipografia",
-        detalhe: "Funnel Display (títulos e destaques) e Funnel Sans (interface e leitura), com ícones finos do Lucide.",
+        detalhe: "Archivo, uma família só com eixo de largura: caixa-alta larga para o letreiro de mapa, largura normal para o texto e algarismos tabulares nas escalas. Ícones do Lucide.",
       },
       {
-        item: "Som tátil",
-        detalhe: "Desligado por padrão. Quando ativado no topo, sintetiza um clique curto via Web Audio API — zero arquivos externos.",
+        item: "Carta",
+        detalhe: "Relevo esquemático calculado no próprio código, com curvas de nível de 100 m extraídas por marching squares, tintas hipsométricas e hidrografia real (São Francisco, Rio Grande, Rio das Velhas). Os rios e as cidades estão no lugar certo; o relevo é aproximado.",
       },
     ],
     agentesTitulo: "Transparência sobre agentes",

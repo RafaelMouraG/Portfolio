@@ -24,9 +24,8 @@ import {
   textos,
   type Idioma,
 } from "@/lib/i18n";
-import type { Lente, ModoLeitura } from "@/lib/estado";
-import { definirSomAtivo, somAtivo, tocarClique } from "@/lib/som";
-import { definirTema, lerTemaAtual } from "@/lib/tema";
+import type { Lente } from "@/lib/estado";
+import { tocarClique } from "@/lib/som";
 
 type ItemComando = {
   id: string;
@@ -122,16 +121,6 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
 
   const naHome = pathname === "/" || pathname === "/en";
 
-  const aplicarModo = (modo: ModoLeitura) => {
-    setAberto(false);
-    tocarClique("forte");
-    if (naHome) {
-      window.dispatchEvent(new CustomEvent<ModoLeitura>("fu:set-modo", { detail: modo }));
-    } else {
-      router.push(`${caminhoDaHome(idioma)}${modo === "30s" ? "" : `?modo=${modo}`}`);
-    }
-  };
-
   const aplicarLente = (lente: Lente) => {
     setAberto(false);
     tocarClique("forte");
@@ -179,33 +168,6 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
 
     const acoes: ItemComando[] = [
       {
-        id: "modo-30s",
-        grupo: "acoes",
-        titulo: pt ? "Leitura: Resumo" : "Depth: Brief",
-        detalhe: pt ? "rápido" : "quick",
-        icone: "acao",
-        busca: normalizar("30s resumo brief leitura"),
-        executar: () => aplicarModo("30s"),
-      },
-      {
-        id: "modo-3min",
-        grupo: "acoes",
-        titulo: pt ? "Leitura: Detalhes" : "Depth: Details",
-        detalhe: pt ? "médio" : "medium",
-        icone: "acao",
-        busca: normalizar("3min detalhes tecnico details"),
-        executar: () => aplicarModo("3min"),
-      },
-      {
-        id: "modo-lossless",
-        grupo: "acoes",
-        titulo: pt ? "Leitura: Completo" : "Depth: Full",
-        detalhe: pt ? "tudo" : "all",
-        icone: "acao",
-        busca: normalizar("lossless completo full tudo"),
-        executar: () => aplicarModo("lossless"),
-      },
-      {
         id: "lente-fde",
         grupo: "acoes",
         titulo: pt ? "Ordenar por produtos e clientes" : "Sort by products & clients",
@@ -239,39 +201,14 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
       {
         id: "ir-colophon",
         grupo: "acoes",
-        titulo: pt ? "Setup, áudio e como fiz o site" : "Setup, audio & how this site was built",
-        detalhe: "Setup",
+        titulo: pt ? "Como este site foi feito" : "How this site was built",
+        detalhe: pt ? "Sobre o site" : "Colophon",
         icone: "acao",
         busca: normalizar("colophon setup larpmachine fiio dac musica enki orca"),
         executar: () => {
           setAberto(false);
           tocarClique("forte");
           router.push(caminhoColophon(idioma));
-        },
-      },
-      {
-        id: "tema",
-        grupo: "acoes",
-        titulo: pt ? "Alternar tema claro / escuro" : "Toggle light / dark theme",
-        detalhe: pt ? "Tema" : "Theme",
-        icone: "tema",
-        busca: normalizar("tema theme dark light day night escuro claro"),
-        executar: () => {
-          definirTema(lerTemaAtual() === "day" ? "night" : "day");
-          tocarClique("forte");
-          setAberto(false);
-        },
-      },
-      {
-        id: "som",
-        grupo: "acoes",
-        titulo: pt ? "Ligar / desligar sons de clique" : "Toggle click sounds",
-        detalhe: pt ? "Som" : "Sound",
-        icone: "som",
-        busca: normalizar("som audio click clique mute"),
-        executar: () => {
-          definirSomAtivo(!somAtivo());
-          setAberto(false);
         },
       },
       {
@@ -341,7 +278,7 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
         role="dialog"
         aria-modal="true"
         aria-label={t.placeholder}
-        className="plate w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl"
+        className="plate w-full max-w-xl overflow-hidden border border-ink"
       >
         <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
           <Search className="size-4 shrink-0 text-ink-3" strokeWidth={1.8} aria-hidden />

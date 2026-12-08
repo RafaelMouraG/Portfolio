@@ -114,7 +114,7 @@ export const perfilEn: Perfil = {
     },
     {
       nome: "Software Experimentation Lab",
-      categoria: "0 · research",
+      categoria: "not to scale · research",
       descricao:
         "Team of 3 (with Athos & Mateus): code review intensity vs. module coupling + DORA metrics, AI vs. manual coding, hypothesis tests, and pentesting (OWASP ZAP vs. Nuclei).",
       href: "https://github.com/RafaelMouraG/Laboratorio-de-Experimentacao-de-Software",
@@ -130,7 +130,7 @@ export const perfilEn: Perfil = {
     },
     {
       nome: "Modeling skills",
-      categoria: "0 · tooling",
+      categoria: "not to scale · tooling",
       descricao:
         "Custom agent skills (modelagem-requisitos and modelagem-caso-uso) producing FR/NFR/BR tables, traceability matrices, and PlantUML diagrams.",
       etiqueta: "internal",
@@ -158,7 +158,7 @@ export const perfilEn: Perfil = {
       },
       {
         frente: "Research · 6th term",
-        escala: "0 · meta",
+        escala: "not to scale · meta",
         titulo: "Code review intensity vs. module coupling",
         detalhe:
           "Studying with Athos and Mateus (advised by Prof. Danilo Maia) whether stricter review intensity slows or shifts structural coupling growth across commit histories.",
@@ -172,7 +172,7 @@ export const perfilEn: Perfil = {
       },
       {
         frente: "Personal builds",
-        escala: "0 · craft",
+        escala: "not to scale · craft",
         titulo: "Rodagem, Enki, and llm-bench",
         detalhe:
           "Refining Rodagem’s offline-first sync workflow with supervised agents in Orca, polishing the native Rust/GPUI timer Enki, and locking down parameters for llm-bench’s official collection.",
@@ -184,7 +184,7 @@ export const perfilEn: Perfil = {
 
   colophon: {
     abertura:
-      "Designed as a field instrument: restrained visuals inspired by Braun and Teenage Engineering Field, tuned for 30-second recruiter scans and deep technical inspection alike.",
+      "This portfolio is drawn as a topographic sheet: the real geography between western Bahia and Belo Horizonte, and a scale bar that runs from a soybean leaf (10 cm) to a satellite orbit (786 km). Quick to scan for recruiters, deep enough for anyone who wants to audit the decisions.",
     arquitetura: [
       {
         item: "Stack",
@@ -200,11 +200,11 @@ export const perfilEn: Perfil = {
       },
       {
         item: "Typography",
-        detalhe: "Funnel Display (headings & highlights) and Funnel Sans (UI & prose), paired with crisp Lucide icons.",
+        detalhe: "Archivo, a single family with a width axis: wide capitals for map lettering, normal width for reading, tabular figures on the scales. Lucide icons.",
       },
       {
-        item: "Tactile audio",
-        detalhe: "Muted by default. When toggled in the top strip, synthesizes a tiny mechanical detent click via the Web Audio API — zero audio files.",
+        item: "Map",
+        detalhe: "A schematic relief computed in code, with 100 m contour lines traced by marching squares, hypsometric tints and real rivers (São Francisco, Rio Grande, Rio das Velhas). Rivers and cities are in the right place; the relief is approximate.",
       },
     ],
     agentesTitulo: "Agent transparency",

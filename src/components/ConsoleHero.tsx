@@ -234,12 +234,12 @@ export function ConsoleHero({
   return (
     <div className="flex flex-col gap-3">
       <div className="oled-screen relative flex min-h-[282px] flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2 border-b border-screen-line pb-2.5 text-xs font-medium">
-          <span className="inline-flex items-center gap-2 text-screen-sig">
-            {aba === "signal" && <Activity className="size-3.5" strokeWidth={1.8} aria-hidden />}
-            {aba === "rota" && <MapPin className="size-3.5" strokeWidth={1.8} aria-hidden />}
-            {aba === "audit" && <SlidersHorizontal className="size-3.5" strokeWidth={1.8} aria-hidden />}
-            {aba === "bench" && <BarChart3 className="size-3.5" strokeWidth={1.8} aria-hidden />}
+        <div className="flex items-center justify-between gap-2 border-b border-screen-line pb-2.5 text-2xs font-medium sm:text-xs">
+          <span className="inline-flex min-w-0 items-center gap-2 text-screen-sig">
+            {aba === "signal" && <Activity className="size-3.5 shrink-0" strokeWidth={1.8} aria-hidden />}
+            {aba === "rota" && <MapPin className="size-3.5 shrink-0" strokeWidth={1.8} aria-hidden />}
+            {aba === "audit" && <SlidersHorizontal className="size-3.5 shrink-0" strokeWidth={1.8} aria-hidden />}
+            {aba === "bench" && <BarChart3 className="size-3.5 shrink-0" strokeWidth={1.8} aria-hidden />}
             <span>
               {aba === "signal" && (pt ? "Separando sinal de ruído" : "Separating signal from noise")}
               {aba === "rota" && (pt ? "De onde vêm os projetos" : "Where the projects come from")}
@@ -247,7 +247,7 @@ export function ConsoleHero({
               {aba === "bench" && (pt ? "Piloto com 5 agentes de IA" : "Pilot with 5 AI agents")}
             </span>
           </span>
-          <span className="text-screen-muted tabular">
+          <span className="shrink-0 whitespace-nowrap text-screen-muted tabular">
             {aba === "signal" && nivelTexto}
             {aba === "rota" && (pinoAtivo.loc === "ba" ? "Bahia" : "BH")}
             {aba === "audit" && (modoReal ? (pt ? "Na prática" : "In practice") : "Pitch")}
@@ -302,10 +302,10 @@ export function ConsoleHero({
                 <animateMotion dur="4.2s" repeatCount="indefinite" path="M98 80 Q195 22 280 126" />
               </circle>
 
-              <text x="98" y="25" textAnchor="middle" className="text-[10.5px] font-medium" fill="#97b2a4">
+              <text x="98" y="25" textAnchor="middle" className="text-2xs font-medium" fill="#97b2a4">
                 {pt ? "Oeste da Bahia" : "Western Bahia"}
               </text>
-              <text x="280" y="72" textAnchor="middle" className="text-[10.5px] font-medium" fill="#97b2a4">
+              <text x="280" y="72" textAnchor="middle" className="text-2xs font-medium" fill="#97b2a4">
                 Belo Horizonte
               </text>
 
@@ -338,8 +338,8 @@ export function ConsoleHero({
                 );
               })}
             </svg>
-            <div className="flex items-center justify-between border-t border-screen-line pt-2.5 text-xs">
-              <span className="truncate text-screen-ink">
+            <div className="flex items-center justify-between gap-3 border-t border-screen-line pt-2.5 text-xs">
+              <span className="min-w-0 text-screen-ink">
                 <strong className="font-medium">{pinoAtivo.label}</strong>
                 <span className="text-screen-muted">
                   {" · "}
@@ -369,7 +369,7 @@ export function ConsoleHero({
                   key={row.tag}
                   className="rounded-lg border border-screen-line bg-screen-2/85 px-3 py-2"
                 >
-                  <div className="flex items-center justify-between text-[11px] font-medium">
+                  <div className="flex items-center justify-between text-2xs font-medium">
                     <span className="text-screen-amber">{row.tag}</span>
                     <span className={modoReal ? "text-screen-sig" : "text-screen-hot"}>
                       {modoReal ? (pt ? "Real" : "Real") : "Pitch"}
@@ -462,7 +462,7 @@ export function ConsoleHero({
                         <strong className="font-medium">{d.nome}</strong>
                         <span className="text-screen-muted"> · {d.lang}</span>
                         {d.obsPt && (
-                          <span className="ml-1.5 text-[11px] text-screen-amber">
+                          <span className="ml-1.5 text-2xs text-screen-amber">
                             ({pt ? d.obsPt : d.obsEn})
                           </span>
                         )}
@@ -527,7 +527,7 @@ export function ConsoleHero({
                 tocarClique("forte");
                 setAba(item.id);
               }}
-              className={`key-cap flex cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-medium ${
+              className={`key-cap flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-2xs font-medium leading-tight sm:flex-row sm:gap-1.5 sm:px-2 sm:text-xs ${
                 ativa ? "border-accent! text-ink" : "text-ink-2 hover:text-ink"
               }`}
             >
@@ -536,7 +536,7 @@ export function ConsoleHero({
                 strokeWidth={1.8}
                 aria-hidden
               />
-              <span className="truncate">{item.rotulo}</span>
+              <span className="max-w-full truncate">{item.rotulo}</span>
             </button>
           );
         })}

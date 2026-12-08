@@ -14,7 +14,7 @@ function Hortifruti({ t }: { t: Rotulos }) {
   ];
   return (
     <>
-      <rect className="d-line" x="62" y="42" width="124" height="162" rx="6" />
+      <rect className="d-line" x="62" y="42" width="124" height="162" />
       <path className="d-soft" d="M80 66h86M80 86h60M80 105h86M80 124h60M80 142h86M80 162h64M80 182h80" />
       <text className="d-lbl" x="62" y="32">{t.extrato}</text>
       <text className="d-lbl" x="308" y="32">{t.lancamentos}</text>
@@ -43,7 +43,7 @@ function Rodagem({ t }: { t: Rotulos }) {
     <>
       {/* App offline + SQLite */}
       <rect className="d-line" x="48" y="64" width="90" height="114" rx="8" />
-      <rect className="d-fill-soft" x="60" y="96" width="66" height="62" rx="4" />
+      <rect className="d-fill-soft" x="60" y="96" width="66" height="62" />
       <path className="d-soft" d="M68 112h50M68 128h38M68 144h44" />
       <path className="d-acc-line" d="M76 80l10-6M94 74l-10 10" />
       <text className="d-lbl-acc" x="93" y="54" textAnchor="middle">{t.semSinal}</text>
@@ -64,15 +64,15 @@ function Rodagem({ t }: { t: Rotulos }) {
       </circle>
 
       {/* OpenAPI / API central (fundo opaco para as partículas passarem por trás) */}
-      <rect x="226" y="88" width="76" height="66" rx="6" fill="var(--screen)" stroke="var(--screen-ink)" strokeWidth="1.35" />
+      <rect x="226" y="88" width="76" height="66" fill="var(--screen)" stroke="var(--screen-ink)" strokeWidth="1.35" />
       <text className="d-lbl" x="264" y="118" textAnchor="middle">API</text>
       <text className="d-lbl" x="264" y="132" textAnchor="middle">OpenAPI</text>
 
       {/* Bifurcação Frete (margem) × Fazenda (custo) */}
       <path className="d-soft" d="M302 121c28 0 28-44 58-44M302 121c28 0 28 44 58 44" />
-      <rect className="d-line" x="360" y="56" width="76" height="42" rx="5" />
+      <rect className="d-line" x="360" y="56" width="76" height="42" />
       <path className="d-acc-line" d="M372 84l14-12 10 6 18-14" />
-      <rect className="d-line" x="360" y="144" width="76" height="42" rx="5" />
+      <rect className="d-line" x="360" y="144" width="76" height="42" />
       <path className="d-soft" d="M372 165h52M372 174h34" />
       <text className="d-lbl" x="398" y="206" textAnchor="middle">{t.freteFazenda}</text>
     </>
@@ -89,15 +89,15 @@ function Biblioo({ t }: { t: Rotulos }) {
         <animate attributeName="r" values="0;6;0;0" keyTimes="0;.15;.3;1" dur="2.8s" repeatCount="indefinite" />
       </circle>
       <path className="d-soft" d="M116 120H186" />
-      <rect className="d-line" x="192" y="106" width="26" height="26" rx="3" transform="rotate(45 205 119)" />
+      <rect className="d-line" x="192" y="106" width="26" height="26" transform="rotate(45 205 119)" />
       <path className="d-soft" d="M224 119c30 0 30-48 62-48M224 119c30 0 30 50 62 50" />
       <g className="d-line">
         {[63, 161].map((y) =>
-          [294, 311, 328].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="11" height="16" rx="2" />),
+          [294, 311, 328].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="11" height="16" />),
         )}
       </g>
       <path className="d-soft" d="M346 71h38M346 169h48" />
-      <rect className="d-line" x="386" y="50" width="60" height="40" rx="5" />
+      <rect className="d-line" x="386" y="50" width="60" height="40" />
       <path className="d-line" d="M408 98h16" />
       <rect className="d-line" x="398" y="142" width="30" height="54" rx="7" />
       <text className="d-lbl" x="84" y="176" textAnchor="middle">{t.banco}</text>
@@ -146,8 +146,8 @@ function AtlasLeaf({ t }: { t: Rotulos }) {
       <line className="d-acc-line" x1="164" y1="0" x2="316" y2="0" opacity=".7" transform="translate(0 44)">
         <animateTransform attributeName="transform" type="translate" values="0 44;0 194;0 44" dur="3.2s" repeatCount="indefinite" />
       </line>
-      <rect className="d-line" x="378" y="48" width="12" height="144" rx="6" />
-      <rect className="d-dot" x="380" width="8" rx="4" y="190" height="0">
+      <rect className="d-line" x="378" y="48" width="12" height="144" />
+      <rect className="d-dot" x="380" width="8" y="190" height="0">
         <animate attributeName="height" values="0;120;120;0;50;50;0" keyTimes={tempos} dur="6s" repeatCount="indefinite" />
         <animate attributeName="y" values="190;70;70;190;140;140;190" keyTimes={tempos} dur="6s" repeatCount="indefinite" />
       </rect>
@@ -176,13 +176,15 @@ function ArgosNdvi({ t }: { t: Rotulos }) {
     [0, 3, 0.2], [1, 3, 0.5], [2, 3, 0.8], [3, 3, 0.8], [4, 3, 0.5], [5, 3, 0.5],
   ];
   const nuvem = new Set(["3-1", "4-1", "3-2"]);
+  // Rampa NDVI em falsa-cor (palha → verde-claro → verde fundo); nuvem SCL em cinza hachurado.
+  const rampa = (v: number) => (v < 0.35 ? "#d6bf74" : v < 0.65 ? "#93b55e" : "var(--veg-ink)");
   return (
     <>
       {/* Cena grande (não baixada) */}
-      <rect className="d-soft" x="52" y="38" width="166" height="164" rx="4" strokeDasharray="3 4" />
+      <rect className="d-soft" x="52" y="38" width="166" height="164" strokeDasharray="3 4" />
       <text className="d-lbl" x="62" y="54">COG · S2 L2A</text>
       {/* Janela de range request */}
-      <rect className="d-acc-line" x="98" y="76" width="84" height="72" rx="2" />
+      <rect className="d-acc-line" x="98" y="76" width="84" height="72" />
       <polygon className="d-line" points="108,88 168,84 174,136 116,140" />
       <text className="d-lbl" x="140" y="168" textAnchor="middle">HTTP Range</text>
 
@@ -195,29 +197,24 @@ function ArgosNdvi({ t }: { t: Rotulos }) {
       <g transform="translate(272 64)">
         {celulas.map(([cx, cy, op]) => {
           const ehNuvem = nuvem.has(`${cx}-${cy}`);
-          return (
-            <g key={`${cx}-${cy}`}>
-              <rect
-                x={cx * 26}
-                y={cy * 26}
-                width="23"
-                height="23"
-                rx="2"
-                fill={ehNuvem ? "var(--screen-hot)" : "var(--screen-sig)"}
-                opacity={ehNuvem ? undefined : op * 0.42}
-                className={ehNuvem ? "d-scl" : undefined}
-              />
-              {ehNuvem && (
+          const x = cx * 26;
+          const y = cy * 26;
+          if (ehNuvem) {
+            return (
+              <g key={`${cx}-${cy}`} className="d-scl">
+                <rect x={x} y={y} width="23" height="23" fill="var(--paper-sunk)" stroke="var(--ink-3)" strokeWidth="1" />
                 <path
-                  className="d-acc-line"
-                  d={`M${cx * 26 + 4} ${cy * 26 + 4}l15 15`}
-                  strokeWidth="1.2"
+                  d={`M${x} ${y + 8}l15 15M${x} ${y}l23 23M${x + 8} ${y}l15 15`}
+                  stroke="var(--ink-2)"
+                  strokeWidth="1"
+                  fill="none"
                 />
-              )}
-            </g>
-          );
+              </g>
+            );
+          }
+          return <rect key={`${cx}-${cy}`} x={x} y={y} width="23" height="23" fill={rampa(op)} />;
         })}
-        <rect className="d-line" x="-4" y="-4" width="161" height="109" rx="4" />
+        <rect className="d-line" x="-4" y="-4" width="161" height="109" />
       </g>
       <text className="d-lbl" x="350" y="196" textAnchor="middle">{t.talhao}</text>
     </>
@@ -234,12 +231,12 @@ function LlmBench({ t }: { t: Rotulos }) {
   ];
   return (
     <>
-      <rect className="d-line" x="44" y="88" width="76" height="64" rx="5" />
+      <rect className="d-line" x="44" y="88" width="76" height="64" />
       <path className="d-soft" d="M58 110h48M58 122h36M58 134h42" />
       <text className="d-lbl" x="82" y="78" textAnchor="middle">{t.contrato}</text>
 
       {/* Caixa de isolamento */}
-      <rect className="d-soft" x="166" y="42" width="142" height="156" rx="6" strokeDasharray="3 4" />
+      <rect className="d-soft" x="166" y="42" width="142" height="156" strokeDasharray="3 4" />
       <text className="d-lbl" x="237" y="32" textAnchor="middle">{t.sandbox}</text>
 
       {lanes.map((lane) => (
@@ -251,7 +248,7 @@ function LlmBench({ t }: { t: Rotulos }) {
             y={lane.y - 11}
             width="112"
             height="22"
-            rx="3"
+           
           />
           <text className={lane.pass ? "d-lbl" : "d-lbl-acc"} x="190" y={lane.y + 3}>
             {lane.label}
@@ -290,7 +287,7 @@ function LlmBench({ t }: { t: Rotulos }) {
       ))}
 
       {/* Avaliador externo */}
-      <rect className="d-line" x="354" y="60" width="84" height="120" rx="6" />
+      <rect className="d-line" x="354" y="60" width="84" height="120" />
       <text className="d-lbl" x="396" y="48" textAnchor="middle">{t.avaliador}</text>
       <text className="d-lbl" x="396" y="106" textAnchor="middle">35 S</text>
       <text className="d-lbl" x="396" y="126" textAnchor="middle">0 V · 0 U</text>
@@ -313,7 +310,7 @@ function Enki({ t }: { t: Rotulos }) {
       <text className="d-lbl-acc" x="152" y="133" textAnchor="middle">GPUI</text>
 
       {/* Cartão de música / MPRIS */}
-      <rect className="d-line" x="248" y="64" width="166" height="52" rx="6" />
+      <rect className="d-line" x="248" y="64" width="166" height="52" />
       <g transform="translate(264 76)">
         {barras.map((h, i) => (
           <rect
@@ -322,7 +319,7 @@ function Enki({ t }: { t: Rotulos }) {
             y={28 - h}
             width="4"
             height={h}
-            rx="2"
+           
             fill={i === 3 ? "var(--screen-hot)" : "var(--screen-sig)"}
           >
             <animate
@@ -343,7 +340,7 @@ function Enki({ t }: { t: Rotulos }) {
       <text className="d-lbl" x="352" y="94">{t.musica}</text>
 
       {/* SQLite heatmap */}
-      <rect className="d-line" x="248" y="130" width="166" height="48" rx="6" />
+      <rect className="d-line" x="248" y="130" width="166" height="48" />
       <g transform="translate(264 144)">
         {Array.from({ length: 10 }).map((_, col) =>
           [0, 1].map((row) => {
@@ -355,7 +352,7 @@ function Enki({ t }: { t: Rotulos }) {
                 y={row * 12}
                 width="9"
                 height="8"
-                rx="1.5"
+               
                 fill={ativo ? "var(--screen-amber)" : "var(--screen-sig)"}
                 opacity={ativo ? 0.92 : 0.2 + ((col + row) % 3) * 0.16}
               />
@@ -373,9 +370,9 @@ function Enki({ t }: { t: Rotulos }) {
 function BusinessTec({ t }: { t: Rotulos }) {
   return (
     <>
-      <rect className="d-line" x="58" y="64" width="106" height="42" rx="5" />
+      <rect className="d-line" x="58" y="64" width="106" height="42" />
       <text className="d-lbl" x="111" y="89" textAnchor="middle">Useligas</text>
-      <rect className="d-line" x="58" y="134" width="106" height="42" rx="5" />
+      <rect className="d-line" x="58" y="134" width="106" height="42" />
       <text className="d-lbl" x="111" y="159" textAnchor="middle">{t.portais}</text>
       <path className="d-soft" d="M164 85c48 0 48 35 96 35M164 155c48 0 48-35 96-35" />
       <path className="d-soft" d="M370 120h52" />
@@ -386,7 +383,7 @@ function BusinessTec({ t }: { t: Rotulos }) {
         <set attributeName="visibility" to="visible" begin="1.2s" />
         <animateMotion dur="3s" begin="1.2s" repeatCount="indefinite" path="M164 155C212 155 212 120 260 120H422" />
       </circle>
-      <rect x="260" y="92" width="110" height="56" rx="6" fill="var(--screen)" stroke="var(--screen-sig)" strokeWidth="1.55" />
+      <rect x="260" y="92" width="110" height="56" fill="var(--screen)" stroke="var(--screen-sig)" strokeWidth="1.55" />
       <text className="d-lbl-acc" x="315" y="124" textAnchor="middle">{t.acessoUnico}</text>
       <circle className="d-line" cx="430" cy="120" r="8" />
     </>

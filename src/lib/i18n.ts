@@ -233,7 +233,7 @@ export const textos: Record<Idioma, Textos> = {
       "10ms": { curto: "10ms", nome: "Sistemas", sub: "filas & carga" },
       "10cm": { curto: "10cm", nome: "Folha", sub: "visão computacional" },
       "786km": { curto: "786km", nome: "Órbita", sub: "Sentinel-2 / geo" },
-      "0": { curto: "0", nome: "Meta & craft", sub: "evals & nativo" },
+      "0": { curto: "sem escala", nome: "Meta & craft", sub: "evals & nativo" },
     },
     modos: {
       rotulo: "leitura",
@@ -335,7 +335,7 @@ export const textos: Record<Idioma, Textos> = {
       voltar: "← voltar ao painel",
     },
     colophon: {
-      titulo: "Colophon & setup",
+      titulo: "Sobre o site",
       etiqueta: "ESPECIFICAÇÃO · /COLOPHON",
       arquitetura: "Como este site funciona",
       enkiTitulo: "Snapshot do Enki",
@@ -434,7 +434,7 @@ export const textos: Record<Idioma, Textos> = {
       "10ms": { curto: "10ms", nome: "Systems", sub: "queues & load" },
       "10cm": { curto: "10cm", nome: "Leaf", sub: "computer vision" },
       "786km": { curto: "786km", nome: "Orbit", sub: "Sentinel-2 / geo" },
-      "0": { curto: "0", nome: "Meta & craft", sub: "evals & native" },
+      "0": { curto: "not to scale", nome: "Meta & craft", sub: "evals & native" },
     },
     modos: {
       rotulo: "depth",
@@ -536,7 +536,7 @@ export const textos: Record<Idioma, Textos> = {
       voltar: "← back to panel",
     },
     colophon: {
-      titulo: "Colophon & setup",
+      titulo: "Colophon",
       etiqueta: "SPECIFICATION · /COLOPHON",
       arquitetura: "How this site works",
       enkiTitulo: "Enki snapshot",

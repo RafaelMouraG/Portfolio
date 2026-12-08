@@ -7,8 +7,8 @@ export const MODOS: readonly ModoLeitura[] = ["30s", "3min", "lossless"] as cons
 export const LENTES: readonly Lente[] = ["fde", "dados"] as const;
 
 export const ORDEM_ESCALAS: Record<Lente, readonly EscalaId[]> = {
-  // FDE-first: começa no balcão/cliente real e sobe até a órbita e meta/craft.
-  fde: ["1m", "12km", "10ms", "10cm", "786km", "0"],
+  // Padrão: escala física crescente (folha → órbita), depois tempo e meta.
+  fde: ["10cm", "1m", "12km", "786km", "10ms", "0"],
   // Lente Dados/IA: começa na visão computacional, satélite e evals de agentes.
   dados: ["10cm", "786km", "0", "10ms", "12km", "1m"],
 };

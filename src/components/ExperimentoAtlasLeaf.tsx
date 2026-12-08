@@ -114,9 +114,9 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
   return (
     <section
       id="experimento"
-      className="scroll-mt-24 overflow-hidden rounded-xl border border-line-strong bg-surface"
+      className="scroll-mt-24 overflow-hidden border border-line-strong bg-surface"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-recess/70 px-5 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-recess px-5 py-3 sm:px-6">
         <div className="flex items-center gap-2 text-xs font-semibold">
           <Target className="size-4 text-accent" strokeWidth={1.8} aria-hidden />
           <span className="text-ink">
@@ -129,10 +129,10 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
             tocarClique("forte");
             setLimiar(LIMIAR_CALIBRADO);
           }}
-          className={`cursor-pointer rounded border px-2 py-0.5 font-mono text-[10px] transition-colors ${
+          className={`cursor-pointer border px-2 py-1 font-mono text-3xs transition-colors ${
             ehCalibrado
-              ? "border-accent/50 bg-accent-soft text-accent"
-              : "border-line-strong bg-surface text-ink-2 hover:text-ink"
+              ? "border-road bg-road-tint text-road"
+              : "border-ink bg-paper-hi text-ink hover:bg-ink hover:text-paper-hi"
           }`}
         >
           {pt ? "Ir para limiar real (0,565)" : "Snap to real threshold (0.565)"}
@@ -147,17 +147,17 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
         </p>
 
         {/* Controle de limiar */}
-        <div className="mt-5 rounded-lg border border-line bg-recess/55 p-4">
+        <div className="mt-5 border border-line bg-recess p-4">
           <div className="flex items-baseline justify-between gap-4">
             <label
               htmlFor="atlas-slider"
-              className="font-mono text-[11px] uppercase tracking-wider text-ink-2"
+              className="text-2xs font-semibold text-ink-2"
             >
               {pt ? "Limiar mínimo (softmax)" : "Minimum threshold (softmax)"}
             </label>
             <div className="flex items-center gap-2">
               {ehCalibrado && (
-                <span className="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[9.5px] text-accent">
+                <span className="border border-road bg-road-tint px-1.5 py-0.5 font-mono text-3xs text-road">
                   {pt ? "calibrado (val.)" : "calibrated (val.)"}
                 </span>
               )}
@@ -178,7 +178,7 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
               onChange={(e) => setLimiar(Number(e.target.value))}
               className="field-range-light"
             />
-            <div className="mt-1 flex justify-between font-mono text-[10px] text-ink-3 tabular">
+            <div className="mt-1 flex justify-between font-mono text-3xs text-ink-3 tabular">
               <span>{pt ? "0,40 (aceita tudo)" : "0.40 (accept all)"}</span>
               <span className="text-accent">{pt ? "0,565 ★" : "0.565 ★"}</span>
               <span>{pt ? "0,95 (conservador)" : "0.95 (strict)"}</span>
@@ -188,31 +188,31 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
 
         {/* 3 visores de leitura */}
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-line bg-recess/40 px-4 py-3">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
+          <div className="border border-line bg-recess px-4 py-3">
+            <div className="text-3xs font-semibold text-ink-3">
               {pt ? "Acerto nos aceitos" : "Accuracy on accepted"}
             </div>
             <div className="mt-1 font-display text-3xl font-light text-ink tabular">
               {fmt(acc)}%
             </div>
           </div>
-          <div className="rounded-lg border border-line bg-recess/40 px-4 py-3">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
+          <div className="border border-line bg-recess px-4 py-3">
+            <div className="text-3xs font-semibold text-ink-3">
               {pt ? "Cobertura automática" : "Auto-coverage"}
             </div>
             <div className="mt-1 font-display text-3xl font-light text-ink tabular">
               {fmt(cov)}%
             </div>
           </div>
-          <div className="rounded-lg border border-line bg-recess/40 px-4 py-3">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
+          <div className="border border-line bg-recess px-4 py-3">
+            <div className="text-3xs font-semibold text-ink-3">
               {pt ? "Abstenção → revisão" : "Abstained → review"}
             </div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="font-display text-3xl font-light text-accent tabular">
                 {fmt(revisao)}%
               </span>
-              <span className="font-mono text-[10.5px] text-ink-3 tabular">
+              <span className="font-mono text-2xs text-ink-3 tabular">
                 (~{nRevisao} / 2.477)
               </span>
             </div>
@@ -221,10 +221,10 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
 
         {/* 5 amostras reagindo ao limiar */}
         <div className="mt-5">
-          <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
+          <div className="mb-2 text-3xs font-semibold text-ink-3">
             {pt ? "Simulação em 5 fotos de campo" : "Behavior across 5 sample field photos"}
           </div>
-          <div className="divide-y divide-line overflow-hidden rounded-lg border border-line">
+          <div className="divide-y divide-line overflow-hidden border border-line">
             {AMOSTRAS.map((a) => {
               const aceito = a.conf >= limiar;
               const falsoOk = aceito && !a.correto;
@@ -235,31 +235,31 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10.5px] text-ink-3">{a.id}</span>
+                      <span className="font-mono text-2xs text-ink-3">{a.id}</span>
                       <span className="font-medium text-ink">
                         {pt ? a.classePt : a.classeEn}
                       </span>
                       {a.cuidado && (
-                        <span className="rounded bg-warn-soft px-1.5 py-0.5 font-mono text-[9.5px] text-warn">
+                        <span className="border border-sepia bg-warn-soft px-1.5 py-0.5 font-mono text-3xs text-sepia">
                           {pt ? "erro caro" : "costly error"}
                         </span>
                       )}
                     </div>
-                    <div className="mt-0.5 text-[11.5px] text-ink-3">
+                    <div className="mt-0.5 text-2xs text-ink-3">
                       {pt ? a.notaPt : a.notaEn}
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[11px] text-ink-2 tabular">
+                    <span className="font-mono text-2xs text-ink-2 tabular">
                       p = {fmt(a.conf, 2)}
                     </span>
                     <span
-                      className={`w-28 rounded border px-2 py-0.5 text-center font-mono text-[10px] uppercase tracking-wide ${
+                      className={`w-28 border px-2 py-0.5 text-center text-3xs font-semibold ${
                         !aceito
-                          ? "border-accent/40 bg-accent-soft text-accent"
+                          ? "border-road bg-road-tint text-road"
                           : falsoOk
-                            ? "border-warn/50 bg-warn-soft text-warn"
-                            : "border-ok/40 bg-ok-soft text-ok"
+                            ? "border-sepia bg-warn-soft text-sepia"
+                            : "border-veg-ink bg-veg text-veg-ink"
                       }`}
                     >
                       {!aceito
@@ -290,7 +290,7 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
               setVerTabela((v) => !v);
             }}
             aria-expanded={verTabela}
-            className="cursor-pointer font-mono text-[11px] text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            className="cursor-pointer font-mono text-2xs text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-hydro hover:decoration-hydro"
           >
             {verTabela
               ? pt
@@ -302,9 +302,9 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
           </button>
 
           {verTabela && (
-            <div className="mt-3 overflow-x-auto rounded-lg border border-line">
-              <table className="w-full text-left font-mono text-[11px] tabular">
-                <thead className="border-b border-line bg-recess/80 text-[10px] uppercase tracking-wider text-ink-3">
+            <div className="mt-3 overflow-x-auto border border-line">
+              <table className="w-full text-left font-mono text-2xs tabular">
+                <thead className="border-b border-line bg-recess text-3xs font-semibold text-ink-3">
                   <tr>
                     <th className="px-3.5 py-2">{pt ? "Classe" : "Class"}</th>
                     <th className="px-3 py-2 text-right">Recall</th>
@@ -315,11 +315,11 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
                 </thead>
                 <tbody className="divide-y divide-line">
                   {CLASSES_REAIS.map((c) => (
-                    <tr key={c.en} className={c.alerta ? "bg-warn-soft/50" : ""}>
+                    <tr key={c.en} className={c.alerta ? "bg-warn-soft" : ""}>
                       <td className="px-3.5 py-2 font-sans text-xs text-ink">
                         <span>{pt ? c.pt : c.en}</span>
                         {c.alerta && (
-                          <span className="ml-2 font-mono text-[9.5px] text-warn">
+                          <span className="ml-2 font-mono text-3xs text-warn">
                             {" · "}
                             {pt ? "menor precisão" : "lowest precision"}
                           </span>
@@ -345,7 +345,7 @@ export function ExperimentoAtlasLeaf({ idioma }: { idioma: Idioma }) {
           )}
         </div>
 
-        <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-ink-3">
+        <p className="mt-4 border-t border-line pt-3 font-mono text-3xs leading-relaxed text-ink-3">
           {pt
             ? "Transparência: o ponto 0,565 (96,7% de acerto / 97,9% de cobertura), o baseline 95,5% e a tabela de 7 classes são reais do holdout Motorola (field7 v2.0). Valores intermediários do slider e as 5 fotos ilustram a curva de rejeição no navegador porque os pesos ONNX não são hospedados online."
             : "Transparency: the 0.565 anchor (96.7% accuracy / 97.9% coverage), the 95.5% baseline, and the 7-class table are real Motorola holdout numbers (field7 v2.0). Intermediate slider points and the 5 sample cards illustrate the rejection curve client-side since ONNX weights are kept offline."}

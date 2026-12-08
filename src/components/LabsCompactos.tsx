@@ -34,6 +34,24 @@ import type { Idioma } from "@/lib/i18n";
 import { tocarClique } from "@/lib/som";
 
 /* -------------------------------------------------------------------------- */
+/* Legenda de carta: teclas e etiquetas quadradas, traço de 1px.              */
+/* -------------------------------------------------------------------------- */
+const BTN =
+  "inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+const TECLA = `${BTN} border-ink bg-paper-hi text-ink enabled:hover:bg-ink enabled:hover:text-paper-hi`;
+const TECLA_ATIVA = `${BTN} border-ink bg-ink text-paper-hi`;
+const TECLA_OK = `${BTN} border-veg-ink bg-veg text-veg-ink enabled:hover:bg-veg-ink enabled:hover:text-paper-hi`;
+const TECLA_ALERTA = `${BTN} border-road bg-road-tint text-road enabled:hover:bg-road enabled:hover:text-paper-hi`;
+const TECLA_SEPIA = `${BTN} border-sepia bg-warn-soft text-sepia enabled:hover:bg-sepia enabled:hover:text-paper-hi`;
+const ETIQUETA = "border border-line-strong px-1.5 py-0.5 text-2xs font-medium";
+
+// Rampa NDVI em falsa-cor: solo (sépia) → palha → verde-claro → lavoura densa (verde fundo).
+const RAMPA_NDVI = ["var(--sepia)", "#d6bf74", "#93b55e", "var(--veg-ink)"] as const;
+// Máscara de nuvem/sombra: cinza claro com hachura a tinta preta.
+const HACHURA_NUVEM =
+  "repeating-linear-gradient(45deg, transparent 0 3px, var(--ink-3) 3px 4px)";
+
+/* -------------------------------------------------------------------------- */
 /* 01 · HORTIFRUTI SANTA LUZIA — Conciliador de Extrato                       */
 /* -------------------------------------------------------------------------- */
 const EXTRATOS = {
@@ -70,16 +88,13 @@ function LabHortifruti({ idioma }: { idioma: Idioma }) {
             <button
               key={b}
               type="button"
+              aria-pressed={banco === b}
               onClick={() => {
                 tocarClique("suave");
                 setBanco(b);
                 setConciliado(false);
               }}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
-                banco === b
-                  ? "border-screen-sig bg-screen-sig/15 text-screen-sig"
-                  : "border-screen-line text-screen-muted hover:text-screen-ink"
-              }`}
+              className={banco === b ? TECLA_ATIVA : TECLA}
             >
               <FileText className="size-3.5" strokeWidth={1.7} aria-hidden />
               <span>{b === "sicoob" ? "Sicoob" : "Banco do Brasil"}</span>
@@ -93,7 +108,7 @@ function LabHortifruti({ idioma }: { idioma: Idioma }) {
             tocarClique(conciliado ? "suave" : "ok");
             setConciliado((v) => !v);
           }}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-screen-amber/70 bg-screen-amber/15 px-3 py-1 text-xs font-medium text-screen-amber transition-colors hover:border-screen-amber"
+          className={`${TECLA_SEPIA} px-3`}
         >
           {conciliado ? (
             <RotateCcw className="size-3.5" strokeWidth={1.8} aria-hidden />
@@ -116,17 +131,17 @@ function LabHortifruti({ idioma }: { idioma: Idioma }) {
         {dados.linhas.map((l) => (
           <li
             key={l.raw}
-            className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-1.5 text-xs transition-all ${
+            className={`flex items-center justify-between gap-2 border px-3 py-1.5 text-xs transition-colors ${
               !conciliado
-                ? "border-screen-line bg-screen-2/70 text-screen-muted"
+                ? "border-screen-line bg-screen-2 text-screen-muted"
                 : l.match
-                  ? "border-screen-sig/40 bg-screen-sig/10 text-screen-ink"
-                  : "border-screen-hot/45 bg-screen-hot/10 text-screen-amber"
+                  ? "border-line-strong bg-veg text-ink"
+                  : "border-sepia bg-warn-soft text-sepia"
             }`}
           >
-            <span className="truncate">{conciliado ? l.norm : l.raw}</span>
+            <span className="min-w-0 break-words">{conciliado ? l.norm : l.raw}</span>
             {conciliado && (
-              <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium">
+              <span className="inline-flex shrink-0 items-center gap-1 text-2xs font-medium">
                 {l.match ? (
                   <>
                     <CheckCircle2 className="size-3.5 text-screen-sig" strokeWidth={2} aria-hidden />
@@ -219,11 +234,7 @@ function LabRodagem({ idioma }: { idioma: Idioma }) {
             tocarClique(online ? "alerta" : "forte");
             setOnline((v) => !v);
           }}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
-            online
-              ? "border-screen-sig/60 bg-screen-sig/15 text-screen-sig"
-              : "border-screen-hot/70 bg-screen-hot/15 text-screen-hot"
-          }`}
+          className={online ? TECLA_OK : TECLA_ALERTA}
         >
           {online ? (
             <Wifi className="size-3.5" strokeWidth={1.8} aria-hidden />
@@ -238,30 +249,24 @@ function LabRodagem({ idioma }: { idioma: Idioma }) {
         <div className="inline-flex gap-1">
           <button
             type="button"
+            aria-pressed={perfil === "motorista"}
             onClick={() => {
               tocarClique("suave");
               setPerfil("motorista");
             }}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
-              perfil === "motorista"
-                ? "border-screen-amber text-screen-amber"
-                : "border-screen-line text-screen-muted hover:text-screen-ink"
-            }`}
+            className={`${perfil === "motorista" ? TECLA_ATIVA : TECLA} gap-1 px-2`}
           >
             <User className="size-3.5" strokeWidth={1.7} aria-hidden />
             <span>{pt ? "Motorista" : "Driver"}</span>
           </button>
           <button
             type="button"
+            aria-pressed={perfil === "dono"}
             onClick={() => {
               tocarClique("suave");
               setPerfil("dono");
             }}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
-              perfil === "dono"
-                ? "border-screen-amber text-screen-amber"
-                : "border-screen-line text-screen-muted hover:text-screen-ink"
-            }`}
+            className={`${perfil === "dono" ? TECLA_ATIVA : TECLA} gap-1 px-2`}
           >
             <Shield className="size-3.5" strokeWidth={1.7} aria-hidden />
             <span>{pt ? "Dono" : "Owner"}</span>
@@ -273,24 +278,24 @@ function LabRodagem({ idioma }: { idioma: Idioma }) {
         <button
           type="button"
           onClick={() => adicionar("frete")}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-screen-line bg-screen-2 px-2.5 py-1 text-xs font-medium text-screen-ink hover:border-screen-sig"
+          className={`${TECLA} gap-1`}
         >
-          <Plus className="size-3.5 text-screen-sig" strokeWidth={2} aria-hidden />
+          <Plus className="size-3.5" strokeWidth={2} aria-hidden />
           <span>{pt ? "Frete" : "Freight"}</span>
         </button>
         <button
           type="button"
           onClick={() => adicionar("fazenda")}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-screen-line bg-screen-2 px-2.5 py-1 text-xs font-medium text-screen-ink hover:border-screen-amber"
+          className={`${TECLA} gap-1`}
         >
-          <Plus className="size-3.5 text-screen-amber" strokeWidth={2} aria-hidden />
+          <Plus className="size-3.5" strokeWidth={2} aria-hidden />
           <span>{pt ? "Fazenda" : "Farm"}</span>
         </button>
         <button
           type="button"
           onClick={sincronizar}
           disabled={!online || pendentes === 0}
-          className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-screen-sig/60 bg-screen-sig/15 px-2.5 py-1 text-xs font-medium text-screen-sig disabled:cursor-not-allowed disabled:opacity-35"
+          className={`${TECLA_OK} ml-auto`}
         >
           <RefreshCw className="size-3.5" strokeWidth={1.8} aria-hidden />
           <span>
@@ -303,7 +308,7 @@ function LabRodagem({ idioma }: { idioma: Idioma }) {
         {itens.map((i) => (
           <li
             key={i.id}
-            className="flex items-center justify-between gap-2 rounded-lg border border-screen-line bg-screen-2/75 px-3 py-1.5 text-xs"
+            className="flex items-center justify-between gap-2 border border-screen-line bg-screen-2 px-3 py-1.5 text-xs"
           >
             <span className="truncate text-screen-ink">
               {pt ? i.descPt : i.descEn}
@@ -313,10 +318,8 @@ function LabRodagem({ idioma }: { idioma: Idioma }) {
                 {perfil === "dono" ? i.valor : pt ? "oculto" : "hidden"}
               </span>
               <span
-                className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
-                  i.synced
-                    ? "bg-screen-sig/15 text-screen-sig"
-                    : "bg-screen-amber/20 text-screen-amber"
+                className={`${ETIQUETA} ${
+                  i.synced ? "bg-veg text-veg-ink" : "bg-paper-hi text-sepia"
                 }`}
               >
                 {i.synced ? (pt ? "Enviado" : "Synced") : pt ? "No celular" : "Local"}
@@ -368,7 +371,7 @@ function LabBibliooMini({ idioma }: { idioma: Idioma }) {
               setMsg(pt ? "Fila fora do ar, mas o aviso ficou salvo no banco." : "Queue is down, notice stayed safe in DB.");
             }
           }}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-screen-sig/60 bg-screen-sig/15 px-2.5 py-1 font-medium text-screen-sig"
+          className={TECLA_OK}
         >
           <Bell className="size-3.5" strokeWidth={1.8} aria-hidden />
           <span>{pt ? "Enviar" : "Send"}</span>
@@ -380,9 +383,9 @@ function LabBibliooMini({ idioma }: { idioma: Idioma }) {
             setDups((d) => d + 1);
             setMsg(pt ? "Aviso repetido bloqueado automaticamente." : "Duplicate notice blocked automatically.");
           }}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-screen-line bg-screen-2 px-2.5 py-1 font-medium text-screen-ink hover:border-screen-amber"
+          className={TECLA}
         >
-          <Copy className="size-3.5 text-screen-muted" strokeWidth={1.7} aria-hidden />
+          <Copy className="size-3.5" strokeWidth={1.7} aria-hidden />
           <span>{pt ? "Repetir" : "Duplicate"}</span>
         </button>
         <button
@@ -400,11 +403,7 @@ function LabBibliooMini({ idioma }: { idioma: Idioma }) {
                   : "Queue restored. Click Replay.",
             );
           }}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium ${
-            up
-              ? "border-screen-hot/60 bg-screen-hot/15 text-screen-hot"
-              : "border-screen-sig/60 bg-screen-sig/15 text-screen-sig"
-          }`}
+          className={up ? TECLA_ALERTA : TECLA_OK}
         >
           {up ? (
             <ZapOff className="size-3.5" strokeWidth={1.8} aria-hidden />
@@ -421,7 +420,7 @@ function LabBibliooMini({ idioma }: { idioma: Idioma }) {
               setEntregues(salvos);
               setMsg(pt ? `${pend} aviso(s) pendente(s) entregue(s)!` : `${pend} pending notice(s) delivered!`);
             }}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-screen-amber bg-screen-amber/20 px-2.5 py-1 font-medium text-screen-amber"
+            className={`${TECLA_SEPIA} gap-1`}
           >
             <RefreshCw className="size-3.5" strokeWidth={1.8} aria-hidden />
             <span>{pt ? `Reenviar (${pend})` : `Replay (${pend})`}</span>
@@ -430,22 +429,22 @@ function LabBibliooMini({ idioma }: { idioma: Idioma }) {
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center tabular">
-        <div className="rounded-lg border border-screen-line bg-screen-2 p-2.5">
-          <div className="inline-flex items-center gap-1 text-[11px] text-screen-muted">
+        <div className="border border-screen-line bg-screen-2 p-2.5">
+          <div className="inline-flex items-center gap-1 text-2xs text-screen-muted">
             <Database className="size-3" strokeWidth={1.7} aria-hidden />
             <span>{pt ? "Banco" : "Database"}</span>
           </div>
           <div className="mt-1 font-display text-2xl font-light text-screen-sig">{salvos}</div>
-          <div className="text-[11px] text-screen-muted">{pt ? "salvos" : "saved"}</div>
+          <div className="text-2xs text-screen-muted">{pt ? "salvos" : "saved"}</div>
         </div>
         <div
-          className={`rounded-lg border p-2.5 transition-colors ${
+          className={`border p-2.5 transition-colors ${
             up
               ? "border-screen-line bg-screen-2"
-              : "border-dashed border-screen-hot bg-screen-hot/10"
+              : "border-dashed border-road bg-road-tint"
           }`}
         >
-          <div className="text-[11px] text-screen-muted">{pt ? "Fila" : "Queue"}</div>
+          <div className="text-2xs text-screen-muted">{pt ? "Fila" : "Queue"}</div>
           <div
             className={`mt-1 text-sm font-semibold leading-8 ${
               up ? "text-screen-sig" : "text-screen-hot"
@@ -453,17 +452,17 @@ function LabBibliooMini({ idioma }: { idioma: Idioma }) {
           >
             {up ? (pt ? "No ar" : "Online") : pt ? "Parada" : "Down"}
           </div>
-          <div className="text-[11px] text-screen-amber">
+          <div className="text-2xs text-screen-amber">
             {pend} {pt ? "na espera" : "waiting"}
           </div>
         </div>
-        <div className="rounded-lg border border-screen-line bg-screen-2 p-2.5">
-          <div className="inline-flex items-center gap-1 text-[11px] text-screen-muted">
-            <Smartphone className="size-3" strokeWidth={1.7} aria-hidden />
-            <span>{pt ? "Entregues" : "Delivered"}</span>
+        <div className="border border-screen-line bg-screen-2 p-2.5">
+          <div className="flex min-w-0 items-center gap-1 text-2xs text-screen-muted">
+            <Smartphone className="size-3 shrink-0" strokeWidth={1.7} aria-hidden />
+            <span className="truncate">{pt ? "Entregues" : "Delivered"}</span>
           </div>
           <div className="mt-1 font-display text-2xl font-light text-screen-ink">{entregues}</div>
-          <div className="text-[11px] text-screen-muted">
+          <div className="text-2xs text-screen-muted">
             {dups} {pt ? "repetidos" : "blocked"}
           </div>
         </div>
@@ -525,7 +524,7 @@ function LabAtlasMini({ idioma }: { idioma: Idioma }) {
             tocarClique("forte");
             setLimiar(57);
           }}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-screen-line px-2 py-0.5 text-[11px] font-medium text-screen-amber hover:border-screen-amber"
+          className={`${TECLA} gap-1 px-2 py-0.5`}
         >
           <Target className="size-3" strokeWidth={1.8} aria-hidden />
           <span>{pt ? "Ideal" : "Default"}</span>
@@ -548,17 +547,17 @@ function LabAtlasMini({ idioma }: { idioma: Idioma }) {
       />
 
       <div className="grid grid-cols-3 gap-2 text-center tabular">
-        <div className="rounded-lg border border-screen-line bg-screen-2 py-1.5">
+        <div className="border border-screen-line bg-screen-2 py-1.5">
           <div className="text-sm font-medium text-screen-sig">{acc}%</div>
-          <div className="text-[11px] text-screen-muted">{pt ? "acerto" : "accuracy"}</div>
+          <div className="text-2xs text-screen-muted">{pt ? "acerto" : "accuracy"}</div>
         </div>
-        <div className="rounded-lg border border-screen-line bg-screen-2 py-1.5">
+        <div className="border border-screen-line bg-screen-2 py-1.5">
           <div className="text-sm font-medium text-screen-ink">{cov}%</div>
-          <div className="text-[11px] text-screen-muted">{pt ? "automático" : "automatic"}</div>
+          <div className="text-2xs text-screen-muted">{pt ? "automático" : "automatic"}</div>
         </div>
-        <div className="rounded-lg border border-screen-line bg-screen-2 py-1.5">
+        <div className="border border-screen-line bg-screen-2 py-1.5">
           <div className="text-sm font-medium text-screen-hot">{100 - cov}%</div>
-          <div className="text-[11px] text-screen-muted">{pt ? "revisão" : "review"}</div>
+          <div className="text-2xs text-screen-muted">{pt ? "revisão" : "review"}</div>
         </div>
       </div>
 
@@ -568,11 +567,11 @@ function LabAtlasMini({ idioma }: { idioma: Idioma }) {
           return (
             <li
               key={ex.nome}
-              className="flex items-center justify-between gap-2 rounded-lg border border-screen-line bg-screen-2/70 px-3 py-1.5 text-xs"
+              className="flex items-center justify-between gap-2 border border-screen-line bg-screen-2 px-3 py-1.5 text-xs"
             >
               <span className="truncate text-screen-ink">{ex.nome}</span>
               <span
-                className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-medium ${
+                className={`inline-flex shrink-0 items-center gap-1 text-2xs font-medium ${
                   !aceito
                     ? "text-screen-amber"
                     : ex.ok
@@ -647,11 +646,7 @@ function LabArgosMini({ idioma }: { idioma: Idioma }) {
             tocarClique("forte");
             setNublada((v) => !v);
           }}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
-            nublada
-              ? "border-screen-hot bg-screen-hot/15 text-screen-hot"
-              : "border-screen-sig/60 bg-screen-sig/15 text-screen-sig"
-          }`}
+          className={nublada ? TECLA_ALERTA : TECLA_OK}
         >
           {nublada ? (
             <Cloud className="size-3.5" strokeWidth={1.8} aria-hidden />
@@ -662,58 +657,53 @@ function LabArgosMini({ idioma }: { idioma: Idioma }) {
         </button>
         <button
           type="button"
+          aria-pressed={scl}
           onClick={() => {
             tocarClique("suave");
             setScl((v) => !v);
           }}
-          className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium ${
-            scl ? "border-screen-amber text-screen-amber" : "border-screen-line text-screen-muted"
-          }`}
+          className={`${scl ? TECLA_ATIVA : TECLA} gap-1`}
         >
           <Filter className="size-3.5" strokeWidth={1.7} aria-hidden />
           <span>{pt ? "Nuvens" : "Clouds"}</span>
         </button>
         <button
           type="button"
+          aria-pressed={filtroMin}
           onClick={() => {
             tocarClique("suave");
             setFiltroMin((v) => !v);
           }}
-          className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium ${
-            filtroMin ? "border-screen-sig text-screen-sig" : "border-screen-line text-screen-muted"
-          }`}
+          className={`${filtroMin ? TECLA_ATIVA : TECLA} gap-1`}
         >
           <Sparkles className="size-3.5" strokeWidth={1.7} aria-hidden />
           <span>{pt ? "Suavizar" : "Smooth"}</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-12 gap-1 rounded-lg border border-screen-line bg-screen-2/80 p-2.5">
+      <div className="grid grid-cols-12 gap-1 border border-screen-line bg-paper-hi p-2.5">
         {dados.cells.map((cell, i) => {
           if (scl && cell.cloud) {
             return (
               <div
                 key={i}
-                className="aspect-square rounded-[2px] border border-screen-hot/70"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,107,74,0.5) 2px, rgba(255,107,74,0.5) 3px)",
-                }}
+                className="aspect-square border border-line-strong bg-paper-sunk"
+                style={{ backgroundImage: HACHURA_NUVEM }}
               />
             );
           }
           const cor =
             cell.v < 0.2
-              ? "#ff6b4a"
+              ? RAMPA_NDVI[0]
               : cell.v < 0.38
-                ? "#f4b84c"
+                ? RAMPA_NDVI[1]
                 : cell.v < 0.56
-                  ? "rgba(108,240,160,0.56)"
-                  : "#6cf0a0";
+                  ? RAMPA_NDVI[2]
+                  : RAMPA_NDVI[3];
           return (
             <div
               key={i}
-              className={`aspect-square rounded-[2px] transition-opacity ${
+              className={`aspect-square transition-opacity ${
                 dados.descartada ? "opacity-25" : "opacity-95"
               }`}
               style={{ backgroundColor: cor }}
@@ -767,17 +757,18 @@ function LabLlmBenchMini({ idioma }: { idioma: Idioma }) {
           <button
             key={k}
             type="button"
+            aria-pressed={modo === k}
             onClick={() => {
               tocarClique("suave");
               setModo(k);
             }}
-            className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium ${
+            className={
               modo === k
                 ? k === "mimo"
-                  ? "border-screen-hot bg-screen-hot/15 text-screen-hot"
-                  : "border-screen-sig bg-screen-sig/15 text-screen-sig"
-                : "border-screen-line text-screen-muted hover:text-screen-ink"
-            }`}
+                  ? `${BTN} border-road bg-road text-paper-hi`
+                  : TECLA_ATIVA
+                : TECLA
+            }
           >
             {lbl}
           </button>
@@ -785,7 +776,7 @@ function LabLlmBenchMini({ idioma }: { idioma: Idioma }) {
       </div>
 
       {modo === "mimo" ? (
-        <div className="rounded-lg border border-screen-hot/45 bg-screen-hot/10 p-3.5 text-xs leading-relaxed">
+        <div className="border border-road bg-road-tint p-3.5 text-xs leading-relaxed">
           <div className="inline-flex items-center gap-1.5 font-semibold text-screen-hot">
             <AlertTriangle className="size-4" strokeWidth={1.8} aria-hidden />
             <span>{pt ? "Pensou demais e não salvou nada" : "Overthought and saved zero files"}</span>
@@ -820,12 +811,16 @@ function LabLlmBenchMini({ idioma }: { idioma: Idioma }) {
                   </span>
                   <span className={p.ok ? "text-screen-sig" : "text-screen-hot"}>{txt}</span>
                 </div>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-screen-2">
+                <div className="mt-1 h-2 overflow-hidden bg-screen-2">
                   <div
-                    className="h-full rounded-full transition-all duration-300"
+                    className="h-full transition-[width] duration-300 motion-reduce:transition-none"
                     style={{
                       width: `${pct}%`,
-                      backgroundColor: p.ok ? (p.id === "Opus" ? "#6cf0a0" : "#f4b84c") : "#ff6b4a",
+                      backgroundColor: p.ok
+                        ? p.id === "Opus"
+                          ? "var(--veg-ink)"
+                          : "var(--contour-index)"
+                        : "var(--road)",
                     }}
                   />
                 </div>
@@ -894,35 +889,34 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
             <button
               key={f}
               type="button"
+              aria-pressed={fase === f}
               onClick={() => {
                 tocarClique("suave");
                 setFase(f);
                 setRodando(false);
                 setSeg(f === "foco" ? 25 * 60 : 5 * 60);
               }}
-              className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium ${
-                fase === f
-                  ? "border-screen-ink text-screen-ink"
-                  : "border-screen-line text-screen-muted hover:text-screen-ink"
-              }`}
+              className={fase === f ? TECLA_ATIVA : TECLA}
             >
               {f === "foco" ? (pt ? "Foco" : "Focus") : pt ? "Pausa" : "Break"}
             </button>
           ))}
         </div>
-        {/* Amostras reais de cor do tema do app */}
-        <div className="flex items-center gap-1.5">
+        {/* Amostras reais de cor do tema do app (dado do produto, não da carta):
+            cada amostra leva contorno a tinta para ler sobre o papel. */}
+        <div className="flex items-center gap-2">
           {ACENTOS.map((cor) => (
             <button
               key={cor}
               type="button"
               aria-label={pt ? `Mudar cor para ${cor}` : `Switch accent color to ${cor}`}
+              aria-pressed={acento === cor}
               onClick={() => {
                 tocarClique("tick");
                 setAcento(cor);
               }}
-              className={`size-3.5 cursor-pointer rounded-[4px] transition-transform ${
-                acento === cor ? "scale-110 ring-1 ring-screen-ink" : "opacity-55 hover:opacity-100"
+              className={`size-4 cursor-pointer border border-ink ${
+                acento === cor ? "outline-2 outline-offset-2 outline-ink" : ""
               }`}
               style={{ backgroundColor: cor }}
             />
@@ -930,10 +924,22 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 py-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 py-1">
         <div className="flex items-center gap-3.5">
           <svg viewBox="0 0 64 64" className="size-16 shrink-0" aria-hidden>
-            <circle cx="32" cy="32" r={r} fill="none" stroke="rgba(151,178,164,0.22)" strokeWidth="3.2" />
+            <circle cx="32" cy="32" r={r} fill="none" stroke="var(--line)" strokeWidth="3.2" />
+            {/* Traço com casco a tinta, como rodovia na carta: lê bem com qualquer acento claro */}
+            <circle
+              cx="32"
+              cy="32"
+              r={r}
+              fill="none"
+              stroke="var(--ink)"
+              strokeWidth="5.2"
+              strokeDasharray={circ}
+              strokeDashoffset={circ * (1 - prog)}
+              transform="rotate(-90 32 32)"
+            />
             <circle
               cx="32"
               cy="32"
@@ -941,7 +947,6 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
               fill="none"
               stroke={acento}
               strokeWidth="3.2"
-              strokeLinecap="round"
               strokeDasharray={circ}
               strokeDashoffset={circ * (1 - prog)}
               transform="rotate(-90 32 32)"
@@ -951,7 +956,12 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
             <div className="font-display text-3xl font-light tracking-tight text-screen-ink tabular">
               {mm}:{ss}
             </div>
-            <div className="text-xs" style={{ color: acento }}>
+            <div className="inline-flex items-center gap-1.5 text-xs text-screen-muted">
+              <span
+                className="inline-block size-2.5 border border-ink"
+                style={{ backgroundColor: acento }}
+                aria-hidden
+              />
               {rodando ? (pt ? "Em andamento" : "Running") : pt ? "Pronto" : "Ready"}
             </div>
           </div>
@@ -965,7 +975,7 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
               if (seg === 0) setSeg(total);
               setRodando((v) => !v);
             }}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-screen"
+            className="inline-flex cursor-pointer items-center gap-1.5 border border-ink px-3 py-1.5 text-xs font-semibold text-ink transition-[filter] hover:brightness-90"
             style={{ backgroundColor: acento }}
           >
             {rodando ? (
@@ -983,14 +993,14 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
               setSeg(total);
             }}
             aria-label={pt ? "Reiniciar timer" : "Reset timer"}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-screen-line text-screen-muted hover:text-screen-ink"
+            className="inline-flex size-8 cursor-pointer items-center justify-center border border-ink bg-paper-hi text-ink transition-colors hover:bg-ink hover:text-paper-hi"
           >
             <RotateCcw className="size-3.5" strokeWidth={1.7} aria-hidden />
           </button>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-screen-line bg-screen-2/80 px-3 py-2 text-xs">
+      <div className="flex items-center justify-between gap-2 border border-screen-line bg-screen-2 px-3 py-2 text-xs">
         <span className="inline-flex min-w-0 items-center gap-2 text-screen-ink">
           <Music className="size-3.5 shrink-0 text-screen-muted" strokeWidth={1.7} aria-hidden />
           <span className="truncate">{FAIXAS[faixaIdx]}</span>
@@ -1001,7 +1011,7 @@ function LabEnkiMini({ idioma }: { idioma: Idioma }) {
             tocarClique("tick");
             setFaixaIdx((i) => (i + 1) % FAIXAS.length);
           }}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-1 text-screen-muted hover:text-screen-ink"
+          className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center border border-ink bg-paper-hi text-ink transition-colors hover:bg-ink hover:text-paper-hi"
           aria-label={pt ? "Próxima faixa" : "Next track"}
         >
           <SkipForward className="size-3.5" strokeWidth={1.75} aria-hidden />

@@ -111,7 +111,7 @@ export function RelogioPomodoro({ idioma }: { idioma: Idioma }) {
         >
           <div className="flex items-center justify-between border-b border-line pb-2.5 text-xs">
             <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-              <Timer className="size-3.5 text-accent" strokeWidth={1.8} aria-hidden />
+              <Timer className="size-3.5 text-ink-3" strokeWidth={1.8} aria-hidden />
               {pt ? "Timer de foco" : "Focus timer"}
             </span>
             <span className="text-ink-3 tabular">

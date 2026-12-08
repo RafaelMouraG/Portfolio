@@ -1,96 +1,60 @@
 import Link from "next/link";
-import { ArrowLeft, Calendar } from "lucide-react";
-import {
-  caminhoAgora,
-  caminhoDaHome,
-  conteudo,
-  textos,
-  type Idioma,
-} from "@/lib/i18n";
+import { ArrowLeft } from "lucide-react";
+import { caminhoAgora, caminhoDaHome, conteudo, textos, type Idioma } from "@/lib/i18n";
 import { BarraInstrumento } from "./BarraInstrumento";
 import { Rodape } from "./Rodape";
 
+/** Caderneta de campo: o que está ativo agora, datado, sem cartões. */
 export function PaginaAgora({ idioma }: { idioma: Idioma }) {
   const { perfil } = conteudo[idioma];
   const t = textos[idioma].agora;
-  const outroIdioma: Idioma = idioma === "pt" ? "en" : "pt";
+  const pt = idioma === "pt";
+  const outroIdioma: Idioma = pt ? "en" : "pt";
 
   return (
     <div className="min-h-screen">
-      <BarraInstrumento
-        idioma={idioma}
-        destinoIdioma={caminhoAgora(outroIdioma)}
-        localAtivo="bh"
-      />
+      <BarraInstrumento idioma={idioma} destinoIdioma={caminhoAgora(outroIdioma)} atual="agora" />
 
-      <main id="conteudo" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <main id="conteudo" className="mx-auto max-w-5xl px-4 pt-8 sm:px-6">
         <Link
           href={caminhoDaHome(idioma)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-accent"
+          className="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-hydro underline"
         >
           <ArrowLeft className="size-4" strokeWidth={1.8} aria-hidden />
-          <span>{idioma === "pt" ? "Voltar" : "Back"}</span>
+          <span>{pt ? "Início" : "Home"}</span>
         </Link>
 
-        <header className="plate mt-6 rounded-2xl p-6 sm:p-10">
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-3">
-            <Calendar className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden />
-            <span>
-              {t.atualizado} {perfil.agora.atualizadoEm}
-            </span>
-          </div>
-          <h1 className="mt-3 font-display text-4xl font-light tracking-[-0.03em] text-ink sm:text-5xl">
+        <header className="mt-8">
+          <h1 className="text-[clamp(2.75rem,7vw,5rem)] leading-none font-bold tracking-[-0.03em] text-ink" style={{ fontStretch: "112%" }}>
             {t.titulo}
           </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-2">
-            {perfil.agora.abertura}
+          <p className="mt-3 text-md font-semibold text-sepia">
+            {t.atualizado} {perfil.agora.atualizadoEm}
           </p>
+          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-2">{perfil.agora.abertura}</p>
         </header>
 
-        <section className="mt-6 space-y-4">
-          {perfil.agora.entradas.map((entrada, i) => (
-            <article
+        <ol className="mt-12 border-t-2 border-ink">
+          {perfil.agora.entradas.map((entrada) => (
+            <li
               key={entrada.titulo}
-              className="plate rounded-2xl p-6 sm:p-7"
+              className="grid gap-x-10 gap-y-2 border-b border-line-strong py-7 sm:grid-cols-[11rem_1fr]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-ink-3">
-                <span className="inline-flex items-center gap-2">
-                  <span className="font-medium text-ink tabular">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span aria-hidden>·</span>
-                  <span className="uppercase tracking-wider">{entrada.frente}</span>
-                </span>
-                <span className="rounded border border-line bg-recess px-2 py-0.5 text-accent">
-                  {entrada.escala}
-                </span>
+              <p className="text-md font-semibold text-ink">{entrada.frente}</p>
+              <div>
+                <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">{entrada.titulo}</h2>
+                <p className="mt-2 max-w-[66ch] text-lg leading-relaxed text-ink-2">{entrada.detalhe}</p>
               </div>
-              <h2 className="mt-2.5 font-display text-2xl font-light tracking-tight text-ink">
-                {entrada.titulo}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-[15px]">
-                {entrada.detalhe}
-              </p>
-            </article>
+            </li>
           ))}
-        </section>
-
-        <section className="mt-6 rounded-xl border border-line bg-recess/70 p-6">
-          <div className="font-mono text-[10.5px] uppercase tracking-wider text-ink-3">
-            {t.fora}
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-ink-2">
-            {perfil.agora.foraDoCodigo}
-          </p>
-        </section>
-
+          <li className="grid gap-x-10 gap-y-2 py-7 sm:grid-cols-[11rem_1fr]">
+            <p className="text-md font-semibold text-ink">{t.fora}</p>
+            <p className="max-w-[66ch] text-lg leading-relaxed text-ink-2">{perfil.agora.foraDoCodigo}</p>
+          </li>
+        </ol>
       </main>
 
-      <Rodape
-        idioma={idioma}
-        destinoIdioma={caminhoAgora(outroIdioma)}
-        compacto
-      />
+      <Rodape idioma={idioma} destinoIdioma={caminhoAgora(outroIdioma)} compacto />
     </div>
   );
 }

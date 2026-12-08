@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "title": "Design System: Rafael Moura — Carta de trabalho",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "oklch(96.8% 0.007 116)",
+        "tonalRamp": [
+          "oklch(15% 0.003 116)",
+          "oklch(27% 0.004 116)",
+          "oklch(39% 0.005 116)",
+          "oklch(51% 0.006 116)",
+          "oklch(63% 0.006 116)",
+          "oklch(75% 0.005 116)",
+          "oklch(86% 0.004 116)",
+          "oklch(95% 0.003 116)"
+        ]
+      },
+      "paper-hi": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(98.7% 0.004 106)",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(27% 0.003 106)",
+          "oklch(39% 0.003 106)",
+          "oklch(51% 0.004 106)",
+          "oklch(63% 0.004 106)",
+          "oklch(75% 0.003 106)",
+          "oklch(86% 0.002 106)",
+          "oklch(95% 0.002 106)"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "canonical": "oklch(93.3% 0.011 118)",
+        "tonalRamp": [
+          "oklch(15% 0.005 118)",
+          "oklch(27% 0.007 118)",
+          "oklch(39% 0.009 118)",
+          "oklch(51% 0.010 118)",
+          "oklch(63% 0.010 118)",
+          "oklch(75% 0.008 118)",
+          "oklch(86% 0.007 118)",
+          "oklch(95% 0.005 118)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Black Plate",
+        "canonical": "oklch(22.7% 0.006 135)",
+        "tonalRamp": [
+          "oklch(15% 0.003 135)",
+          "oklch(27% 0.004 135)",
+          "oklch(39% 0.005 135)",
+          "oklch(51% 0.006 135)",
+          "oklch(63% 0.006 135)",
+          "oklch(75% 0.005 135)",
+          "oklch(86% 0.004 135)",
+          "oklch(95% 0.003 135)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(37.6% 0.013 137)",
+        "tonalRamp": [
+          "oklch(15% 0.007 137)",
+          "oklch(27% 0.009 137)",
+          "oklch(39% 0.011 137)",
+          "oklch(51% 0.013 137)",
+          "oklch(63% 0.012 137)",
+          "oklch(75% 0.010 137)",
+          "oklch(86% 0.008 137)",
+          "oklch(95% 0.007 137)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(48.1% 0.015 138)",
+        "tonalRamp": [
+          "oklch(15% 0.007 138)",
+          "oklch(27% 0.009 138)",
+          "oklch(39% 0.012 138)",
+          "oklch(51% 0.014 138)",
+          "oklch(63% 0.013 138)",
+          "oklch(75% 0.011 138)",
+          "oklch(86% 0.009 138)",
+          "oklch(95% 0.007 138)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(85.2% 0.014 120)",
+        "tonalRamp": [
+          "oklch(15% 0.007 120)",
+          "oklch(27% 0.009 120)",
+          "oklch(39% 0.011 120)",
+          "oklch(51% 0.013 120)",
+          "oklch(63% 0.013 120)",
+          "oklch(75% 0.010 120)",
+          "oklch(86% 0.008 120)",
+          "oklch(95% 0.007 120)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(66.0% 0.014 131)",
+        "tonalRamp": [
+          "oklch(15% 0.007 131)",
+          "oklch(27% 0.009 131)",
+          "oklch(39% 0.011 131)",
+          "oklch(51% 0.014 131)",
+          "oklch(63% 0.013 131)",
+          "oklch(75% 0.011 131)",
+          "oklch(86% 0.009 131)",
+          "oklch(95% 0.007 131)"
+        ]
+      },
+      "sepia": {
+        "role": "tertiary",
+        "displayName": "Relief Sepia",
+        "canonical": "oklch(46.7% 0.105 51)",
+        "tonalRamp": [
+          "oklch(15% 0.051 51)",
+          "oklch(27% 0.067 51)",
+          "oklch(39% 0.083 51)",
+          "oklch(51% 0.099 51)",
+          "oklch(63% 0.094 51)",
+          "oklch(75% 0.078 51)",
+          "oklch(86% 0.063 51)",
+          "oklch(95% 0.051 51)"
+        ]
+      },
+      "contour": {
+        "role": "tertiary",
+        "displayName": "Contour Tan",
+        "canonical": "oklch(74.2% 0.063 62)",
+        "tonalRamp": [
+          "oklch(15% 0.031 62)",
+          "oklch(27% 0.040 62)",
+          "oklch(39% 0.050 62)",
+          "oklch(51% 0.060 62)",
+          "oklch(63% 0.056 62)",
+          "oklch(75% 0.047 62)",
+          "oklch(86% 0.038 62)",
+          "oklch(95% 0.031 62)"
+        ]
+      },
+      "contour-index": {
+        "role": "tertiary",
+        "displayName": "Index Contour",
+        "canonical": "oklch(60.9% 0.084 58)",
+        "tonalRamp": [
+          "oklch(15% 0.041 58)",
+          "oklch(27% 0.054 58)",
+          "oklch(39% 0.067 58)",
+          "oklch(51% 0.080 58)",
+          "oklch(63% 0.075 58)",
+          "oklch(75% 0.063 58)",
+          "oklch(86% 0.051 58)",
+          "oklch(95% 0.041 58)"
+        ]
+      },
+      "hydro": {
+        "role": "secondary",
+        "displayName": "Hydrography Blue",
+        "canonical": "oklch(46.7% 0.135 256)",
+        "tonalRamp": [
+          "oklch(15% 0.066 256)",
+          "oklch(27% 0.087 256)",
+          "oklch(39% 0.107 256)",
+          "oklch(51% 0.128 256)",
+          "oklch(63% 0.121 256)",
+          "oklch(75% 0.100 256)",
+          "oklch(86% 0.082 256)",
+          "oklch(95% 0.066 256)"
+        ]
+      },
+      "hydro-tint": {
+        "role": "secondary",
+        "displayName": "Water Tint",
+        "canonical": "oklch(91.2% 0.023 246)",
+        "tonalRamp": [
+          "oklch(15% 0.011 246)",
+          "oklch(27% 0.015 246)",
+          "oklch(39% 0.019 246)",
+          "oklch(51% 0.022 246)",
+          "oklch(63% 0.021 246)",
+          "oklch(75% 0.017 246)",
+          "oklch(86% 0.014 246)",
+          "oklch(95% 0.011 246)"
+        ]
+      },
+      "veg": {
+        "role": "tertiary",
+        "displayName": "Vegetation Green",
+        "canonical": "oklch(91.8% 0.037 127)",
+        "tonalRamp": [
+          "oklch(15% 0.018 127)",
+          "oklch(27% 0.024 127)",
+          "oklch(39% 0.029 127)",
+          "oklch(51% 0.035 127)",
+          "oklch(63% 0.033 127)",
+          "oklch(75% 0.028 127)",
+          "oklch(86% 0.022 127)",
+          "oklch(95% 0.018 127)"
+        ]
+      },
+      "veg-deep": {
+        "role": "tertiary",
+        "displayName": "Deep Vegetation",
+        "canonical": "oklch(87.2% 0.058 129)",
+        "tonalRamp": [
+          "oklch(15% 0.028 129)",
+          "oklch(27% 0.037 129)",
+          "oklch(39% 0.046 129)",
+          "oklch(51% 0.055 129)",
+          "oklch(63% 0.052 129)",
+          "oklch(75% 0.043 129)",
+          "oklch(86% 0.035 129)",
+          "oklch(95% 0.028 129)"
+        ]
+      },
+      "veg-ink": {
+        "role": "tertiary",
+        "displayName": "Vegetation Ink",
+        "canonical": "oklch(43.6% 0.104 140)",
+        "tonalRamp": [
+          "oklch(15% 0.051 140)",
+          "oklch(27% 0.067 140)",
+          "oklch(39% 0.083 140)",
+          "oklch(51% 0.099 140)",
+          "oklch(63% 0.094 140)",
+          "oklch(75% 0.078 140)",
+          "oklch(86% 0.063 140)",
+          "oklch(95% 0.051 140)"
+        ]
+      },
+      "road": {
+        "role": "primary",
+        "displayName": "Road Red",
+        "canonical": "oklch(49.9% 0.180 29)",
+        "tonalRamp": [
+          "oklch(15% 0.088 29)",
+          "oklch(27% 0.116 29)",
+          "oklch(39% 0.143 29)",
+          "oklch(51% 0.171 29)",
+          "oklch(63% 0.162 29)",
+          "oklch(75% 0.134 29)",
+          "oklch(86% 0.109 29)",
+          "oklch(95% 0.088 29)"
+        ]
+      },
+      "road-tint": {
+        "role": "primary",
+        "displayName": "Road Tint",
+        "canonical": "oklch(91.2% 0.026 29)",
+        "tonalRamp": [
+          "oklch(15% 0.013 29)",
+          "oklch(27% 0.017 29)",
+          "oklch(39% 0.021 29)",
+          "oklch(51% 0.025 29)",
+          "oklch(63% 0.023 29)",
+          "oklch(75% 0.019 29)",
+          "oklch(86% 0.016 29)",
+          "oklch(95% 0.013 29)"
+        ]
+      }
+    },
+    "colorMetaNotes": {
+      "ndvi-ramp": [
+        "var(--sepia)",
+        "#d6bf74",
+        "#93b55e",
+        "var(--veg-ink)"
+      ],
+      "hypsometricBands": [
+        {
+          "to": "450 m",
+          "rgb": "203,224,186"
+        },
+        {
+          "to": "600 m",
+          "rgb": "218,233,201"
+        },
+        {
+          "to": "750 m",
+          "rgb": "233,238,208"
+        },
+        {
+          "to": "900 m",
+          "rgb": "240,233,203"
+        },
+        {
+          "to": "1100 m",
+          "rgb": "233,218,186"
+        },
+        {
+          "to": "above",
+          "rgb": "222,199,166"
+        }
+      ]
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Name H1 on the home sheet; case H1 at clamp(2.5rem,6vw,4.5rem), width 110%."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads such as 'Projetos, por escala'."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet-row titles, case section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead paragraphs, 56–62ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Descriptions and table cells, 62–68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers, figure numbers, definition terms. Sentence case, untracked."
+      },
+      "scale-figure": {
+        "displayName": "Scale figure",
+        "purpose": "Every scale value, always sepia and tabular."
+      },
+      "region-lettering": {
+        "displayName": "Region lettering",
+        "purpose": "Map region and relief names only."
+      },
+      "water-lettering": {
+        "displayName": "Water lettering",
+        "purpose": "Rivers and reservoirs, italic hydro blue, map only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system is flat; every shadow token resolves to none."
+      }
+    ],
+    "borders": [
+      {
+        "name": "neatline",
+        "value": "border: 1px solid var(--ink); outline: 2.5px solid var(--ink); outline-offset: 5px",
+        "purpose": "Page-level sheet edge."
+      },
+      {
+        "name": "frame",
+        "value": "1px solid var(--ink)",
+        "purpose": "Insets, feature article, buttons."
+      },
+      {
+        "name": "row-rule",
+        "value": "1px solid var(--line-strong)",
+        "purpose": "Between list rows."
+      },
+      {
+        "name": "section-rule",
+        "value": "2px solid var(--ink) (top)",
+        "purpose": "Section openers."
+      },
+      {
+        "name": "reserved",
+        "value": "2px dashed var(--ink-3)",
+        "purpose": "Missing-evidence slots."
+      },
+      {
+        "name": "label-halo",
+        "value": "stroke: var(--paper-hi); stroke-width: 4; paint-order: stroke",
+        "purpose": "Behind all map lettering."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--hydro); outline-offset: 2px",
+      "purpose": "Every focusable element."
+    },
+    "motion": [
+      {
+        "name": "draw-in",
+        "value": "stroke-dashoffset 1 → 0, 1.8s cubic-bezier(0.16, 1, 0.3, 1), delays 0.25s / 0.7s",
+        "purpose": "One-time contour and route draw on load; final state under reduced motion."
+      },
+      {
+        "name": "tint-in",
+        "value": "opacity 0 → 1, 1.2s ease-out",
+        "purpose": "Hypsometric tint fade on load (motion-safe only)."
+      },
+      {
+        "name": "state",
+        "value": "140ms ease (colour), 180ms ease (opacity)",
+        "purpose": "Hover inversions and cross-highlight dimming to 38%."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single road-red action per view (CV PDF, live system).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M16 13H8M16 17H8M10 9H8\"/></svg><span>Currículo (PDF)</span></a>",
+      "css": ".ds-btn-primary { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 0.95rem; font-weight: 600; color: #fff; background: var(--road, #b3241b); border: 1px solid var(--road, #b3241b); border-radius: 0; text-decoration: none; transition: background-color 140ms ease, border-color 140ms ease; } .ds-btn-primary:hover { background: var(--ink, #1b1d1a); border-color: var(--ink, #1b1d1a); } .ds-btn-primary:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Opens a case study; turns road red on hover.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\"><span>Ler o estudo de caso</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-ink { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 0.95rem; font-weight: 600; color: var(--paper-hi, #fbfbf8); background: var(--ink, #1b1d1a); border: 1px solid var(--ink, #1b1d1a); border-radius: 0; text-decoration: none; transition: background-color 140ms ease, border-color 140ms ease; } .ds-btn-ink:hover { background: var(--road, #b3241b); border-color: var(--road, #b3241b); } .ds-btn-ink:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Keycap Button",
+      "kind": "button",
+      "refersTo": "button-keycap",
+      "description": "Secondary action (copy email, repository, video); inverts on hover.",
+      "html": "<button class=\"ds-keycap\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg><span>Copiar e-mail</span></button>",
+      "css": ".ds-keycap { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 0.95rem; font-weight: 600; color: var(--ink, #1b1d1a); background: var(--paper-hi, #fbfbf8); border: 1px solid var(--ink, #1b1d1a); border-radius: 0; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-keycap:hover { background: var(--ink, #1b1d1a); color: var(--paper-hi, #fbfbf8); } .ds-keycap:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Toggle",
+      "kind": "chip",
+      "refersTo": "toggle",
+      "description": "Square lab-demo toggle with aria-pressed; pressed state is ink-filled.",
+      "html": "<div class=\"ds-toggles\"><button class=\"ds-toggle\" aria-pressed=\"true\">Sicoob</button><button class=\"ds-toggle\" aria-pressed=\"false\">Banco do Brasil</button></div>",
+      "css": ".ds-toggles { display: flex; gap: 6px; } .ds-toggle { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: inline-flex; align-items: center; padding: 4px 10px; font-size: 12px; font-weight: 500; color: var(--ink, #1b1d1a); background: var(--paper-hi, #fbfbf8); border: 1px solid var(--ink, #1b1d1a); border-radius: 0; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-toggle:hover, .ds-toggle[aria-pressed=\"true\"] { background: var(--ink, #1b1d1a); color: var(--paper-hi, #fbfbf8); } .ds-toggle:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sheet Collar Nav",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky 56px collar: name, links, ⌘K search and language keycaps.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\">Rafael Moura</a><nav class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">Projetos</a><a href=\"#\">Agora</a><a href=\"#\">Sobre o site</a><button class=\"ds-nav-box\" type=\"button\">Buscar <kbd>⌘K</kbd></button><a class=\"ds-nav-box\" href=\"#\">EN</a></nav></header>",
+      "css": ".ds-nav { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 24px; background: var(--paper, #f4f5f0); border-bottom: 1px solid var(--ink, #1b1d1a); } .ds-nav-name { font-size: 1.05rem; font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; color: var(--ink, #1b1d1a); text-decoration: none; } .ds-nav-name:hover { color: var(--road, #b3241b); } .ds-nav-links { display: flex; align-items: center; gap: 8px; } .ds-nav-links > a:not(.ds-nav-box) { padding: 6px 8px; font-size: 0.95rem; font-weight: 500; color: var(--ink-2, #3e433c); text-decoration: none; transition: color 140ms ease; } .ds-nav-links > a:not(.ds-nav-box):hover { color: var(--road, #b3241b); } .ds-nav-links > a[aria-current=\"page\"] { color: var(--ink, #1b1d1a); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.45em; } .ds-nav-box { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--ink, #1b1d1a); background: transparent; border: 1px solid var(--ink, #1b1d1a); border-radius: 0; text-decoration: none; cursor: pointer; } .ds-nav-box kbd { font-family: inherit; font-size: 12px; color: var(--ink-3, #5a6058); } .ds-nav-box:hover { background: var(--ink, #1b1d1a); color: var(--paper-hi, #fbfbf8); } .ds-nav a:focus-visible, .ds-nav button:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sheet Row",
+      "kind": "card",
+      "refersTo": "sheet-frame",
+      "description": "Ruled project row: scale figure + locator, title + line, result; green wash on hover.",
+      "html": "<ol class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-scale\"><span class=\"ds-fig\">12 km</span><svg viewBox=\"0 0 140 14\" width=\"120\" height=\"12\" aria-hidden=\"true\"><g stroke=\"#1b1d1a\" stroke-width=\"1\"><rect x=\"0.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#1b1d1a\"/><rect x=\"20.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#fbfbf8\"/><rect x=\"40.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#1b1d1a\"/><rect x=\"60.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#fbfbf8\"/><rect x=\"80.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#1b1d1a\"/><rect x=\"100.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#fbfbf8\"/><rect x=\"120.5\" y=\"7.5\" width=\"20\" height=\"5\" fill=\"#1b1d1a\"/></g><path d=\"M97 6.5l-4.5-6h9z\" fill=\"#b3241b\"/></svg><span class=\"ds-region\">Oeste da Bahia</span></span><span><span class=\"ds-row-title\">Rodagem</span><span class=\"ds-row-line\">App do motorista e painel do dono; registra tudo sem sinal e sincroniza depois.</span></span><span><span class=\"ds-row-result\">4–5 h</span><span class=\"ds-row-sub\">sem sinal no trajeto</span></span></a></li></ol>",
+      "css": ".ds-rows { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink, #1b1d1a); } .ds-rows li { border-bottom: 1px solid var(--line-strong, #8f948b); } .ds-row { display: grid; grid-template-columns: 9rem 1fr 12rem; gap: 8px 32px; align-items: baseline; padding: 28px 12px; color: inherit; text-decoration: none; transition: background-color 140ms ease; } .ds-row:hover { background: color-mix(in srgb, var(--veg, #dde9cf) 55%, transparent); } .ds-row:hover .ds-row-title { text-decoration: underline; } .ds-row:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; } .ds-row-scale { display: flex; flex-direction: column; gap: 12px; } .ds-fig { font-size: 2.25rem; line-height: 1; font-stretch: 118%; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--sepia, #87461a); } .ds-region { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-stretch: 108%; color: var(--sepia, #87461a); } .ds-row-title { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink, #1b1d1a); } .ds-row-line { display: block; margin-top: 6px; max-width: 62ch; font-size: 15.5px; line-height: 1.625; color: var(--ink-2, #3e433c); } .ds-row-result { display: block; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink, #1b1d1a); } .ds-row-sub { display: block; font-size: 14px; color: var(--ink-2, #3e433c); }"
+    },
+    {
+      "name": "Scale Bar",
+      "kind": "custom",
+      "refersTo": "sheet-frame",
+      "description": "Logarithmic 10 cm–1,000 km bar with road-red project ticks and sepia scale figures.",
+      "html": "<figure class=\"ds-scale\"><div class=\"ds-ticks\"><a href=\"#\" style=\"left:0%\"><b>AtlasLeaf</b><i>10 cm</i><span class=\"ds-tri\"></span></a><a href=\"#\" style=\"left:14.3%\"><b>Hortifruti SL</b><i>1 m</i><span class=\"ds-tri\"></span></a><a href=\"#\" style=\"left:72.5%\"><b>Rodagem</b><i>12 km</i><span class=\"ds-tri\"></span></a></div><div class=\"ds-bar\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class=\"ds-decades\"><span>10 cm</span><span>1 m</span><span>10 m</span><span>100 m</span><span>1 km</span><span>10 km</span><span>100 km</span><span>1.000 km</span></div></figure>",
+      "css": ".ds-scale { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 20px 24px; background: var(--paper-hi, #fbfbf8); } .ds-ticks { position: relative; height: 56px; } .ds-ticks a { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; text-decoration: none; } .ds-ticks b { font-size: 14px; font-weight: 600; color: var(--ink, #1b1d1a); } .ds-ticks i { font-style: normal; font-size: 14px; font-weight: 650; font-stretch: 118%; font-variant-numeric: tabular-nums; color: var(--sepia, #87461a); } .ds-ticks a:hover b { color: var(--road, #b3241b); text-decoration: underline; } .ds-ticks a:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; } .ds-tri { margin-top: 4px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid var(--road, #b3241b); margin-left: -6px; } .ds-bar { display: flex; height: 10px; margin-top: 4px; border: 1px solid var(--ink, #1b1d1a); } .ds-bar span { flex: 1; background: var(--paper-hi, #fbfbf8); } .ds-bar span:nth-child(odd) { background: var(--ink, #1b1d1a); } .ds-decades { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2, #3e433c); }"
+    },
+    {
+      "name": "Reserved Slot",
+      "kind": "custom",
+      "refersTo": "reserved-slot",
+      "description": "Dashed placeholder for evidence the owner has not supplied yet; never a fake image.",
+      "html": "<div class=\"ds-slot\"><p class=\"ds-slot-title\">Espaço reservado</p><p class=\"ds-slot-text\">Captura da tela de conciliação, com dados do cliente ocultos.</p></div>",
+      "css": ".ds-slot { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center; min-height: 160px; padding: 24px 20px; background: var(--paper, #f4f5f0); border: 2px dashed var(--ink-3, #5a6058); border-radius: 0; } .ds-slot p { margin: 0; font-size: 15.5px; } .ds-slot-title { font-weight: 600; color: var(--ink, #1b1d1a); } .ds-slot-text { margin-top: 4px !important; color: var(--ink-2, #3e433c); }"
+    },
+    {
+      "name": "Neatline Sheet",
+      "kind": "card",
+      "refersTo": "sheet-frame",
+      "description": "Page-level sheet with the double neatline; holds the hero map or case header.",
+      "html": "<section class=\"ds-sheet\"><h1>Rafael Moura</h1><p>Backend, integrações e IA aplicada, do processo manual ao sistema em produção.</p><p class=\"ds-sheet-links\"><a href=\"#\">GitHub</a><a href=\"#\">LinkedIn</a></p></section>",
+      "css": ".ds-sheet { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; margin: 8px; padding: 36px; background: var(--paper-hi, #fbfbf8); border: 1px solid var(--ink, #1b1d1a); outline: 2.5px solid var(--ink, #1b1d1a); outline-offset: 5px; } .ds-sheet h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.92; font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; color: var(--ink, #1b1d1a); text-wrap: balance; } .ds-sheet p { margin: 16px 0 0; max-width: 33rem; font-size: 1.375rem; line-height: 1.375; font-weight: 500; color: var(--ink, #1b1d1a); } .ds-sheet-links { display: flex; gap: 20px; font-size: 0.95rem !important; } .ds-sheet-links a { color: var(--hydro, #1b59a3); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-sheet-links a:focus-visible { outline: 2px solid var(--hydro, #1b59a3); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Topographic Sheet",
+    "overview": "The whole site is printed as a carta topográfica in the IBGE tradition: a light map-paper ground, five printing plates (black for lettering and line, sepia for relief and scale, blue for water and links, green for vegetation fills, red for roads and the route), a double neatline around the sheet, graticule crosses with degree values in the margin, and an alternating black and white scale bar. Content behaves like map content: projects are placed by real geography (western Bahia to Belo Horizonte) and by the physical scale their problem lives at, from a 10 cm leaf to a 786 km orbit, on a logarithmic bar that runs 10 cm to 1,000 km.\n\nDensity is that of a well-set reference sheet: generous whitespace inside ruled frames, information carried by hairlines and tables rather than by containers. One variable family (Archivo, with a width axis) does every job; character comes from map-lettering conventions (spaced caps for regions, italic for water, wide tabular figures for scales), not from a second typeface. Surfaces are flat paper; depth is drawn (contours, hypsometric tint, insets), never cast.\n\nThe sheet is honest about what it shows: relief is schematic and labelled as schematic, the BA to BH route is a straight dashed line labelled \"em linha reta\", projects without a physical scale say \"sem escala\" / \"not to scale\", and missing evidence appears as a dashed \"Espaço reservado\" slot, never as a fabricated image or quote. There is no dark theme.",
+    "keyCharacteristics": [
+      "Light map-paper ground with a pure-white sheet (`paper-hi`) inside a double neatline.",
+      "Five-plate palette with strict plate roles; no hue outside the plates except the NDVI data ramp.",
+      "One family, Archivo variable, with width (`wdth`) as the expressive axis.",
+      "Square corners (0–2px), no shadows, hairline rules as structure.",
+      "Map conventions as UI: scale bars, locators, graticule, leader lines, label halos.",
+      "One orchestrated draw-in of contours on load; static under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Plate Rule",
+        "body": "Every colour belongs to a plate and a plate means one thing. Blue is water, links and focus; sepia is relief and scale; green is area; red is road, route, pins and the single primary action. A new element picks its plate by meaning, never by taste.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Road Rule",
+        "body": "Road red fills at most one button per view (the primary action). Elsewhere it appears as line, marker or figure, not as a second filled surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo does everything. Hierarchy comes from weight, width (100–118%) and size; never introduce a mono or a second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lettering Convention Rule",
+        "body": "Spaced caps are reserved for regions and relief on the map. Italic is reserved for water. Any other uppercase tracked label is out of system.",
+        "section": "typography"
+      },
+      {
+        "name": "The Twelve Pixel Floor",
+        "body": "No rendered text below 12px, including map lettering at mobile widths (map labels step up via `max-sm` sizes, e.g. 12→15px, 15→18px) and scale-bar decade labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Sheet Rule",
+        "body": "Nothing floats above the paper. If an element needs separation, give it a rule or a frame, not a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep corners square: 0px on buttons, frames and toggles; nothing above 2px.",
+      "**Do** use the double neatline (1px inner, 2.5px outer at 5px) for a page-level sheet, and 1px ink frames for insets.",
+      "**Do** set scale figures in sepia, wide (118%) and tabular; say \"sem escala\" / \"not to scale\" for projects without a physical scale.",
+      "**Do** letter the map by convention: spaced caps in sepia for regions, italic hydro blue for water, upright ink for places, tabular figures for coordinates, a 4px sheet-white halo behind every label.",
+      "**Do** reserve road red for the primary action, the route, pins and scale pointers, and the measured result figure.",
+      "**Do** use hydrography blue for links and the 2px focus ring (2px offset).",
+      "**Do** keep all rendered text at 12px or larger, including map lettering on mobile.",
+      "**Do** mark missing evidence with a dashed reserved slot, and label schematic relief and straight-line distances as such.",
+      "**Do** separate content with rules (1px `line-strong` between rows, 2px ink above sections) rather than boxes."
+    ],
+    "donts": [
+      "**Don't** add shadows, glows or blurred elevation of any kind.",
+      "**Don't** use rounded cards or pill buttons; don't lay projects out as a card grid.",
+      "**Don't** dress text as code: no monospace face, no terminal or console styling, no dark theme.",
+      "**Don't** put eyebrows or kickers (small uppercase tracked labels) above headings.",
+      "**Don't** use gradient text or decorative gradients; the hypsometric tint is the only graded fill and it encodes elevation.",
+      "**Don't** introduce a hue outside the five plates (the NDVI data ramp sepia → #d6bf74 → #93b55e → veg-ink is the one data-encoding exception).",
+      "**Don't** draw invented geometry presented as real: routes stay straight and labelled, relief stays labelled schematic.",
+      "**Don't** fabricate screenshots, quotes or numbers to fill a slot."
+    ]
+  }
+}

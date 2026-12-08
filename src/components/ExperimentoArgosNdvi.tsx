@@ -78,12 +78,23 @@ function quantil(sorted: number[], p: number): number {
   return sorted[idx];
 }
 
+// Rampa NDVI em falsa-cor de carta: solo exposto (sépia) → palha (baixo vigor)
+// → verde-claro (médio) → lavoura densa (verde fundo da placa de vegetação).
 const COR_CLASSE: Record<0 | 1 | 2 | 3, string> = {
-  0: "#ff5d38",
-  1: "#f4b84c",
-  2: "rgba(108, 240, 160, 0.56)",
-  3: "#6cf0a0",
+  0: "var(--sepia)",
+  1: "#d6bf74",
+  2: "#93b55e",
+  3: "var(--veg-ink)",
 };
+
+// Máscara SCL (nuvem/sombra): cinza claro com hachura a tinta preta.
+const HACHURA_NUVEM =
+  "repeating-linear-gradient(45deg, transparent 0 3px, var(--ink-3) 3px 4px)";
+
+// Legenda de carta: teclas quadradas, traço de 1px a tinta.
+const BTN = "cursor-pointer border px-2.5 py-1.5 font-mono text-2xs transition-colors";
+const TECLA = `${BTN} border-ink bg-paper-hi text-ink hover:bg-ink hover:text-paper-hi`;
+const TECLA_ATIVA = `${BTN} border-ink bg-ink text-paper-hi`;
 
 export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
   const pt = idioma === "pt";
@@ -224,16 +235,16 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
   return (
     <section
       id="experimento"
-      className="scroll-mt-24 overflow-hidden rounded-xl border border-line-strong bg-surface"
+      className="scroll-mt-24 overflow-hidden border border-line-strong bg-surface"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-recess/70 px-5 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-recess px-5 py-3 sm:px-6">
         <div className="flex items-center gap-2 text-xs font-semibold">
           <Satellite className="size-4 text-accent" strokeWidth={1.8} aria-hidden />
           <span className="text-ink">
             {pt ? "Inspetor de talhão Sentinel-2" : "Sentinel-2 plot inspector"}
           </span>
         </div>
-        <span className="font-mono text-[10px] text-ink-3 tabular">
+        <span className="font-mono text-3xs text-ink-3 tabular">
           LEM-BA · ~{fmt(analise.areaTotalHa)} ha · SIRGAS 2000
         </span>
       </div>
@@ -241,17 +252,20 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
       <div className="p-5 sm:p-6">
         {/* Controles do pipeline */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-md border border-line-strong bg-recess p-0.5 font-mono text-[10.5px]">
+          <div className="inline-flex divide-x divide-ink border border-ink font-mono text-2xs">
             {(["limpa", "nublada"] as const).map((op) => (
               <button
                 key={op}
                 type="button"
+                aria-pressed={cena === op}
                 onClick={() => {
                   tocarClique("forte");
                   setCena(op);
                 }}
-                className={`cursor-pointer rounded px-2.5 py-1 transition-colors ${
-                  cena === op ? "detent-ativo font-medium text-ink" : "text-ink-2 hover:text-ink"
+                className={`cursor-pointer px-2.5 py-1.5 transition-colors ${
+                  cena === op
+                    ? "bg-ink font-medium text-paper-hi"
+                    : "bg-paper-hi text-ink hover:bg-paper-sunk"
                 }`}
               >
                 {op === "limpa"
@@ -272,11 +286,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
               tocarClique("suave");
               setUsarScl((v) => !v);
             }}
-            className={`cursor-pointer rounded-md border px-2.5 py-1.5 font-mono text-[10.5px] transition-colors ${
-              usarScl
-                ? "border-accent/50 bg-accent-soft text-accent"
-                : "border-line-strong bg-recess text-ink-2"
-            }`}
+            className={usarScl ? TECLA_ATIVA : TECLA}
           >
             SCL mask: {usarScl ? "ON" : "OFF"}
           </button>
@@ -288,11 +298,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
               tocarClique("suave");
               setUsarAreaMin((v) => !v);
             }}
-            className={`cursor-pointer rounded-md border px-2.5 py-1.5 font-mono text-[10.5px] transition-colors ${
-              usarAreaMin
-                ? "border-accent/50 bg-accent-soft text-accent"
-                : "border-line-strong bg-recess text-ink-2"
-            }`}
+            className={usarAreaMin ? TECLA_ATIVA : TECLA}
           >
             --area-minima: {usarAreaMin ? "ON" : "OFF"}
           </button>
@@ -303,9 +309,9 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
               tocarClique("suave");
               setZoneamento((z) => (z === "absoluto" ? "relativo" : "absoluto"));
             }}
-            className="cursor-pointer rounded-md border border-line-strong bg-recess px-2.5 py-1.5 font-mono text-[10.5px] text-ink-2 transition-colors hover:text-ink"
+            className={TECLA}
           >
-            {pt ? "zoneamento" : "zoning"}: <span className="text-ink">{zoneamento}</span>
+            {pt ? "zoneamento" : "zoning"}: <span className="font-semibold">{zoneamento}</span>
           </button>
 
           <button
@@ -315,11 +321,11 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
               tocarClique("suave");
               setEstadioInicial((v) => !v);
             }}
-            className={`cursor-pointer rounded-md border px-2.5 py-1.5 font-mono text-[10.5px] transition-colors ${
+            className={
               estadioInicial
-                ? "border-warn/50 bg-warn-soft text-warn"
-                : "border-line-strong bg-recess text-ink-2"
-            }`}
+                ? `${BTN} border-sepia bg-sepia text-paper-hi`
+                : TECLA
+            }
           >
             {pt ? "estádio inicial" : "early stage"}: {estadioInicial ? "ON" : "OFF"}
           </button>
@@ -327,8 +333,8 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
 
         <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* Grade espacial do talhão */}
-          <div className="oled-screen rounded-xl p-4 lg:col-span-7">
-            <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-screen-muted">
+          <div className="oled-screen p-4 lg:col-span-7">
+            <div className="mb-2 flex items-center justify-between font-mono text-3xs text-screen-muted">
               <span>-12.1024, -45.7995</span>
               <span>
                 {analise.cenaDescartada
@@ -359,18 +365,15 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
                       <div
                         key={`${r}-${c}`}
                         title={pt ? "Mascarado pela SCL (nuvem/sombra)" : "Masked by SCL (cloud/shadow)"}
-                        className="aspect-square rounded-[2px] border border-screen-hot/75 bg-screen-2"
-                        style={{
-                          backgroundImage:
-                            "repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,93,56,0.5) 2px, rgba(255,93,56,0.5) 3px)",
-                        }}
+                        className="aspect-square border border-line-strong bg-paper-sunk"
+                        style={{ backgroundImage: HACHURA_NUVEM }}
                       />
                     );
                   }
                   return (
                     <div
                       key={`${r}-${c}`}
-                      className={`aspect-square rounded-[2px] transition-opacity ${
+                      className={`aspect-square transition-opacity ${
                         analise.cenaDescartada ? "opacity-30" : "opacity-90"
                       }`}
                       style={{ backgroundColor: COR_CLASSE[cell] }}
@@ -381,7 +384,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
             </div>
 
             {analise.cenaDescartada && (
-              <div className="mt-3 rounded border border-screen-hot/60 bg-screen-hot/15 px-3 py-2 font-mono text-[10.5px] text-screen-hot">
+              <div className="mt-3 border border-road bg-road-tint px-3 py-2 font-mono text-2xs text-road">
                 {pt
                   ? `Cena descartada: ${fmt(analise.pctMascarado)}% mascarado (> limite de 10%). O pipeline recua para a cena anterior sem baixar as bandas B04/B08.`
                   : `Scene rejected: ${fmt(analise.pctMascarado)}% masked (> 10% cap). The pipeline steps back to an older scene without downloading B04/B08.`}
@@ -392,16 +395,16 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
           {/* Telemetria lateral */}
           <div className="space-y-3 lg:col-span-5">
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-lg border border-line bg-recess/45 px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-ink-3">
+              <div className="border border-line bg-recess px-3.5 py-2.5">
+                <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "Área válida" : "Valid area"}
                 </div>
                 <div className="mt-0.5 font-display text-2xl font-light text-ink tabular">
                   {fmt(analise.areaValidaHa)} ha
                 </div>
               </div>
-              <div className="rounded-lg border border-line bg-recess/45 px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-ink-3">
+              <div className="border border-line bg-recess px-3.5 py-2.5">
+                <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "Mascarado (SCL)" : "Masked (SCL)"}
                 </div>
                 <div
@@ -412,16 +415,16 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
                   {fmt(analise.pctMascarado)}%
                 </div>
               </div>
-              <div className="rounded-lg border border-line bg-recess/45 px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-ink-3">
+              <div className="border border-line bg-recess px-3.5 py-2.5">
+                <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "NDVI médio" : "Mean NDVI"}
                 </div>
                 <div className="mt-0.5 font-display text-2xl font-light text-ink tabular">
                   {fmt(analise.media, 2)}
                 </div>
               </div>
-              <div className="rounded-lg border border-line bg-recess/45 px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-ink-3">
+              <div className="border border-line bg-recess px-3.5 py-2.5">
+                <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "NDVI mediano" : "Median NDVI"}
                 </div>
                 <div className="mt-0.5 font-display text-2xl font-light text-ink tabular">
@@ -431,8 +434,8 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
             </div>
 
             {/* Barras de zoneamento */}
-            <div className="rounded-lg border border-line bg-surface p-3.5">
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-3">
+            <div className="border border-line bg-surface p-3.5">
+              <div className="mb-2 flex items-center justify-between text-3xs font-semibold text-ink-3">
                 <span>{pt ? "Zonas (hectares)" : "Zones (hectares)"}</span>
                 {usarAreaMin && (
                   <span>
@@ -444,15 +447,22 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
               <div className="space-y-2">
                 {([3, 2, 1, 0] as const).map((cls) => (
                   <div key={cls}>
-                    <div className="flex justify-between font-mono text-[10.5px] text-ink-2 tabular">
-                      <span>{nomesZona[cls]}</span>
+                    <div className="flex justify-between font-mono text-2xs text-ink-2 tabular">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span
+                          className="inline-block size-2.5 border border-line-strong"
+                          style={{ backgroundColor: COR_CLASSE[cls] }}
+                          aria-hidden
+                        />
+                        {nomesZona[cls]}
+                      </span>
                       <span>
                         {fmt(analise.zonasHa[cls])} ha ({fmt(analise.zonasPct[cls], 0)}%)
                       </span>
                     </div>
-                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-recess">
+                    <div className="mt-1 h-2 overflow-hidden bg-recess">
                       <div
-                        className="h-full rounded-full transition-all duration-300"
+                        className="h-full transition-[width] duration-300 motion-reduce:transition-none"
                         style={{
                           width: `${Math.min(100, analise.zonasPct[cls])}%`,
                           backgroundColor: COR_CLASSE[cls],
@@ -466,14 +476,14 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
 
             {/* Status de alerta / aviso */}
             <div
-              className={`rounded-lg border px-3.5 py-2.5 font-mono text-[10.5px] leading-relaxed ${
+              className={`border px-3.5 py-2.5 font-mono text-2xs leading-relaxed ${
                 analise.cenaDescartada
-                  ? "border-accent/40 bg-accent-soft text-accent"
+                  ? "border-road bg-road-tint text-road"
                   : analise.suprimidoEstadio
-                    ? "border-warn/45 bg-warn-soft text-warn"
+                    ? "border-sepia bg-warn-soft text-sepia"
                     : analise.alertaBaixoVigor
-                      ? "border-accent/40 bg-accent-soft text-accent"
-                      : "border-ok/40 bg-ok-soft text-ok"
+                      ? "border-road bg-road-tint text-road"
+                      : "border-veg-ink bg-veg text-veg-ink"
               }`}
             >
               {analise.cenaDescartada
@@ -495,7 +505,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
           </div>
         </div>
 
-        <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-ink-3">
+        <p className="mt-4 border-t border-line pt-3 font-mono text-3xs leading-relaxed text-ink-3">
           {pt
             ? "Simulação determinística no navegador reproduzindo as regras reais do argos-ndvi sobre o polígono fictício de ~47 ha (coordenadas de propriedades reais nunca são versionadas)."
             : "Deterministic browser simulation mirroring argos-ndvi’s real pipeline rules on the fictitious ~47 ha test polygon (real farm coordinates are never committed)."}

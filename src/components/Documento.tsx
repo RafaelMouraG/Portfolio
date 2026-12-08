@@ -1,22 +1,19 @@
 import type { ReactNode } from "react";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "@/app/globals.css";
 import { perfil } from "@/content/perfil";
 import { textos, type Idioma } from "@/lib/i18n";
 import { EasterEgg } from "./EasterEgg";
 import { PaletaComandos } from "./PaletaComandos";
 
-const funnelDisplay = Funnel_Display({
-  variable: "--font-funnel-display",
-  subsets: ["latin"],
+/* Uma família só, com eixo de largura: letreiro de carta (caixa-alta larga),
+ * texto corrido (largura normal) e algarismos tabulares nas escalas. */
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  style: ["normal", "italic"],
 });
-
-const funnelSans = Funnel_Sans({
-  variable: "--font-funnel-sans",
-  subsets: ["latin"],
-});
-
-const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem('fu:tema');if(t==='night'){document.documentElement.dataset.theme='night';}}catch(e){}})();`;
 
 export function Documento({
   lang,
@@ -28,14 +25,8 @@ export function Documento({
   children: ReactNode;
 }) {
   return (
-    <html
-      lang={lang}
-      data-theme="day"
-      suppressHydrationWarning
-      className={`${funnelDisplay.variable} ${funnelSans.variable} h-full antialiased`}
-    >
+    <html lang={lang} className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
         <a href="#conteudo" className="skip-link">
           {textos[idioma].skip}
         </a>
