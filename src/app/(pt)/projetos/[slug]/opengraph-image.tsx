@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { projetos } from "@/content/projetos";
+import { rotuloEscala } from "@/lib/escala";
 import { ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
@@ -18,5 +19,6 @@ export default async function Image({
   const { slug } = await params;
   const projeto = projetos.find((p) => p.slug === slug);
   if (!projeto) notFound();
-  return ogImage(projeto.titulo, projeto.resumo, projeto.escalaRotulo);
+  // Sem escala física (escala "0"): sem rótulo de escala.
+  return ogImage(projeto.titulo, projeto.resumo, rotuloEscala(projeto) ?? "");
 }

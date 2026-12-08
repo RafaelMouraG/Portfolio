@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { caminhoDoCase, conteudo } from "@/lib/i18n";
+import { caminhoDaHome, caminhoDoCase, conteudo, type Idioma } from "@/lib/i18n";
 import {
   COS_FOCO,
   FOCO,
@@ -24,15 +24,19 @@ import {
   type Vec,
 } from "./geo";
 
-const { perfil, projetos } = conteudo.pt;
-const cvPrincipal = perfil.curriculos.find((c) => c.principal) ?? perfil.curriculos[0];
 const KM_ROTA = Math.round(distanciaKm(LUGARES.oeste, LUGARES.bh));
 const ORDEM_ESCALA = ["786km", "12km", "1m", "10cm", "10ms", "0"];
 const porEscala = <T extends { escala: string }>(a: T, b: T) =>
   ORDEM_ESCALA.indexOf(a.escala) - ORDEM_ESCALA.indexOf(b.escala);
 /* Projetos sem escala física (escala "0") ficam sem rótulo: o texto do case explica. */
 const rotuloEscala = (p: { escala: string; escalaRotulo: string }) => (p.escala === "0" ? null : p.escalaRotulo);
-const PROJETOS_BH = projetos.filter((p) => p.local === "bh").sort(porEscala);
+
+/* Conteúdo por idioma: a mesma descida em PT (/) e EN (/en). */
+function dados(idioma: Idioma) {
+  const { perfil, projetos } = conteudo[idioma];
+  const cv = perfil.curriculos.find((c) => c.principal) ?? perfil.curriculos[0];
+  return { perfil, projetos, cv };
+}
 
 /* ── Linha do tempo: 1 unidade = 100svh de rolagem ───────────────────── */
 
@@ -48,6 +52,17 @@ const TRECHOS = [
   { id: "escuro", u: 1.0, nome: "" },
 ] as const;
 type TrechoId = (typeof TRECHOS)[number]["id"];
+const NOME_EN: Record<TrechoId, string> = {
+  terra: "Earth",
+  atmosfera: "Atmosphere",
+  brasil: "Central Brazil",
+  oeste: "Western Bahia",
+  talhao: "Plot",
+  campo: "Field",
+  folha: "Leaf",
+  escuro: "",
+};
+const nomeTrecho = (tr: (typeof TRECHOS)[number], idioma: Idioma) => (idioma === "en" ? NOME_EN[tr.id] : tr.nome);
 const ESTACOES = TRECHOS.filter((t) => t.nome);
 
 const INICIO: Record<TrechoId, number> = (() => {
@@ -155,8 +170,8 @@ const CARTOES: Cartao[] = [
   { chave: "atlasleaf", de: I.folha + 0.15, ate: I.folha + 1.1, ancora: { tipo: "tela", x: 0.66, y: 0.56 }, lado: "esq", faixa: "baixa" },
 ];
 
-function projeto(slug: string) {
-  const p = projetos.find((x) => x.slug === slug);
+function projeto(slug: string, idioma: Idioma) {
+  const p = conteudo[idioma].projetos.find((x) => x.slug === slug);
   if (!p) throw new Error(`projeto ausente: ${slug}`);
   return p;
 }
@@ -165,24 +180,42 @@ function projeto(slug: string) {
 
 const FOTO = { src: "/descida/campo-drone.webp", w: 2880, h: 1920 };
 
-function creditoDe(t: number, curto: boolean): string {
-  if (t < INICIO.atmosfera + 0.35) return curto ? "NASA EPIC · 28/12/2021" : TERRA.credito;
-  if (t < INICIO.campo + 0.05) return curto ? "Sentinel-2 · EOX · CC BY 4.0" : MOSAICOS[0].credito;
-  if (t < INICIO.folha + 0.2) return curto ? "Foto: Rafael Moura, 2021" : "Foto de drone: Rafael Moura · oeste da Bahia, dez 2021";
+function creditoDe(t: number, curto: boolean, idioma: Idioma): string {
+  const en = idioma === "en";
+  if (t < INICIO.atmosfera + 0.35)
+    return curto ? (en ? "NASA EPIC · 2021-12-28" : "NASA EPIC · 28/12/2021") : en ? "NASA EPIC / DSCOVR · 28 Dec 2021" : TERRA.credito;
+  if (t < INICIO.campo + 0.05)
+    return curto
+      ? "Sentinel-2 · EOX · CC BY 4.0"
+      : en
+        ? "Sentinel-2 cloudless 2016 · EOX (modified Copernicus data) · CC BY 4.0"
+        : MOSAICOS[0].credito;
+  if (t < INICIO.folha + 0.2)
+    return curto
+      ? en
+        ? "Photo: Rafael Moura, 2021"
+        : "Foto: Rafael Moura, 2021"
+      : en
+        ? "Drone photo: Rafael Moura · western Bahia, Dec 2021"
+        : "Foto de drone: Rafael Moura · oeste da Bahia, dez 2021";
   return "";
 }
 
-function leituraDe(t: number, mSolo: number, vw: number): string {
+function leituraDe(t: number, mSolo: number, vw: number, idioma: Idioma): string {
+  const en = idioma === "en";
   if (t < INICIO.campo + 0.1) {
     const km = (mSolo * vw) / 1000;
     const arred = km >= 100 ? Math.round(km / 10) * 10 : Number(km.toFixed(km < 10 ? 1 : 0));
-    return `quadro ≈ ${arred.toLocaleString("pt-BR")} km`;
+    return en ? `frame ≈ ${arred.toLocaleString("en-US")} km` : `quadro ≈ ${arred.toLocaleString("pt-BR")} km`;
   }
-  if (t < INICIO.folha) return "vista oblíqua · sem escala uniforme";
+  if (t < INICIO.folha) return en ? "oblique view · no uniform scale" : "vista oblíqua · sem escala uniforme";
   return "≈ 10 cm";
 }
 
-export function Descida() {
+export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
+  const en = idioma === "en";
+  const { perfil, cv } = dados(idioma);
+  const local = en ? "en-US" : "pt-BR";
   const raiz = useRef<HTMLDivElement>(null);
   const palco = useRef<HTMLDivElement>(null);
   const satelite = useRef<HTMLDivElement>(null);
@@ -310,7 +343,7 @@ export function Descida() {
         partes.push(
           `<g opacity="${opBrasil.toFixed(3)}">`,
           `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--road)" stroke-width="2.5" stroke-dasharray="12 7"/>`,
-          `<text x="${mx + 14}" y="${my}" class="rotulo-mapa">${KM_ROTA} km em linha reta</text>`,
+          `<text x="${mx + 14}" y="${my}" class="rotulo-mapa">${KM_ROTA} km ${en ? "in a straight line" : "em linha reta"}</text>`,
           `<text x="${a.x - 14}" y="${a.y + 5}" text-anchor="end" class="rotulo-mapa rotulo-regiao">Luís Eduardo Magalhães</text>`,
           `<text x="${b.x + 14}" y="${b.y + 5}" class="rotulo-mapa rotulo-regiao">Belo Horizonte</text>`,
           `</g>`,
@@ -393,12 +426,12 @@ export function Descida() {
         for (let lon = Math.ceil(no.lon / passo) * passo; lon < se.lon; lon += passo) {
           const x = tela(relativo({ lat: FOCO.lat, lon })).x;
           if (x < 240 || x > vw - 400) continue;
-          partes.push(`<line x1="${x}" y1="0" x2="${x}" y2="10"/><text x="${x + 5}" y="22">${formatarCoord(lon, "lon", casas)}</text>`);
+          partes.push(`<line x1="${x}" y1="0" x2="${x}" y2="10"/><text x="${x + 5}" y="22">${formatarCoord(lon, "lon", casas, local)}</text>`);
         }
         for (let lat = Math.ceil(se.lat / passo) * passo; lat < no.lat; lat += passo) {
           const y = tela(relativo({ lat, lon: FOCO.lon })).y;
           if (estreito || y < vh * 0.66 || y > vh - 90) continue;
-          partes.push(`<line x1="0" y1="${y}" x2="10" y2="${y}"/><text x="14" y="${y + 4}">${formatarCoord(lat, "lat", casas)}</text>`);
+          partes.push(`<line x1="0" y1="${y}" x2="10" y2="${y}"/><text x="14" y="${y + 4}">${formatarCoord(lat, "lat", casas, local)}</text>`);
         }
         partes.push(`</g>`);
       }
@@ -409,7 +442,7 @@ export function Descida() {
       const vistaDeCima = t < INICIO.campo + 0.1;
       if (regua.current) {
         if (vistaDeCima) {
-          const { px, rotulo } = escalaGrafica(mSolo, estreito ? 90 : 140);
+          const { px, rotulo } = escalaGrafica(mSolo, estreito ? 90 : 140, local);
           regua.current.style.display = "";
           regua.current.innerHTML =
             `<rect x="0" y="6" width="${px}" height="5" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="1"/>` +
@@ -421,10 +454,10 @@ export function Descida() {
       }
       if (coord.current) {
         const ll = absoluto(c);
-        coord.current.textContent = vistaDeCima ? `${formatarCoord(ll.lat, "lat", 2)} · ${formatarCoord(ll.lon, "lon", 2)}` : "";
+        coord.current.textContent = vistaDeCima ? `${formatarCoord(ll.lat, "lat", 2, local)} · ${formatarCoord(ll.lon, "lon", 2, local)}` : "";
       }
-      if (leitura.current) leitura.current.textContent = apaga > 0.5 ? "" : leituraDe(t, mSolo, vw);
-      const cred = creditoDe(t, estreito);
+      if (leitura.current) leitura.current.textContent = apaga > 0.5 ? "" : leituraDe(t, mSolo, vw, idioma);
+      const cred = creditoDe(t, estreito, idioma);
       if (credito.current && cred !== ultimoCredito) {
         credito.current.textContent = cred;
         ultimoCredito = cred;
@@ -476,7 +509,7 @@ export function Descida() {
       window.removeEventListener("resize", aoRedimensionar);
       reduz.removeEventListener("change", agendar);
     };
-  }, []);
+  }, [en, idioma, local]);
 
   const todas: Camada[] = [TERRA, ...MOSAICOS];
 
@@ -520,7 +553,9 @@ export function Descida() {
           <div ref={folha} className="absolute inset-0 opacity-0" aria-hidden="true">
             <div className="absolute top-1/2 left-[66%] flex aspect-square w-[min(46vw,22rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-dashed border-paper-hi/80 p-6 text-center max-sm:top-[44%] max-sm:w-[62vw]">
               <p className="text-sm leading-snug text-paper-hi">
-                Espaço reservado: foto de uma folha de soja vista de cima, a ~10 cm. Entra depois da próxima ida ao campo.
+                {en
+                  ? "Reserved slot: a photo of a soybean leaf seen from above, at ~10 cm. It goes in after the next field trip."
+                  : "Espaço reservado: foto de uma folha de soja vista de cima, a ~10 cm. Entra depois da próxima ida ao campo."}
               </p>
             </div>
           </div>
@@ -541,32 +576,42 @@ export function Descida() {
               className="cartao-descida absolute top-0 left-0 w-[min(19rem,calc(100vw-2rem))] opacity-0 will-change-transform"
               style={{ visibility: "hidden" }}
             >
-              {cfg.chave === "bh" ? <CartaoBH /> : <CartaoProjeto slug={cfg.chave} />}
+              {cfg.chave === "bh" ? <CartaoBH idioma={idioma} /> : <CartaoProjeto slug={cfg.chave} idioma={idioma} />}
             </article>
           ))}
 
           <div ref={escuro} className="pointer-events-none absolute inset-0 bg-black opacity-0" aria-hidden="true" />
 
           {/* Margens da folha */}
-          <header className="absolute inset-x-0 top-0 flex items-start justify-between px-4 pt-4 text-(--margem) transition-colors duration-300 sm:px-8 sm:pt-6">
-            <Link ref={marca} href="/" className="text-sm font-semibold tracking-[0.14em] uppercase opacity-0 [font-stretch:112%]">
+          <header className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-4 pt-4 text-(--margem) transition-colors duration-300 sm:px-8 sm:pt-6">
+            <Link ref={marca} href={caminhoDaHome(idioma)} className="text-sm font-semibold tracking-[0.14em] whitespace-nowrap uppercase opacity-0 [font-stretch:112%]">
               {perfil.nomeCurto}
             </Link>
-            <nav aria-label="Atalhos" className="flex gap-5 text-sm font-medium">
-              <a href={cvPrincipal.href} className="underline decoration-1 underline-offset-4">
-                Currículo
+            <nav aria-label={en ? "Shortcuts" : "Atalhos"} className="flex gap-3.5 text-sm font-medium sm:gap-5">
+              <a href={cv.href} className="underline decoration-1 underline-offset-4">
+                {en ? "Résumé" : "Currículo"}
               </a>
               <a href="#indice" className="underline decoration-1 underline-offset-4">
-                Projetos
+                {en ? "Projects" : "Projetos"}
               </a>
-              <a href="#contato" className="underline decoration-1 underline-offset-4">
-                Contato
+              {/* No celular não cabe ao lado da marca; os contatos fecham o índice. */}
+              <a href="#contato" className="underline decoration-1 underline-offset-4 max-sm:hidden">
+                {en ? "Contact" : "Contato"}
               </a>
+              <Link
+                href={caminhoDaHome(en ? "pt" : "en")}
+                hrefLang={en ? "pt-BR" : "en"}
+                lang={en ? "pt-BR" : "en"}
+                aria-label={en ? "Ler em português" : "Read in English"}
+                className="underline decoration-1 underline-offset-4"
+              >
+                {en ? "PT" : "EN"}
+              </Link>
             </nav>
           </header>
 
           <nav
-            aria-label="Altímetro"
+            aria-label={en ? "Altimeter" : "Altímetro"}
             className="altimetro absolute top-1/2 right-3 h-[48svh] -translate-y-1/2 text-(--margem-base) transition-colors duration-300 sm:right-6"
           >
             <ol className="relative h-full w-36 max-sm:w-6">
@@ -577,7 +622,7 @@ export function Descida() {
                   style={{ top: `${(i / (ESTACOES.length - 1)) * 100}%` }}
                 >
                   <a href={`#${tr.id}`} className="text-3xs font-medium opacity-85 hover:opacity-100 max-sm:sr-only">
-                    {tr.nome}
+                    {nomeTrecho(tr, idioma)}
                   </a>
                   <span className="block h-px w-3 bg-current opacity-80" aria-hidden="true" />
                 </li>
@@ -616,32 +661,33 @@ export function Descida() {
               }}
               className="h-full"
             >
-              <Texto id={tr.id} />
+              <Texto id={tr.id} idioma={idioma} />
             </div>
           </section>
         ))}
       </div>
 
-      <Indice />
+      <Indice idioma={idioma} />
     </main>
   );
 }
 
 const TEM_TEXTO = new Set<TrechoId>(["terra", "brasil", "oeste", "campo", "folha"]);
 
-function CartaoProjeto({ slug }: { slug: string }) {
-  const p = projeto(slug);
+function CartaoProjeto({ slug, idioma }: { slug: string; idioma: Idioma }) {
+  const p = projeto(slug, idioma);
   return (
     <>
       <h3 className="text-lg leading-tight font-semibold">{p.nomeCurto ?? p.titulo}</h3>
       <p className="mt-1.5 text-sm leading-snug text-ink/80">{p.linha}</p>
+      <p className="mt-2 text-2xs font-medium text-ink/70">{p.stack.slice(0, 3).join(" · ")}</p>
       <p className="mt-3 flex items-baseline justify-between gap-3 text-2xs">
         <span className="font-medium text-sepia tabular-nums">{rotuloEscala(p)}</span>
         <Link
-          href={caminhoDoCase("pt", slug)}
+          href={caminhoDoCase(idioma, slug)}
           className="text-sm font-semibold whitespace-nowrap underline decoration-1 underline-offset-4"
         >
-          Abrir projeto
+          {idioma === "en" ? "Open project" : "Abrir projeto"}
         </Link>
       </p>
     </>
@@ -649,15 +695,16 @@ function CartaoProjeto({ slug }: { slug: string }) {
 }
 
 /* Legenda de mapa: tudo o que foi feito em Belo Horizonte, num só pino. */
-function CartaoBH() {
+function CartaoBH({ idioma }: { idioma: Idioma }) {
+  const bh = conteudo[idioma].projetos.filter((p) => p.local === "bh").sort(porEscala);
   return (
     <>
-      <h3 className="text-lg leading-tight font-semibold">Feito em Belo Horizonte</h3>
+      <h3 className="text-lg leading-tight font-semibold">{idioma === "en" ? "Made in Belo Horizonte" : "Feito em Belo Horizonte"}</h3>
       <ul className="mt-2 divide-y divide-line border-t border-line">
-        {PROJETOS_BH.map((p) => (
+        {bh.map((p) => (
           <li key={p.slug}>
             <Link
-              href={caminhoDoCase("pt", p.slug)}
+              href={caminhoDoCase(idioma, p.slug)}
               className="flex items-baseline justify-between gap-3 py-1.5 hover:underline"
             >
               <span className="text-sm font-semibold">{p.nomeCurto ?? p.titulo}</span>
@@ -672,7 +719,9 @@ function CartaoBH() {
   );
 }
 
-function Texto({ id }: { id: TrechoId }) {
+function Texto({ id, idioma }: { id: TrechoId; idioma: Idioma }) {
+  const en = idioma === "en";
+  const { cv } = dados(idioma);
   const caixa = "pointer-events-auto sticky top-[15svh] max-w-[38rem] px-4 sm:top-[17svh] sm:px-8";
   const h2 = "texto-descida text-[clamp(2rem,4.6vw,4rem)] leading-[1.02] font-semibold tracking-[-0.025em] text-balance";
   const sub = "texto-descida mt-4 max-w-[34ch] text-base leading-snug sm:text-lg";
@@ -688,16 +737,27 @@ function Texto({ id }: { id: TrechoId }) {
             <br />
             Moura
           </h1>
-          <p className="texto-descida mt-5 text-[clamp(1.35rem,2.4vw,2rem)] leading-tight font-medium tracking-[-0.015em]">
-            Do satélite à <em className="italic">folha</em>.
+          {/* Papel explícito logo abaixo do nome: ninguém deve ler "geógrafo" aqui. */}
+          <p className="texto-descida mt-5 text-[clamp(1.35rem,2.4vw,2rem)] leading-tight font-medium tracking-[-0.015em] text-balance">
+            {en ? "Software engineering · backend, FDE and applied AI" : "Engenharia de software · backend, FDE e IA aplicada"}
           </p>
-          <p className={`${sub} mt-3`}>{perfil.posicionamento}</p>
+          <p className={`${sub} mt-3`}>
+            {en ? (
+              <>
+                From satellite to <em className="italic">leaf</em>: from a manual process with a real client to a system in production.
+              </>
+            ) : (
+              <>
+                Do satélite à <em className="italic">folha</em>: do processo manual com cliente real ao sistema em produção.
+              </>
+            )}
+          </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a id="acao-curriculo" href={cvPrincipal.href} className="bg-paper-hi px-5 py-3 text-sm font-semibold text-ink hover:bg-white">
-              Baixar currículo (PDF)
+            <a id="acao-curriculo" href={cv.href} className="bg-paper-hi px-5 py-3 text-sm font-semibold text-ink hover:bg-white">
+              {en ? "Download résumé (PDF)" : "Baixar currículo (PDF)"}
             </a>
             <a href="#indice" className="border border-paper-hi/80 px-5 py-3 text-sm font-semibold text-paper-hi hover:bg-paper-hi/10">
-              Pular para os projetos
+              {en ? "Skip to the projects" : "Pular para os projetos"}
             </a>
           </div>
         </div>
@@ -706,36 +766,52 @@ function Texto({ id }: { id: TrechoId }) {
       return (
         <div className={caixa}>
           <h2 id="brasil-titulo" className={h2}>
-            Dois lugares, {KM_ROTA} km em linha reta.
+            {en ? `Two places, ${KM_ROTA} km apart in a straight line.` : `Dois lugares, ${KM_ROTA} km em linha reta.`}
           </h2>
-          <p className={sub}>Cresci na Fazenda Moura, no oeste da Bahia. Hoje estudo Engenharia de Software em Belo Horizonte.</p>
+          <p className={sub}>
+            {en
+              ? "I grew up on Fazenda Moura, in western Bahia. Today I study Software Engineering in Belo Horizonte."
+              : "Cresci na Fazenda Moura, no oeste da Bahia. Hoje estudo Engenharia de Software em Belo Horizonte."}
+          </p>
         </div>
       );
     case "oeste":
       return (
         <div className={caixa}>
           <h2 id="oeste-titulo" className={h2}>
-            Oeste da Bahia.
+            {en ? "Western Bahia." : "Oeste da Bahia."}
           </h2>
-          <p className={sub}>Lavoura em chapada, talhões retos e estrada de terra. Boa parte do que construí começou aqui.</p>
+          <p className={sub}>
+            {en
+              ? "Farmland on a plateau, straight plots and dirt roads. Much of what I've built started here."
+              : "Lavoura em chapada, talhões retos e estrada de terra. Boa parte do que construí começou aqui."}
+          </p>
         </div>
       );
     case "campo":
       return (
         <div className={`${caixa} campo`}>
           <h2 id="campo-titulo" className={h2}>
-            Abaixo das nuvens, sem sinal.
+            {en ? "Below the clouds, no signal." : "Abaixo das nuvens, sem sinal."}
           </h2>
-          <p className={sub}>Na lavoura o celular perde a rede. O Rodagem controla os caminhões da fazenda mesmo assim.</p>
+          <p className={sub}>
+            {en
+              ? "Out in the field the phone loses its network. Rodagem keeps track of the farm's trucks anyway."
+              : "Na lavoura o celular perde a rede. O Rodagem controla os caminhões da fazenda mesmo assim."}
+          </p>
         </div>
       );
     case "folha":
       return (
         <div className={caixa}>
           <h2 id="folha-titulo" className={h2}>
-            Dez centímetros.
+            {en ? "Ten centimetres." : "Dez centímetros."}
           </h2>
-          <p className={sub}>A menor escala do portfólio é uma folha de soja. O AtlasLeaf identifica sete doenças nela.</p>
+          <p className={sub}>
+            {en
+              ? "The smallest scale in this portfolio is a soybean leaf. AtlasLeaf identifies seven diseases on it."
+              : "A menor escala do portfólio é uma folha de soja. O AtlasLeaf identifica sete doenças nela."}
+          </p>
         </div>
       );
     default:
@@ -744,26 +820,33 @@ function Texto({ id }: { id: TrechoId }) {
 }
 
 /* Fundo preto, como o espaço do começo: todos os projetos, da órbita ao código. */
-function Indice() {
+function Indice({ idioma }: { idioma: Idioma }) {
+  const en = idioma === "en";
+  const { perfil, projetos, cv } = dados(idioma);
   const lista = [...projetos].sort(porEscala);
   return (
     <section id="indice" aria-labelledby="indice-titulo" className="relative z-10 bg-black text-paper-hi">
       <div className="mx-auto max-w-7xl px-4 pt-8 pb-24 sm:px-8">
         <h2 id="indice-titulo" className="text-[clamp(2rem,4.6vw,4rem)] leading-[1.02] font-semibold tracking-[-0.025em] text-balance">
-          Todos os projetos, da órbita ao código.
+          {en ? "Every project, from orbit to code." : "Todos os projetos, da órbita ao código."}
         </h2>
         <ol className="mt-12 border-t border-paper-hi/40">
           {lista.map((p) => (
             <li key={p.slug} className="border-b border-paper-hi/20">
               <Link
-                href={caminhoDoCase("pt", p.slug)}
-                className="group grid gap-1 py-5 sm:grid-cols-[12rem_16rem_1fr] sm:items-baseline sm:gap-6"
+                href={caminhoDoCase(idioma, p.slug)}
+                className="group grid gap-1 py-5 sm:grid-cols-[10rem_13rem_1fr] sm:items-baseline sm:gap-x-6 sm:gap-y-2 lg:grid-cols-[10rem_13rem_1fr_15rem]"
               >
                 <span className="text-sm font-medium text-paper-hi/65 tabular-nums max-sm:empty:hidden">{rotuloEscala(p)}</span>
                 <span className="text-xl leading-tight font-semibold group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
                   {p.nomeCurto ?? p.titulo}
                 </span>
                 <span className="max-w-[62ch] text-base leading-snug text-paper-hi/80">{p.linha}</span>
+                {/* Resultado medido, como está nos dados do projeto. */}
+                <span className="mt-2 flex flex-col sm:col-start-3 sm:mt-0 lg:col-start-auto lg:text-right">
+                  <span className="text-xl leading-tight font-semibold tabular-nums">{p.metrica.valor}</span>
+                  <span className="text-sm leading-snug text-paper-hi/65">{p.metrica.rotulo}</span>
+                </span>
               </Link>
             </li>
           ))}
@@ -778,8 +861,8 @@ function Indice() {
           <a href={perfil.links.github} className="underline decoration-1 underline-offset-4">
             GitHub
           </a>
-          <a href={cvPrincipal.href} className="underline decoration-1 underline-offset-4">
-            Currículo (PDF)
+          <a href={cv.href} className="underline decoration-1 underline-offset-4">
+            {en ? "Résumé (PDF)" : "Currículo (PDF)"}
           </a>
         </div>
       </div>

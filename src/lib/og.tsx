@@ -83,14 +83,18 @@ export function ogImage(titulo: string, subtitulo: string, etiqueta = "Oeste da 
               <div style={{ fontSize: 26, color: "#3e433c", lineHeight: 1.36 }}>{subtitulo}</div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 20, color: "#87461a" }}>
-              <div style={{ display: "flex", width: 120, height: 8, border: "1px solid #1b1d1a" }}>
-                <div style={{ width: 30, backgroundColor: "#1b1d1a" }} />
-                <div style={{ width: 30 }} />
-                <div style={{ width: 30, backgroundColor: "#1b1d1a" }} />
+            {etiqueta ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 20, color: "#87461a" }}>
+                <div style={{ display: "flex", width: 120, height: 8, border: "1px solid #1b1d1a" }}>
+                  <div style={{ width: 30, backgroundColor: "#1b1d1a" }} />
+                  <div style={{ width: 30 }} />
+                  <div style={{ width: 30, backgroundColor: "#1b1d1a" }} />
+                </div>
+                <span>{etiqueta}</span>
               </div>
-              <span>{etiqueta}</span>
-            </div>
+            ) : (
+              <div style={{ display: "flex" }} />
+            )}
           </div>
         </div>
       </div>

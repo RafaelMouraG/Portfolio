@@ -98,6 +98,16 @@ export const projetosEn: Projeto[] = [
     links: {
       privado: true,
     },
+    capturas: [
+      {
+        src: "/casos/rodagem-resultados.webp",
+        alt: "Rodagem owner web panel, Results screen, dark theme",
+        largura: 2400,
+        altura: 1328,
+        legenda:
+          "Owner panel, Results screen, for a period with no trips yet: fields show a dash instead of an invented zero, and cost per km and average consumption only appear per vehicle.",
+      },
+    ],
     case: {
       realidade:
         "The same truck runs paid third-party freight (where margin matters) and internal farm transport (where trip cost matters). Rural roads have dead zones, and driver settlements must reconcile cleanly without turning an internal commission base into fake freight revenue.",
@@ -129,6 +139,8 @@ export const projetosEn: Projeto[] = [
     fronteiras: ["RabbitMQ fanout", "SSE & FCM", "Function calling", "Redis DTO cache"],
     linha:
       "Production reading social network. Owned identity, async notifications, AI assistant, and k6 load testing.",
+    abertura:
+      "A reading social network in production, where I owned identity, async notifications, the AI assistant and load testing.",
     resumo:
       "Social reading platform spanning web, offline-first Flutter app, and a hexagonal Spring Boot API. I owned three backend subsystems plus the k6 performance suite.",
     legenda: "persisted to DB before fanout: if the broker drops, nothing is lost",
@@ -183,6 +195,8 @@ export const projetosEn: Projeto[] = [
     fronteiras: ["Camera split", "Leakage probe", "ONNX Runtime", "Threshold abstention"],
     linha:
       "7-class soybean leaf disease classifier. A linear probe proved 98.5% was camera leakage; I rebuilt evaluation and training.",
+    abertura:
+      "A soybean leaf-disease classifier, rebuilt after a probe proved its 98.5% was measuring the camera, not the leaf.",
     resumo:
       "Field-oriented classifier for seven soybean foliar diseases (EfficientNet-V2-S, PyTorch, ONNX), evaluated on an unseen camera holdout, cross-region test, and calibrated confidence abstention.",
     legenda: "below the calibrated threshold (0.565), the model abstains for human review",
@@ -232,6 +246,7 @@ export const projetosEn: Projeto[] = [
     fronteiras: ["STAC Earth Search", "COG range requests", "SCL cloud mask", "SIRGAS 2000 / UTM"],
     linha:
       "Sentinel-2 L2A NDVI microservice & CLI: reads only the plot pixels via range requests and skips cloudy scenes before fetching bands.",
+    abertura: "Reads only the plot’s pixels from Sentinel-2 and drops a cloudy scene before downloading its bands.",
     resumo:
       "Python service analyzing agricultural plot vigor (GeoJSON) from Sentinel-2 L2A imagery, with SCL cloud masking, hectare management zoning, time series, and QGIS-ready exports.",
     legenda: "reads SCL first; if the plot is clouded out, skips B04/B08 download",
@@ -286,6 +301,22 @@ export const projetosEn: Projeto[] = [
     links: {
       repo: "https://github.com/RafaelMouraG/llm-bench",
     },
+    capturas: [
+      {
+        src: "/casos/llm-bench-aceitacao.webp",
+        alt: "Pilot chart: Opus, Sol, Astra and Muse with 35 of 35 requirements satisfied",
+        legenda: "Requirements satisfied per accepted delivery. Chart from the pilot report in the repository (labels in Portuguese).",
+        largura: 1995,
+        altura: 650,
+      },
+      {
+        src: "/casos/llm-bench-tokens.webp",
+        alt: "Pilot chart: fresh input, cache-read and generated tokens per accepted delivery",
+        legenda: "Tokens normalised across harnesses, each panel on its own scale. Muse re-read 1.99 million cache tokens.",
+        largura: 1995,
+        altura: 683,
+      },
+    ],
     tabelaPiloto: {
       aviso:
         "Pilot run from 2026-09-24 (official_collection: false — 1 run per setup, no variance measured yet). Costs are estimated from public API pricing; runs executed on subscription or free routes.",
@@ -358,6 +389,42 @@ export const projetosEn: Projeto[] = [
       regravariaHoje:
         "Official data collection still requires locking load-profile thresholds (RNF11), running repeats to measure variance (Q6), and keeping private grading material isolated during the collection phase.",
     },
+    aprofundamento: [
+      {
+        titulo: "How an attempt runs",
+        paragrafos: [
+          "The agent receives only Part A of the contract: the brief for a URL shortener, any stack. Part B and the grader’s checks never leave my machine. The attempt runs in a container with 4 GiB of RAM, 2 CPUs, at most 512 processes and user 1001, with an empty home and workspace on tmpfs, no host home and no Docker socket. All outbound traffic goes through an allowlist proxy; before every attempt the runner checks that pypi.org answers, that example.com is blocked and that direct IP egress is blocked too.",
+          "When the agent finishes, or the deadline hits (3,600 s in the pilot; 1,800 s decided for the collection), the delivery is frozen into a delivery.tar and graded in a clean environment. The grader runs the delivery’s own build.sh and start.sh and marks each of the 35 requirements S (satisfied, with evidence), V (violated) or U (no conclusive result). An empty delivery, a broken build and a timeout are observed results, not reasons to discard the attempt.",
+        ],
+      },
+      {
+        titulo: "Counting tokens across different harnesses",
+        paragrafos: [
+          "Codex folds cache into input and counts reasoning as part of output; Claude Code keeps input and cache apart; OpenCode keeps reasoning apart from output. Adding up the raw numbers would compare different things. I normalised each accepted delivery into three categories, fresh input, cache-read input and generated tokens (output plus reasoning), and priced each one at the model’s public API rate.",
+          "The cross-check came from Opus: the normalised estimate was US$ 0.65497, identical to the cost Claude Code itself reported. No attempt was paid per token (they ran on subscriptions or a free route), so the cost column answers what it would cost on the API, not what it cost.",
+        ],
+      },
+      {
+        titulo: "Two empty deliveries, one diagnosis",
+        paragrafos: [
+          "MiMo ended both attempts with exit code 0 and no files. Per the log, the second step of each was a single 32k-token reasoning block, cut off by the model’s output limit before any tool call. The exported session shows the whole server being written inside the reasoning, with 96 def and 35 class, and revised without pause: 19 “Wait” on top of 55 “Hmm” and 45 “Actually”.",
+          "It was not short on context (about 8k input tokens in a 200k window) or on time (7% and 27% of the deadline). The case is logged as an observed result of that configuration, and MiMo left the collection. Sol’s first attempt was empty too, but because my image was missing a Codex binary: I fixed the image, reran it and logged the failure as infrastructure, not agent.",
+        ],
+      },
+      {
+        titulo: "What the four accepted deliveries show",
+        paragrafos: [
+          "Three chose Python with only the standard library and SQLite, between 272 and 540 lines; Opus wrote Go, also standard library only, persisting to a JSON log with fsync, in 617 lines. None pulled in an external dependency. All four built and started without intervention, were ready in 0.07 s and shut down on SIGTERM within 0.1 s.",
+          "At 500 requests per second for 30 s, Opus answered in about 0.05 ms and the Python deliveries stayed between 1.3 and 1.6 ms, except Sol’s POST at 42 ms because of its HTTP layer. Noted for the qualitative review: 14 automated tests in Astra, 10 in Opus, 3 in Sol, and Muse deleted its own before delivering.",
+        ],
+      },
+      {
+        titulo: "Why this is not a ranking yet",
+        paragrafos: [
+          "It was one attempt per configuration. Run-to-run variation (Q6) is recorded as missing, not estimated, and a difference between two configurations cannot separate the configuration’s effect from the luck of the run. Since all four passed the 35 requirements, the comparison rests on time, tokens, stack, latency and the qualitative review, not on acceptance.",
+        ],
+      },
+    ],
   },
   {
     slug: "enki",
@@ -384,6 +451,27 @@ export const projetosEn: Projeto[] = [
     links: {
       repo: "https://github.com/RafaelMouraG/Enki",
     },
+    capturas: [
+      {
+        src: "/casos/enki-ubuntu.webp",
+        alt: "The Enki timer on Ubuntu, in the light theme",
+        legenda: "The same timer on Ubuntu, in the light theme. Screenshots from the Enki repository.",
+        largura: 1280,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-stats.webp",
+        alt: "Enki’s statistics screen",
+        largura: 1200,
+        altura: 799,
+      },
+      {
+        src: "/casos/enki-mini.webp",
+        alt: "Enki’s mini mode, a small window floating over the others",
+        largura: 1200,
+        altura: 336,
+      },
+    ],
     case: {
       realidade:
         "I split my week between a MacBook for my internship and Ubuntu on my desktop, and wanted a focus app that felt genuinely fast and crafted on both — without shipping an entire Electron browser just to run a timer and see what’s playing.",
@@ -400,6 +488,35 @@ export const projetosEn: Projeto[] = [
       regravariaHoje:
         "Publish automated CI releases for .dmg and .deb artifacts and turn on cross-machine sync between my MacBook and LarpMachine using the UUIDs and tombstones already in SQLite.",
     },
+    aprofundamento: [
+      {
+        titulo: "What’s inside",
+        paragrafos: [
+          "A timer with a progress ring and configurable cycles: focus, short break and a long break every N focus sessions, with presets, a +5 min extension and optional auto-start. Tasks with pomodoro estimates (you can type ~N in the name), inline editing and automatic counting when a focus session ends. Statistics with today’s focus, the day streak, the record, charts for the last 7 days and a 6-month heatmap, plus CSV export.",
+          "Wrapped closes the loop: a look back at the most played tracks and artists per period (7 days, month, year or all time), with a filter for what played during focus.",
+        ],
+      },
+      {
+        titulo: "Music without a login",
+        paragrafos: [
+          "The “now playing” card shows and controls Spotify and Apple Music on macOS through AppleScript, and any MPRIS player on Linux. There is no OAuth and no sign-up: it works with a free account and can pause the music on its own when a break starts. The first time, macOS asks whether Enki may control Spotify.",
+        ],
+      },
+      {
+        titulo: "Where macOS and Ubuntu part ways",
+        paragrafos: [
+          "On macOS 26 or newer, the floating sidebar, the cards and the timer controls use the system’s Liquid Glass (NSGlassEffectView), which refracts the background image. On Ubuntu and older macOS the app draws the glass itself: translucent surfaces with a lit edge. On a Force Touch trackpad, the timer buttons and switches give a tap, and the settings sliders click into each position under your finger.",
+          "On GNOME with Wayland, mini mode opens as a regular window, because Wayland does not let an app keep itself always on top; the README explains how to pin it through GNOME. On X11 it floats as intended. The tray icon uses StatusNotifierItem and relies on the AppIndicator extension, which Ubuntu ships enabled.",
+        ],
+      },
+      {
+        titulo: "How it ships",
+        paragrafos: [
+          "GPUI draws with Metal on macOS and Vulkan on Linux. Metal shaders are compiled at runtime, so the build does not need Xcode’s Metal Toolchain. Releases include an ad-hoc signed .dmg for Apple Silicon, and a .deb and a .tar.gz for Linux x86_64; dedicated scripts install the app into /Applications or the user’s application menu.",
+          "Settings live in a settings.json, history in an SQLite database (enki.db) and the background and cover cache in a separate directory, at each system’s standard paths. The ENKI_HOME variable puts everything in one place, which makes it possible to test without touching real data.",
+        ],
+      },
+    ],
   },
 
   // ---------- Preserved full archive cases ----------
@@ -417,6 +534,7 @@ export const projetosEn: Projeto[] = [
     fronteiras: ["At-least-once", "Unique event_id", "Dead-Letter Queue", "Bounded contexts"],
     linha:
       "Event-driven agricultural services marketplace. API, async workers, and mobile app built solo.",
+    abertura: "An agricultural services marketplace where listing, bidding and hiring all run on events.",
     resumo:
       "Marketplace connecting rural producers to technical service providers where listings, bids, and hiring run over RabbitMQ with event_id consumer idempotency and DLQ.",
     legenda: "a duplicate event never turns into a duplicate hire",

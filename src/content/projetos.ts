@@ -27,6 +27,8 @@ export type Projeto = {
   papel: string;
   fronteiras: string[];
   linha: string;
+  /** Frase única sob o título na abertura do case. Sem ela, vale `linha`. */
+  abertura?: string;
   resumo: string;
   legenda: string;
   metrica: {
@@ -42,7 +44,8 @@ export type Projeto = {
     demo?: string;
     video?: string;
   };
-  capturas?: Array<{ src: string; alt: string; largura: number; altura: number }>;
+  /** Imagens reais do projeto; `legenda` substitui o `alt` como legenda visível. */
+  capturas?: Array<{ src: string; alt: string; largura: number; altura: number; legenda?: string }>;
   experimento?: ExperimentoId;
   tabelaPiloto?: {
     aviso: string;
@@ -59,6 +62,8 @@ export type Projeto = {
     primeiraTomada: string;
     regravariaHoje: string;
   };
+  /** Leitura longa extra no case, depois do resultado. */
+  aprofundamento?: Array<{ titulo: string; paragrafos: string[] }>;
 };
 
 export const projetos: Projeto[] = [
@@ -159,6 +164,16 @@ export const projetos: Projeto[] = [
     links: {
       privado: true,
     },
+    capturas: [
+      {
+        src: "/casos/rodagem-resultados.webp",
+        alt: "Painel web do proprietário do Rodagem, tela Resultados, em tema escuro",
+        largura: 2400,
+        altura: 1328,
+        legenda:
+          "Painel do proprietário, tela Resultados, num período ainda sem viagens: os campos mostram traço em vez de zero inventado, e custo por km e consumo médio só aparecem por veículo.",
+      },
+    ],
     case: {
       realidade:
         "Um mesmo caminhão faz frete para terceiros (onde importa a margem) e transporte interno na fazenda (onde importa o custo da viagem). Na estrada ou na lavoura o sinal some, e o acerto de comissão precisa fechar na ponta do lápis sem transformar base interna de comissão em receita fictícia de frete.",
@@ -190,6 +205,8 @@ export const projetos: Projeto[] = [
     fronteiras: ["RabbitMQ fanout", "SSE & FCM", "Function calling", "Redis DTO cache"],
     linha:
       "Rede social de leitura em produção. Dono de identidade, notificações assíncronas, assistente de IA e carga em k6.",
+    abertura:
+      "Rede social de leitura em produção, onde fui dono de identidade, notificações assíncronas, assistente de IA e testes de carga.",
     resumo:
       "Rede social de leitura com web, app Flutter offline-first e API em arquitetura hexagonal. Atuei no backend como dono de três subsistemas e da suíte de performance em k6.",
     legenda: "persiste no banco antes do fanout: se o broker cair, nada se perde",
@@ -244,6 +261,8 @@ export const projetos: Projeto[] = [
     fronteiras: ["Split por câmera", "Probe de vazamento", "ONNX Runtime", "Rejeição por limiar"],
     linha:
       "Classificador de 7 doenças foliares de soja. Um probe provou que 98,5% era câmera; reconstruí a avaliação e o treino.",
+    abertura:
+      "Classificador de doenças foliares de soja, reconstruído depois que um probe provou que os 98,5% mediam a câmera, não a folha.",
     resumo:
       "Classificador de sete doenças foliares de soja em campo (EfficientNet-V2-S, PyTorch, ONNX) avaliado com split por câmera nunca vista, teste cross-região e abstenção abaixo do limiar calibrado.",
     legenda: "abaixo do limiar calibrado (0,565), o modelo se abstém e pede revisão",
@@ -293,6 +312,7 @@ export const projetos: Projeto[] = [
     fronteiras: ["STAC Earth Search", "COG range requests", "Máscara SCL", "SIRGAS 2000 / UTM"],
     linha:
       "Microsserviço e CLI de NDVI com Sentinel-2 L2A: lê só os pixels do talhão via range request e descarta cena nublada antes de baixar bandas.",
+    abertura: "Lê do Sentinel-2 só os pixels do talhão e descarta a cena nublada antes de baixar as bandas.",
     resumo:
       "Serviço Python de análise de vigor agrícola por talhão (GeoJSON) sobre Sentinel-2 L2A, com mascaramento de nuvens via SCL, zoneamento em hectares, série temporal e exportação pronta para QGIS.",
     legenda: "lê SCL primeiro; se o talhão estiver nublado, pula a cena sem baixar B04/B08",
@@ -347,6 +367,22 @@ export const projetos: Projeto[] = [
     links: {
       repo: "https://github.com/RafaelMouraG/llm-bench",
     },
+    capturas: [
+      {
+        src: "/casos/llm-bench-aceitacao.webp",
+        alt: "Gráfico do piloto: Opus, Sol, Astra e Muse com 35 de 35 requisitos satisfeitos",
+        legenda: "Requisitos satisfeitos por entrega aceita. Gráfico do relatório do piloto, no repositório.",
+        largura: 1995,
+        altura: 650,
+      },
+      {
+        src: "/casos/llm-bench-tokens.webp",
+        alt: "Gráfico do piloto: tokens de entrada nova, lidos do cache e gerados por entrega aceita",
+        legenda: "Tokens normalizados entre harnesses, cada painel na sua escala. O Muse releu 1,99 milhão de tokens de cache.",
+        largura: 1995,
+        altura: 683,
+      },
+    ],
     tabelaPiloto: {
       aviso:
         "Números do piloto de 24/09/2026 (official_collection: false — 1 tentativa por configuração, sem medir variância). Custos são estimativas por preço público de API; a execução rodou em assinatura ou rota gratuita.",
@@ -419,6 +455,42 @@ export const projetos: Projeto[] = [
       regravariaHoje:
         "A coleta oficial ainda depende de fechar os parâmetros pendentes de carga (RNF11), repetir execuções para medir variância (Q6) e manter o material privado do avaliador fora de alcance durante a rodada.",
     },
+    aprofundamento: [
+      {
+        titulo: "Como uma tentativa roda",
+        paragrafos: [
+          "O agente recebe só a Parte A do contrato: o enunciado de um encurtador de URL, com stack livre. A Parte B e os checks do avaliador nunca saem da minha máquina. A tentativa roda num container com 4 GiB de RAM, 2 CPUs, no máximo 512 processos e usuário 1001, com home e workspace vazios em tmpfs, sem o home do host e sem o socket do Docker. Toda saída de rede passa por um proxy com allowlist; antes de cada tentativa, o runner confere que o pypi.org responde, que o example.com é bloqueado e que a saída direta por IP também é.",
+          "Quando o agente termina, ou o prazo acaba (3.600 s no piloto; 1.800 s decididos para a coleta), a entrega é congelada num delivery.tar e avaliada em ambiente limpo. O avaliador roda o build.sh e o start.sh da própria entrega e marca cada um dos 35 requisitos como S (satisfeito, com evidência), V (violado) ou U (sem resultado conclusivo). Entrega vazia, build quebrado e estouro de prazo são resultados observados, não motivos para descartar a tentativa.",
+        ],
+      },
+      {
+        titulo: "Contar tokens entre harnesses diferentes",
+        paragrafos: [
+          "O Codex soma o cache dentro da entrada e conta o raciocínio como parte da saída; o Claude Code separa entrada e cache; o OpenCode separa raciocínio de saída. Somar os números crus compararia coisas diferentes. Normalizei cada entrega aceita em três categorias, entrada nova, entrada lida do cache e tokens gerados (saída mais raciocínio), e apliquei a cada uma o preço público de API do modelo.",
+          "A conferência veio do Opus: a estimativa normalizada deu US$ 0,65497, idêntica ao custo que o próprio Claude Code informou. Nenhuma tentativa foi paga por token (rodaram por assinatura ou por rota gratuita), então a coluna de custo responde quanto custaria na API, não quanto custou.",
+        ],
+      },
+      {
+        titulo: "Duas entregas vazias, um diagnóstico",
+        paragrafos: [
+          "O MiMo terminou as duas tentativas com código de saída 0 e nenhum arquivo. Pelo log, o segundo passo de cada uma foi um único bloco de raciocínio de 32 mil tokens, encerrado pelo limite de saída do modelo antes de qualquer chamada de ferramenta. A sessão exportada mostra o servidor inteiro sendo escrito dentro do raciocínio, com 96 def e 35 class, e revisado sem parar: 19 “Wait” além dos 55 “Hmm” e 45 “Actually”.",
+          "Não faltou contexto (cerca de 8 mil tokens de entrada numa janela de 200 mil) nem tempo (7% e 27% do prazo). O caso ficou registrado como resultado observado da configuração, e o MiMo saiu da coleta. A primeira tentativa do Sol também veio vazia, mas por um binário do Codex ausente na minha imagem: corrigi a imagem, repeti e anotei a falha como da infraestrutura, não do agente.",
+        ],
+      },
+      {
+        titulo: "O que as quatro entregas aceitas mostram",
+        paragrafos: [
+          "Três escolheram Python só com a biblioteca padrão e SQLite, entre 272 e 540 linhas; o Opus escreveu Go, também só com a biblioteca padrão, persistindo num log JSON com fsync, em 617 linhas. Nenhuma trouxe dependência externa. As quatro compilaram e subiram sem intervenção, ficaram prontas em 0,07 s e encerraram com SIGTERM em até 0,1 s.",
+          "Com 500 requisições por segundo durante 30 s, o Opus respondeu em cerca de 0,05 ms e as entregas em Python ficaram entre 1,3 e 1,6 ms, exceto o POST do Sol, em 42 ms por causa da camada HTTP. Para a revisão qualitativa, fica anotado: 14 testes automatizados no Astra, 10 no Opus, 3 no Sol, e o Muse apagou os seus antes de entregar.",
+        ],
+      },
+      {
+        titulo: "Por que isto ainda não é um ranking",
+        paragrafos: [
+          "Foi uma tentativa por configuração. A variação entre execuções (Q6) fica registrada como ausente, não estimada, e uma diferença entre duas configurações não separa o efeito da configuração do acaso da execução. Como as quatro passaram nos 35 requisitos, a comparação se apoia em tempo, tokens, stack, latência e na revisão qualitativa, não na aceitação.",
+        ],
+      },
+    ],
   },
   {
     slug: "enki",
@@ -445,6 +517,27 @@ export const projetos: Projeto[] = [
     links: {
       repo: "https://github.com/RafaelMouraG/Enki",
     },
+    capturas: [
+      {
+        src: "/casos/enki-ubuntu.webp",
+        alt: "O timer do Enki no Ubuntu, em tema claro",
+        legenda: "O mesmo timer no Ubuntu, em tema claro. Capturas de tela do repositório do Enki.",
+        largura: 1280,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-stats.webp",
+        alt: "Tela de estatísticas do Enki",
+        largura: 1200,
+        altura: 799,
+      },
+      {
+        src: "/casos/enki-mini.webp",
+        alt: "Modo mini do Enki, uma janela pequena que flutua sobre as outras",
+        largura: 1200,
+        altura: 336,
+      },
+    ],
     case: {
       realidade:
         "Eu uso MacBook no estágio e Ubuntu no desktop pessoal, e queria um app de foco realmente rápido e bonito nos dois sistemas — sem carregar um navegador Electron inteiro só para rodar um timer e ver o que está tocando.",
@@ -461,6 +554,35 @@ export const projetos: Projeto[] = [
       regravariaHoje:
         "Publicar releases assinadas/automatizadas via CI para .dmg e .deb e ativar a sincronização entre MacBook e LarpMachine aproveitando os UUIDs e tombstones já modelados no SQLite.",
     },
+    aprofundamento: [
+      {
+        titulo: "O que tem dentro",
+        paragrafos: [
+          "Timer com anel de progresso e ciclos configuráveis: foco, pausa curta e pausa longa a cada N focos, com presets, extensão de +5 min e início automático opcional. Tarefas com estimativa em pomodoros (dá para digitar ~N no nome), edição inline e contagem automática quando um foco termina. Estatísticas com o foco do dia, a sequência de dias, o recorde, gráficos dos últimos 7 dias e um heatmap de 6 meses, além de exportação em CSV.",
+          "O Wrapped fecha o ciclo: uma retrospectiva das músicas e dos artistas mais ouvidos por período (7 dias, mês, ano ou tudo), com filtro para mostrar só o que tocou durante o foco.",
+        ],
+      },
+      {
+        titulo: "Música sem login",
+        paragrafos: [
+          "O cartão de “tocando agora” mostra e controla o Spotify e o Apple Music no macOS, via AppleScript, e qualquer player MPRIS no Linux. Não há OAuth nem cadastro: funciona com conta gratuita e pode pausar a música sozinho quando a pausa começa. Na primeira vez, o macOS pergunta se o Enki pode controlar o Spotify.",
+        ],
+      },
+      {
+        titulo: "Onde macOS e Ubuntu se separam",
+        paragrafos: [
+          "No macOS 26 ou mais novo, a barra lateral flutuante, os cartões e os controles do timer usam o Liquid Glass do sistema (NSGlassEffectView), que refrata a imagem de fundo. No Ubuntu e em macOS mais antigos, o vidro é desenhado pelo próprio app: superfícies translúcidas com borda iluminada. No trackpad Force Touch, os botões do timer e os interruptores dão um toque, e os sliders das configurações travam em cada posição com um clique sentido no dedo.",
+          "No GNOME com Wayland, o modo mini abre como janela comum, porque o Wayland não deixa um app se manter sempre por cima sozinho; o README explica como fixar a janela pelo próprio GNOME. No X11, ele flutua normalmente. O ícone da bandeja usa StatusNotifierItem e depende da extensão AppIndicator, que já vem ativa no Ubuntu.",
+        ],
+      },
+      {
+        titulo: "Como é empacotado",
+        paragrafos: [
+          "O GPUI desenha com Metal no macOS e com Vulkan no Linux. Os shaders Metal são compilados em tempo de execução, então o build não depende do Metal Toolchain do Xcode. As releases trazem um .dmg para Apple Silicon, assinado ad-hoc, e um .deb e um .tar.gz para Linux x86_64; scripts próprios instalam o app em /Applications ou no menu de aplicativos do usuário.",
+          "Configurações ficam num settings.json, o histórico num banco SQLite (enki.db) e o cache de fundos e capas num diretório à parte, nos caminhos padrão de cada sistema. A variável ENKI_HOME junta tudo num lugar só, o que permite testar sem tocar nos dados reais.",
+        ],
+      },
+    ],
   },
 
   // ---------- Arquivo com case completo preservado ----------
@@ -478,6 +600,7 @@ export const projetos: Projeto[] = [
     fronteiras: ["At-least-once", "event_id único", "Dead-Letter Queue", "Bounded contexts"],
     linha:
       "Marketplace de serviços agrícolas em que a contratação roda por eventos. API, workers e app feitos sozinho.",
+    abertura: "Marketplace de serviços agrícolas em que publicação, candidatura e contratação rodam por eventos.",
     resumo:
       "Marketplace conectando produtores rurais a prestadores técnicos, onde publicação, candidatura e contratação rodam sobre RabbitMQ com idempotência por event_id e DLQ.",
     legenda: "evento repetido não vira contratação repetida",

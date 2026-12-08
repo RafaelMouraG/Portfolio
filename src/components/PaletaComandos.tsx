@@ -24,7 +24,6 @@ import {
   textos,
   type Idioma,
 } from "@/lib/i18n";
-import type { Lente } from "@/lib/estado";
 import { tocarClique } from "@/lib/som";
 
 type ItemComando = {
@@ -121,16 +120,6 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
 
   const naHome = pathname === "/" || pathname === "/en";
 
-  const aplicarLente = (lente: Lente) => {
-    setAberto(false);
-    tocarClique("forte");
-    if (naHome) {
-      window.dispatchEvent(new CustomEvent<Lente>("fu:set-lente", { detail: lente }));
-    } else {
-      router.push(`${caminhoDaHome(idioma)}${lente === "fde" ? "" : `?lente=${lente}`}`);
-    }
-  };
-
   const itens: ItemComando[] = useMemo(() => {
     const principais: ItemComando[] = projetos
       .filter((p) => p.destaque)
@@ -167,24 +156,6 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
     const outroIdioma: Idioma = pt ? "en" : "pt";
 
     const acoes: ItemComando[] = [
-      {
-        id: "lente-fde",
-        grupo: "acoes",
-        titulo: pt ? "Ordenar por produtos e clientes" : "Sort by products & clients",
-        detalhe: "FDE",
-        icone: "acao",
-        busca: normalizar("fde lente ordem produto cliente backend"),
-        executar: () => aplicarLente("fde"),
-      },
-      {
-        id: "lente-dados",
-        grupo: "acoes",
-        titulo: pt ? "Ordenar por dados e IA" : "Sort by data & AI",
-        detalhe: pt ? "Dados" : "Data",
-        icone: "acao",
-        busca: normalizar("dados data ia ml lente ordem agro"),
-        executar: () => aplicarLente("dados"),
-      },
       {
         id: "ir-agora",
         grupo: "acoes",

@@ -83,15 +83,20 @@ export const TERRA_DIAMETRO_PX = 1584.5;
 export const MOSAICOS: Camada[] = [7, 9, 11, 14].map(mosaico);
 
 /* Escala gráfica "bonita" (1, 2, 5 × 10^n) que caiba em maxPx. */
-export function escalaGrafica(metrosSoloPorPx: number, maxPx: number): { px: number; rotulo: string } {
+export function escalaGrafica(
+  metrosSoloPorPx: number,
+  maxPx: number,
+  local: "pt-BR" | "en-US" = "pt-BR",
+): { px: number; rotulo: string } {
   const alvo = metrosSoloPorPx * maxPx;
   const pot = 10 ** Math.floor(Math.log10(alvo));
   const passo = [5, 2, 1].map((k) => k * pot).find((v) => v <= alvo) ?? pot;
-  const rotulo = passo >= 1000 ? `${(passo / 1000).toLocaleString("pt-BR")} km` : `${passo} m`;
+  const rotulo = passo >= 1000 ? `${(passo / 1000).toLocaleString(local)} km` : `${passo} m`;
   return { px: passo / metrosSoloPorPx, rotulo };
 }
 
-export function formatarCoord(valor: number, eixo: "lat" | "lon", casas: number): string {
+export function formatarCoord(valor: number, eixo: "lat" | "lon", casas: number, local: "pt-BR" | "en-US" = "pt-BR"): string {
   const hemi = eixo === "lat" ? (valor < 0 ? "S" : "N") : valor < 0 ? "W" : "E";
-  return `${Math.abs(valor).toFixed(casas).replace(".", ",")}°${hemi}`;
+  const n = Math.abs(valor).toFixed(casas);
+  return `${local === "pt-BR" ? n.replace(".", ",") : n}°${hemi}`;
 }

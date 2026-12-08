@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Home } from "@/components/Home";
-import { lerLente, lerModo } from "@/lib/estado";
+import { Descida } from "@/components/descida/Descida";
 
 export const metadata: Metadata = {
   alternates: {
@@ -9,9 +8,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomeEn({ searchParams }: PageProps<"/en">) {
-  const params = await searchParams;
-  const modo = lerModo(params.modo);
-  const lente = lerLente(params.lente ?? params.area);
-  return <Home idioma="en" modoInicial={modo} lenteInicial={lente} />;
+/* The home is the descent from orbit to leaf (DESIGN.md "A descida"). */
+export default function HomeEn() {
+  return <Descida idioma="en" />;
 }

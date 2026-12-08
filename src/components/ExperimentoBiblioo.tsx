@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Zap, ZapOff } from "lucide-react";
 import type { Idioma } from "@/lib/i18n";
 import { tocarClique } from "@/lib/som";
 
@@ -53,7 +52,13 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
     if (brokerOnline) {
       tocarClique("forte");
       setEventos((prev) => [
-        { id, tipo, estadoBanco: "DELIVERED", entregueWeb: true, entregueMobile: true },
+        {
+          id,
+          tipo,
+          estadoBanco: "DELIVERED",
+          entregueWeb: true,
+          entregueMobile: true,
+        },
         ...prev.slice(0, 5),
       ]);
       setLog(
@@ -64,7 +69,13 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
     } else {
       tocarClique("alerta");
       setEventos((prev) => [
-        { id, tipo, estadoBanco: "PERSISTED", entregueWeb: false, entregueMobile: false },
+        {
+          id,
+          tipo,
+          estadoBanco: "PERSISTED",
+          entregueWeb: false,
+          entregueMobile: false,
+        },
         ...prev.slice(0, 5),
       ]);
       setLog(
@@ -139,34 +150,35 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
   return (
     <section
       id="experimento"
-      className="scroll-mt-24 overflow-hidden border border-line-strong bg-surface"
+      className="scroll-mt-24 border-y border-ink bg-paper-hi"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-recess px-5 py-3 sm:px-6">
-        <div className="flex items-center gap-2 text-xs font-semibold">
-          {brokerOnline ? (
-            <Zap className="size-4 text-ok" strokeWidth={1.8} aria-hidden />
-          ) : (
-            <ZapOff className="size-4 text-accent" strokeWidth={1.8} aria-hidden />
-          )}
-          <span className="text-ink">
-            {pt
-              ? "Simulador de notificações (persistência + idempotência)"
-              : "Notification simulator (persist-before-fanout + idempotency)"}
-          </span>
-        </div>
-        <span className="font-mono text-3xs text-ink-3 tabular">
-          RabbitMQ: {brokerOnline ? "ONLINE" : "OFFLINE"} ·{" "}
-          {pt ? `duplicados barrados: ${duplicadosBloqueados}` : `dups dropped: ${duplicadosBloqueados}`}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-line px-4 py-4 sm:px-6">
+        <h3 className="text-lg leading-tight font-semibold text-ink">
+          {pt
+            ? "Simulador de notificações (persistência + idempotência)"
+            : "Notification simulator (persist-before-fanout + idempotency)"}
+        </h3>
+        <span className="text-3xs font-medium text-ink-3 tabular">
+          RabbitMQ:{" "}
+          <span
+            className={brokerOnline ? "text-veg-ink" : "font-bold text-ink"}
+          >
+            {brokerOnline ? "ONLINE" : "OFFLINE"}
+          </span>{" "}
+          ·{" "}
+          {pt
+            ? `duplicados barrados: ${duplicadosBloqueados}`
+            : `dups dropped: ${duplicadosBloqueados}`}
         </span>
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="px-4 py-5 sm:px-6 sm:py-6">
         {/* Ações */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={publicar}
-            className="cursor-pointer border border-ink bg-ink px-3 py-1.5 font-mono text-2xs text-paper-hi transition-colors hover:bg-ink-2"
+            className="cursor-pointer border border-ink bg-ink px-3 py-2 text-sm font-semibold text-paper-hi transition-colors hover:bg-ink-2"
           >
             {pt ? "+ Publicar evento" : "+ Publish event"}
           </button>
@@ -174,17 +186,17 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
             type="button"
             onClick={reenviarDuplicado}
             disabled={!ultimo}
-            className="cursor-pointer border border-ink bg-paper-hi px-3 py-1.5 font-mono text-2xs text-ink transition-colors enabled:hover:bg-ink enabled:hover:text-paper-hi disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer border border-ink bg-paper-hi px-3 py-2 text-sm font-medium text-ink transition-colors enabled:hover:bg-ink enabled:hover:text-paper-hi disabled:cursor-not-allowed disabled:opacity-40"
           >
             {pt ? "Reenviar último (2×)" : "Duplicate last (2×)"}
           </button>
           <button
             type="button"
             onClick={alternarBroker}
-            className={`cursor-pointer border px-3 py-1.5 font-mono text-2xs transition-colors hover:text-paper-hi ${
+            className={`cursor-pointer border px-3 py-2 text-sm font-medium transition-colors hover:text-paper-hi ${
               brokerOnline
-                ? "border-road bg-road-tint text-road hover:bg-road"
-                : "border-veg-ink bg-veg text-veg-ink hover:bg-veg-ink"
+                ? "border-ink text-ink hover:bg-ink"
+                : "border-veg-ink text-veg-ink hover:bg-veg-ink"
             }`}
           >
             {brokerOnline
@@ -200,7 +212,7 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
               type="button"
               onClick={reprocessar}
               disabled={!brokerOnline}
-              className="cursor-pointer border border-veg-ink bg-veg px-3 py-1.5 font-mono text-2xs text-veg-ink transition-colors enabled:hover:bg-veg-ink enabled:hover:text-paper-hi disabled:cursor-not-allowed disabled:opacity-40"
+              className="cursor-pointer border border-veg-ink px-3 py-2 text-sm font-medium text-veg-ink transition-colors enabled:hover:bg-veg-ink enabled:hover:text-paper-hi disabled:cursor-not-allowed disabled:opacity-40"
             >
               {pt
                 ? `Reprocessar (${pendentes})`
@@ -210,34 +222,36 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
           <button
             type="button"
             onClick={resetar}
-            className="ml-auto cursor-pointer px-1 py-1.5 font-mono text-2xs text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-hydro hover:decoration-hydro"
+            className="ml-auto cursor-pointer px-1 py-2 text-sm font-medium text-hydro underline decoration-1 underline-offset-4"
           >
             reset
           </button>
         </div>
 
         {/* Pipeline visual em 3 colunas */}
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        <div className="mt-6 grid border-y border-line md:grid-cols-3 md:divide-x md:divide-line">
           {/* 1. MySQL */}
-          <div className="border border-line bg-recess p-3.5">
-            <div className="flex items-center justify-between text-3xs font-semibold">
+          <div className="py-4 md:pr-4">
+            <div className="flex items-center justify-between text-sm font-semibold">
               <span className="text-ink">
-                {pt ? "1 · MySQL (fonte da verdade)" : "1 · MySQL (source of truth)"}
+                {pt
+                  ? "1 · MySQL (fonte da verdade)"
+                  : "1 · MySQL (source of truth)"}
               </span>
-              <span className="text-ok">UP</span>
+              <span className="text-3xs text-veg-ink">UP</span>
             </div>
-            <ul className="mt-3 space-y-1.5 font-mono text-2xs">
+            <ul className="mt-3 divide-y divide-line border-y border-line text-2xs tabular">
               {eventos.map((e) => (
                 <li
                   key={e.id}
-                  className="flex items-center justify-between gap-2 border border-line bg-surface px-2.5 py-1.5"
+                  className="flex items-center justify-between gap-2 py-1.5"
                 >
                   <span className="truncate text-ink">{e.id}</span>
                   <span
-                    className={`shrink-0 border border-line-strong px-1.5 py-0.5 text-3xs ${
+                    className={`shrink-0 border px-1.5 py-0.5 text-3xs font-medium ${
                       e.estadoBanco === "DELIVERED"
-                        ? "bg-veg text-veg-ink"
-                        : "bg-warn-soft text-sepia"
+                        ? "border-veg-ink text-veg-ink"
+                        : "border-sepia text-sepia"
                     }`}
                   >
                     {e.estadoBanco === "DELIVERED" ? "SENT" : "PENDING"}
@@ -248,20 +262,20 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
           </div>
 
           {/* 2. RabbitMQ */}
-          <div
-            className={`border p-3.5 transition-colors ${
-              brokerOnline
-                ? "border-line bg-recess"
-                : "border-dashed border-road bg-road-tint"
-            }`}
-          >
-            <div className="flex items-center justify-between text-3xs font-semibold">
+          <div className="border-t border-line py-4 md:border-t-0 md:px-4">
+            <div className="flex items-center justify-between text-sm font-semibold">
               <span className="text-ink">2 · RabbitMQ (topic)</span>
-              <span className={brokerOnline ? "text-ok" : "text-accent"}>
+              <span
+                className={`text-3xs ${brokerOnline ? "text-veg-ink" : "font-bold text-ink"}`}
+              >
                 {brokerOnline ? "ONLINE" : "DOWN"}
               </span>
             </div>
-            <div className="mt-4 flex flex-col items-center justify-center border border-line bg-surface px-3 py-6 text-center font-mono text-2xs">
+            <div
+              className={`mt-3 flex flex-col items-center justify-center border px-3 py-6 text-center text-2xs tabular transition-colors ${
+                brokerOnline ? "border-line" : "border-dashed border-ink"
+              }`}
+            >
               {brokerOnline ? (
                 <>
                   <span className="text-ink">exchange: notif.events</span>
@@ -277,7 +291,9 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
                 </>
               ) : (
                 <>
-                  <span className="font-medium text-accent">CONNECTION REFUSED</span>
+                  <span className="font-semibold text-ink">
+                    CONNECTION REFUSED
+                  </span>
                   <span className="mt-1 text-ink-2">
                     {pt
                       ? `${pendentes} evento(s) salvo(s) no MySQL`
@@ -289,26 +305,25 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
           </div>
 
           {/* 3. Clientes SSE & FCM */}
-          <div className="border border-line bg-recess p-3.5">
-            <div className="flex items-center justify-between text-3xs font-semibold">
+          <div className="border-t border-line py-4 md:border-t-0 md:pl-4">
+            <div className="flex items-center justify-between text-sm font-semibold">
               <span className="text-ink">3 · SSE (web) + FCM (app)</span>
-              <span className="text-ink-3 tabular">
+              <span className="text-3xs text-ink-3 tabular">
                 {eventos.filter((e) => e.entregueWeb).length} ok
               </span>
             </div>
-            <ul className="mt-3 space-y-1.5 font-mono text-2xs">
+            <ul className="mt-3 divide-y divide-line border-y border-line text-2xs tabular">
               {eventos
                 .filter((e) => e.entregueWeb && e.entregueMobile)
                 .map((e) => (
-                  <li
-                    key={e.id}
-                    className="border border-line bg-surface px-2.5 py-1.5"
-                  >
+                  <li key={e.id} className="py-1.5">
                     <div className="flex items-center justify-between text-ink">
                       <span>{e.id}</span>
-                      <span className="text-3xs text-ok">SSE · FCM</span>
+                      <span className="text-3xs text-veg-ink">SSE · FCM</span>
                     </div>
-                    <div className="mt-0.5 truncate text-3xs text-ink-3">{e.tipo}</div>
+                    <div className="mt-0.5 truncate text-3xs text-ink-3">
+                      {e.tipo}
+                    </div>
                   </li>
                 ))}
             </ul>
@@ -318,11 +333,8 @@ export function ExperimentoBiblioo({ idioma }: { idioma: Idioma }) {
         {/* Log do último passo */}
         <div
           aria-live="polite"
-          className="mt-4 border border-line bg-recess px-3.5 py-2.5 font-mono text-2xs text-ink-2"
+          className="mt-4 border-b border-line pb-3 text-sm leading-snug text-ink-2"
         >
-          <span className="mr-2 text-accent" aria-hidden>
-            ›{" "}
-          </span>
           {log}
         </div>
       </div>

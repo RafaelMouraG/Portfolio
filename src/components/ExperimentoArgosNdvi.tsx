@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Satellite } from "lucide-react";
 import type { Idioma } from "@/lib/i18n";
 import { tocarClique } from "@/lib/som";
 
@@ -24,7 +23,8 @@ function dentroDoTalhao(r: number, c: number): boolean {
 
 // NDVI determinístico com gradiente de vigor + manchas isoladas ("sal e pimenta").
 function ndviBase(r: number, c: number, estadioInicial: boolean): number {
-  const gradiente = 0.24 + (c / (COLS - 1)) * 0.42 + Math.sin(r * 0.65 + c * 0.3) * 0.14;
+  const gradiente =
+    0.24 + (c / (COLS - 1)) * 0.42 + Math.sin(r * 0.65 + c * 0.3) * 0.14;
   // Mancha de baixo vigor no canto sudoeste
   const baixaSW = r >= 6 && c <= 5 ? -0.22 : 0;
   // Micro-manchas isoladas ("sal e pimenta") para demonstrar --area-minima
@@ -39,7 +39,10 @@ function ndviBase(r: number, c: number, estadioInicial: boolean): number {
         ? 0.31
         : 0;
   const deslocamentoEstadio = estadioInicial ? -0.28 : 0;
-  return Math.max(0.02, Math.min(0.89, gradiente + baixaSW + ruido + deslocamentoEstadio));
+  return Math.max(
+    0.02,
+    Math.min(0.89, gradiente + baixaSW + ruido + deslocamentoEstadio),
+  );
 }
 
 function ehNuvem(r: number, c: number, cena: Cena): boolean {
@@ -52,13 +55,15 @@ function ehNuvem(r: number, c: number, cena: Cena): boolean {
     (r === 2 && c === 4);
   if (cena === "limpa") return manchaPequena;
   const manchaGrande =
-    (r >= 1 && r <= 4 && c >= 4 && c <= 9) ||
-    (r === 5 && c >= 5 && c <= 7);
+    (r >= 1 && r <= 4 && c >= 4 && c <= 9) || (r === 5 && c >= 5 && c <= 7);
   return manchaPequena || manchaGrande;
 }
 
 // 0 = solo/crítico, 1 = baixo, 2 = médio, 3 = alto vigor
-function classificar(ndvi: number, cortes: [number, number, number]): 0 | 1 | 2 | 3 {
+function classificar(
+  ndvi: number,
+  cortes: [number, number, number],
+): 0 | 1 | 2 | 3 {
   if (ndvi < cortes[0]) return 0;
   if (ndvi < cortes[1]) return 1;
   if (ndvi < cortes[2]) return 2;
@@ -74,7 +79,10 @@ function mediana(vals: number[]): number {
 
 function quantil(sorted: number[], p: number): number {
   if (!sorted.length) return 0;
-  const idx = Math.min(sorted.length - 1, Math.max(0, Math.floor(p * (sorted.length - 1))));
+  const idx = Math.min(
+    sorted.length - 1,
+    Math.max(0, Math.floor(p * (sorted.length - 1))),
+  );
   return sorted[idx];
 }
 
@@ -92,7 +100,8 @@ const HACHURA_NUVEM =
   "repeating-linear-gradient(45deg, transparent 0 3px, var(--ink-3) 3px 4px)";
 
 // Legenda de carta: teclas quadradas, traço de 1px a tinta.
-const BTN = "cursor-pointer border px-2.5 py-1.5 font-mono text-2xs transition-colors";
+const BTN =
+  "cursor-pointer border px-3 py-2 text-sm font-medium tabular-nums transition-colors";
 const TECLA = `${BTN} border-ink bg-paper-hi text-ink hover:bg-ink hover:text-paper-hi`;
 const TECLA_ATIVA = `${BTN} border-ink bg-ink text-paper-hi`;
 
@@ -105,7 +114,12 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
   const [estadioInicial, setEstadioInicial] = useState(false);
 
   const analise = useMemo(() => {
-    const ativos: Array<{ r: number; c: number; nuvem: boolean; valor: number }> = [];
+    const ativos: Array<{
+      r: number;
+      c: number;
+      nuvem: boolean;
+      valor: number;
+    }> = [];
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         if (!dentroDoTalhao(r, c)) continue;
@@ -124,7 +138,8 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
     const validos = usarScl ? ativos.filter((p) => !p.nuvem) : ativos;
     const valores = validos.map((p) => p.valor);
     const ordenados = [...valores].sort((a, b) => a - b);
-    const media = valores.reduce((acc, v) => acc + v, 0) / Math.max(1, valores.length);
+    const media =
+      valores.reduce((acc, v) => acc + v, 0) / Math.max(1, valores.length);
     const med = mediana(valores);
 
     const cortes: [number, number, number] =
@@ -206,8 +221,10 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
     }
 
     const pctBaixo = ((zonas[0] + zonas[1]) / Math.max(1, nValidos)) * 100;
-    const suprimidoEstadio = zoneamento === "absoluto" && med < 0.3 && pctBaixo >= 25;
-    const alertaBaixoVigor = !cenaDescartada && pctBaixo >= 25 && !suprimidoEstadio;
+    const suprimidoEstadio =
+      zoneamento === "absoluto" && med < 0.3 && pctBaixo >= 25;
+    const alertaBaixoVigor =
+      !cenaDescartada && pctBaixo >= 25 && !suprimidoEstadio;
 
     return {
       grid: gridFinal,
@@ -235,24 +252,21 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
   return (
     <section
       id="experimento"
-      className="scroll-mt-24 overflow-hidden border border-line-strong bg-surface"
+      className="scroll-mt-24 border-y border-ink bg-paper-hi"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-recess px-5 py-3 sm:px-6">
-        <div className="flex items-center gap-2 text-xs font-semibold">
-          <Satellite className="size-4 text-accent" strokeWidth={1.8} aria-hidden />
-          <span className="text-ink">
-            {pt ? "Inspetor de talhão Sentinel-2" : "Sentinel-2 plot inspector"}
-          </span>
-        </div>
-        <span className="font-mono text-3xs text-ink-3 tabular">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-line px-4 py-4 sm:px-6">
+        <h3 className="text-lg leading-tight font-semibold text-ink">
+          {pt ? "Inspetor de talhão Sentinel-2" : "Sentinel-2 plot inspector"}
+        </h3>
+        <span className="text-3xs font-medium text-ink-3 tabular">
           LEM-BA · ~{fmt(analise.areaTotalHa)} ha · SIRGAS 2000
         </span>
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="px-4 py-5 sm:px-6 sm:py-6">
         {/* Controles do pipeline */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex divide-x divide-ink border border-ink font-mono text-2xs">
+          <div className="inline-flex divide-x divide-ink border border-ink text-sm font-medium">
             {(["limpa", "nublada"] as const).map((op) => (
               <button
                 key={op}
@@ -262,7 +276,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
                   tocarClique("forte");
                   setCena(op);
                 }}
-                className={`cursor-pointer px-2.5 py-1.5 transition-colors ${
+                className={`cursor-pointer px-3 py-2 transition-colors ${
                   cena === op
                     ? "bg-ink font-medium text-paper-hi"
                     : "bg-paper-hi text-ink hover:bg-paper-sunk"
@@ -307,11 +321,14 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
             type="button"
             onClick={() => {
               tocarClique("suave");
-              setZoneamento((z) => (z === "absoluto" ? "relativo" : "absoluto"));
+              setZoneamento((z) =>
+                z === "absoluto" ? "relativo" : "absoluto",
+              );
             }}
             className={TECLA}
           >
-            {pt ? "zoneamento" : "zoning"}: <span className="font-semibold">{zoneamento}</span>
+            {pt ? "zoneamento" : "zoning"}:{" "}
+            <span className="font-semibold">{zoneamento}</span>
           </button>
 
           <button
@@ -327,14 +344,15 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
                 : TECLA
             }
           >
-            {pt ? "estádio inicial" : "early stage"}: {estadioInicial ? "ON" : "OFF"}
+            {pt ? "estádio inicial" : "early stage"}:{" "}
+            {estadioInicial ? "ON" : "OFF"}
           </button>
         </div>
 
         <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* Grade espacial do talhão */}
-          <div className="oled-screen p-4 lg:col-span-7">
-            <div className="mb-2 flex items-center justify-between font-mono text-3xs text-screen-muted">
+          <div className="border-y border-line py-4 lg:col-span-7">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-3xs text-ink-3 tabular">
               <span>-12.1024, -45.7995</span>
               <span>
                 {analise.cenaDescartada
@@ -364,7 +382,11 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
                     return (
                       <div
                         key={`${r}-${c}`}
-                        title={pt ? "Mascarado pela SCL (nuvem/sombra)" : "Masked by SCL (cloud/shadow)"}
+                        title={
+                          pt
+                            ? "Mascarado pela SCL (nuvem/sombra)"
+                            : "Masked by SCL (cloud/shadow)"
+                        }
                         className="aspect-square border border-line-strong bg-paper-sunk"
                         style={{ backgroundImage: HACHURA_NUVEM }}
                       />
@@ -384,7 +406,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
             </div>
 
             {analise.cenaDescartada && (
-              <div className="mt-3 border border-road bg-road-tint px-3 py-2 font-mono text-2xs text-road">
+              <div className="mt-3 border border-dashed border-ink px-3 py-2 text-sm leading-snug font-semibold text-ink">
                 {pt
                   ? `Cena descartada: ${fmt(analise.pctMascarado)}% mascarado (> limite de 10%). O pipeline recua para a cena anterior sem baixar as bandas B04/B08.`
                   : `Scene rejected: ${fmt(analise.pctMascarado)}% masked (> 10% cap). The pipeline steps back to an older scene without downloading B04/B08.`}
@@ -394,47 +416,49 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
 
           {/* Telemetria lateral */}
           <div className="space-y-3 lg:col-span-5">
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="border border-line bg-recess px-3.5 py-2.5">
+            <div className="grid grid-cols-2 border-t border-line">
+              <div className="border-b border-line py-2.5 pr-3">
                 <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "Área válida" : "Valid area"}
                 </div>
-                <div className="mt-0.5 font-display text-2xl font-light text-ink tabular">
+                <div className="mt-0.5 text-2xl leading-tight font-semibold text-ink tabular">
                   {fmt(analise.areaValidaHa)} ha
                 </div>
               </div>
-              <div className="border border-line bg-recess px-3.5 py-2.5">
+              <div className="border-b border-l border-line py-2.5 pl-3">
                 <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "Mascarado (SCL)" : "Masked (SCL)"}
                 </div>
                 <div
-                  className={`mt-0.5 font-display text-2xl font-light tabular ${
-                    analise.pctMascarado > 10 ? "text-accent" : "text-ink"
+                  className={`mt-0.5 text-2xl leading-tight font-semibold tabular ${
+                    analise.pctMascarado > 10
+                      ? "font-bold text-ink"
+                      : "text-ink"
                   }`}
                 >
                   {fmt(analise.pctMascarado)}%
                 </div>
               </div>
-              <div className="border border-line bg-recess px-3.5 py-2.5">
+              <div className="border-b border-line py-2.5 pr-3">
                 <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "NDVI médio" : "Mean NDVI"}
                 </div>
-                <div className="mt-0.5 font-display text-2xl font-light text-ink tabular">
+                <div className="mt-0.5 text-2xl leading-tight font-semibold text-ink tabular">
                   {fmt(analise.media, 2)}
                 </div>
               </div>
-              <div className="border border-line bg-recess px-3.5 py-2.5">
+              <div className="border-b border-l border-line py-2.5 pl-3">
                 <div className="text-3xs font-semibold text-ink-3">
                   {pt ? "NDVI mediano" : "Median NDVI"}
                 </div>
-                <div className="mt-0.5 font-display text-2xl font-light text-ink tabular">
+                <div className="mt-0.5 text-2xl leading-tight font-semibold text-ink tabular">
                   {fmt(analise.med, 2)}
                 </div>
               </div>
             </div>
 
             {/* Barras de zoneamento */}
-            <div className="border border-line bg-surface p-3.5">
+            <div className="pt-1">
               <div className="mb-2 flex items-center justify-between text-3xs font-semibold text-ink-3">
                 <span>{pt ? "Zonas (hectares)" : "Zones (hectares)"}</span>
                 {usarAreaMin && (
@@ -447,7 +471,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
               <div className="space-y-2">
                 {([3, 2, 1, 0] as const).map((cls) => (
                   <div key={cls}>
-                    <div className="flex justify-between font-mono text-2xs text-ink-2 tabular">
+                    <div className="flex justify-between text-2xs text-ink-2 tabular">
                       <span className="inline-flex items-center gap-1.5">
                         <span
                           className="inline-block size-2.5 border border-line-strong"
@@ -457,10 +481,11 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
                         {nomesZona[cls]}
                       </span>
                       <span>
-                        {fmt(analise.zonasHa[cls])} ha ({fmt(analise.zonasPct[cls], 0)}%)
+                        {fmt(analise.zonasHa[cls])} ha (
+                        {fmt(analise.zonasPct[cls], 0)}%)
                       </span>
                     </div>
-                    <div className="mt-1 h-2 overflow-hidden bg-recess">
+                    <div className="mt-1 h-2 overflow-hidden bg-paper-sunk">
                       <div
                         className="h-full transition-[width] duration-300 motion-reduce:transition-none"
                         style={{
@@ -476,14 +501,14 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
 
             {/* Status de alerta / aviso */}
             <div
-              className={`border px-3.5 py-2.5 font-mono text-2xs leading-relaxed ${
+              className={`border px-3.5 py-2.5 text-sm leading-snug ${
                 analise.cenaDescartada
-                  ? "border-road bg-road-tint text-road"
+                  ? "border-dashed border-ink text-ink"
                   : analise.suprimidoEstadio
-                    ? "border-sepia bg-warn-soft text-sepia"
+                    ? "border-sepia text-sepia"
                     : analise.alertaBaixoVigor
-                      ? "border-road bg-road-tint text-road"
-                      : "border-veg-ink bg-veg text-veg-ink"
+                      ? "border-dashed border-ink text-ink"
+                      : "border-veg-ink text-veg-ink"
               }`}
             >
               {analise.cenaDescartada
@@ -505,7 +530,7 @@ export function ExperimentoArgosNdvi({ idioma }: { idioma: Idioma }) {
           </div>
         </div>
 
-        <p className="mt-4 border-t border-line pt-3 font-mono text-3xs leading-relaxed text-ink-3">
+        <p className="mt-5 max-w-[72ch] border-t border-line pt-3 text-3xs leading-relaxed text-ink-3">
           {pt
             ? "Simulação determinística no navegador reproduzindo as regras reais do argos-ndvi sobre o polígono fictício de ~47 ha (coordenadas de propriedades reais nunca são versionadas)."
             : "Deterministic browser simulation mirroring argos-ndvi’s real pipeline rules on the fictitious ~47 ha test polygon (real farm coordinates are never committed)."}

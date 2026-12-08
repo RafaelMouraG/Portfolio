@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import { Descida } from "@/components/descida/Descida";
+import { redirect } from "next/navigation";
 
-/* Protótipo da home como descida da órbita à folha. Fora do índice até virar a home. */
-export const metadata: Metadata = {
-  title: "Descida (protótipo)",
-  robots: { index: false, follow: false },
-};
-
+/* O protótipo virou a home. Links antigos para /descida continuam funcionando. */
 export default function DescidaPt() {
-  return <Descida />;
+  redirect("/");
 }

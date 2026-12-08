@@ -613,3 +613,36 @@ figcaption {
   fill: currentColor;
   font-variant-numeric: tabular-nums;
 }
+
+/* ── Case (/projetos/[slug]) ──────────────────────────────────────────
+ * Uma parada da descida, parada: a imagem real do projeto em tela cheia,
+ * depois uma coluna longa de leitura no papel e o índice no preto. */
+.case-capa .texto-sobre {
+  color: var(--paper-hi);
+  text-shadow:
+    0 1px 2px rgb(2 3 4 / 0.35),
+    0 4px 24px rgb(2 3 4 / 0.35);
+}
+.case-capa[data-clara] .texto-sobre {
+  color: var(--ink);
+  text-shadow: none;
+}
+.case-capa .margem {
+  text-shadow: 0 1px 6px rgb(2 3 4 / 0.45);
+}
+.case-capa[data-clara] .margem-topo {
+  color: var(--ink);
+  text-shadow: none;
+}
+.case-indice ::selection {
+  background: var(--paper-hi);
+  color: var(--ink);
+}
+.case-indice :focus-visible,
+.case-capa :focus-visible {
+  outline-color: var(--paper-hi);
+}
+.case-capa[data-clara] .texto-sobre :focus-visible,
+.case-capa[data-clara] .margem-topo :focus-visible {
+  outline-color: var(--ink);
+}

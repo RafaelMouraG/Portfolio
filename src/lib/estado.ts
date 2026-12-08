@@ -6,13 +6,6 @@ export type LocalOrigem = "bh" | "ba";
 export const MODOS: readonly ModoLeitura[] = ["30s", "3min", "lossless"] as const;
 export const LENTES: readonly Lente[] = ["fde", "dados"] as const;
 
-export const ORDEM_ESCALAS: Record<Lente, readonly EscalaId[]> = {
-  // Padrão: escala física crescente (folha → órbita), depois tempo e meta.
-  fde: ["10cm", "1m", "12km", "786km", "10ms", "0"],
-  // Lente Dados/IA: começa na visão computacional, satélite e evals de agentes.
-  dados: ["10cm", "786km", "0", "10ms", "12km", "1m"],
-};
-
 export const COORDENADAS: Record<
   LocalOrigem,
   { codigo: string; coords: string; nomePt: string; nomeEn: string }
@@ -30,23 +23,3 @@ export const COORDENADAS: Record<
     nomeEn: "Western Bahia, BR",
   },
 };
-
-export function lerModo(raw: string | string[] | undefined): ModoLeitura {
-  const valor = Array.isArray(raw) ? raw[0] : raw;
-  if (valor === "3min" || valor === "lossless" || valor === "30s") return valor;
-  return "30s";
-}
-
-export function lerLente(raw: string | string[] | undefined): Lente {
-  const valor = Array.isArray(raw) ? raw[0] : raw;
-  if (valor === "dados" || valor === "data") return "dados";
-  return "fde";
-}
-
-export function montarQuery(modo: ModoLeitura, lente: Lente): string {
-  const params = new URLSearchParams();
-  if (modo !== "30s") params.set("modo", modo);
-  if (lente !== "fde") params.set("lente", lente);
-  const str = params.toString();
-  return str ? `?${str}` : "";
-}
