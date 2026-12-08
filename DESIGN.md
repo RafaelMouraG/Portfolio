@@ -1,7 +1,8 @@
 ---
-name: Rafael Moura — Carta de trabalho
-description: A personal portfolio set as an IBGE-style topographic sheet, with real geography, a logarithmic scale bar and printed-map plates.
+name: Rafael Moura — A descida
+description: A portfolio told as one camera descent from orbit to a soybean leaf, over real imagery, with clean type on the picture and map marks only at the edges.
 colors:
+  space: "#000000"
   paper: "#f4f5f0"
   paper-hi: "#fbfbf8"
   paper-sunk: "#e8eae2"
@@ -11,289 +12,253 @@ colors:
   line: "#cdd0c6"
   line-strong: "#8f948b"
   sepia: "#87461a"
-  contour: "#c9a383"
-  contour-index: "#a9764f"
   hydro: "#1b59a3"
   hydro-tint: "#d6e4f1"
-  veg: "#dde9cf"
-  veg-deep: "#c9ddb5"
   veg-ink: "#2e5f24"
   road: "#b3241b"
   road-tint: "#f3dcd8"
+  sky-top: "#6f93b8"
+  sky-bottom: "#eef3f6"
 typography:
-  display:
+  name-display:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(3rem, 7vw, 5.5rem)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.03em"
-    fontVariation: "\"wdth\" 112"
+    fontSize: "clamp(3.5rem, 11vw, 9rem)"
+    fontWeight: 600
+    lineHeight: 0.9
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.02em"
-    fontVariation: "\"wdth\" 108"
-  title:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "clamp(2rem, 4.6vw, 4rem)"
     fontWeight: 600
-    lineHeight: 1.33
-    letterSpacing: "-0.01em"
+    lineHeight: 1.02
+    letterSpacing: "-0.025em"
+  tagline:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.35rem, 2.4vw, 2rem)"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "-0.015em"
+  lede:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.375
   body:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.625
-  body-sm:
+    lineHeight: 1.65
+  card-title:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "15.5px"
-    fontWeight: 400
-    lineHeight: 1.625
-  label:
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.25
+  card-body:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.43
-  scale-figure:
+    fontWeight: 400
+    lineHeight: 1.375
+  margin:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 650
-    lineHeight: 1
-    letterSpacing: "-0.01em"
-    fontFeature: "\"tnum\" 1"
-    fontVariation: "\"wdth\" 118"
-  region-lettering:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "14px"
+    fontSize: "12px"
     fontWeight: 500
-    letterSpacing: "0.32em"
-    fontVariation: "\"wdth\" 112"
-  water-lettering:
+    fontFeature: "\"tnum\" 1"
+  place-lettering:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "15px"
-    fontWeight: 450
+    fontSize: "12.5px"
+    fontWeight: 600
+    letterSpacing: "0.16em"
+    fontVariation: "\"wdth\" 112"
 rounded:
   none: "0px"
-  hairline: "1px"
   max: "2px"
 spacing:
-  xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "24px"
-  xl: "36px"
+  gutter-sm: "16px"
+  gutter: "32px"
+  stack: "12px"
   section: "96px"
 components:
-  button-primary:
-    backgroundColor: "{colors.road}"
-    textColor: "#ffffff"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "10px 16px"
-  button-primary-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "#ffffff"
-  button-ink:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-hi}"
-    rounded: "{rounded.none}"
-    padding: "10px 16px"
-  button-ink-hover:
-    backgroundColor: "{colors.road}"
-    textColor: "{colors.paper-hi}"
-  button-keycap:
+  plate-card:
     backgroundColor: "{colors.paper-hi}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
-    padding: "10px 16px"
-  button-keycap-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-hi}"
-  toggle:
+    padding: "14px 16px"
+    width: "19rem"
+  map-note:
     backgroundColor: "{colors.paper-hi}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
-    padding: "4px 10px"
-  toggle-pressed:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-hi}"
-  link:
-    textColor: "{colors.hydro}"
-  nav-bar:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink-2}"
-    height: "56px"
-  sheet-frame:
-    backgroundColor: "{colors.paper-hi}"
-    rounded: "{rounded.none}"
-    padding: "36px"
-  map-inset:
+    padding: "14px 16px"
+  button-on-image:
     backgroundColor: "{colors.paper-hi}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
+    padding: "12px 20px"
+  button-on-image-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.paper-hi}"
+    rounded: "{rounded.none}"
+    padding: "12px 20px"
+  index-row:
+    backgroundColor: "{colors.space}"
+    textColor: "{colors.paper-hi}"
+    padding: "20px 0"
   reserved-slot:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink-2}"
+    backgroundColor: "transparent"
+    textColor: "{colors.paper-hi}"
     rounded: "{rounded.none}"
-    padding: "24px 20px"
+    padding: "24px"
 ---
 
-# Design System: Rafael Moura — Carta de trabalho
+# Design System: Rafael Moura — A descida
+
+## Status
+
+This document replaces "The Topographic Sheet" (paper sheet, double neatline, five-plate printed map). The new direction is built and reviewed at `/descida` (`src/components/descida/`), which will become the home. The current home (`/`), the case pages (`/projetos/[slug]`), `/agora`, `/colophon` and the English routes still use the old sheet and are to be migrated to this system. When old code and this document disagree, this document wins.
+
+What carries over from the old sheet: Archivo as the only family, the paper and ink neutrals, road red for the route, map lettering conventions, square corners, reserved slots for missing evidence, and the honesty rules. What is retired: the double neatline sheet, paper as the page ground for everything, the schematic contour map as the hero, the logarithmic scale bar as the signature, the "no shadows ever" rule, "no dark surfaces", and "sem escala" labels.
 
 ## Overview
 
-**Creative North Star: "The Topographic Sheet"**
+**Creative North Star: "The Descent"**
 
-The whole site is printed as a carta topográfica in the IBGE tradition: a light map-paper ground, five printing plates (black for lettering and line, sepia for relief and scale, blue for water and links, green for vegetation fills, red for roads and the route), a double neatline around the sheet, graticule crosses with degree values in the margin, and an alternating black and white scale bar. Content behaves like map content: projects are placed by real geography (western Bahia to Belo Horizonte) and by the physical scale their problem lives at, from a 10 cm leaf to a 786 km orbit, on a logarithmic bar that runs 10 cm to 1,000 km.
+The home is one continuous camera move. It opens in space on a real photograph of the Earth, passes through a band of sky, comes down over Brazil, west Bahia and a field of rectangular plots with a straight dirt road, drops through clouds into Rafael's own drone photo of that kind of field, closes in on a soybean leaf, then fades to black and lists every project. Each altitude holds the projects that live at that scale and place. The page is a portfolio by geography and by scale, the same idea as the old sheet, now told with real pictures instead of a drawn map.
 
-Density is that of a well-set reference sheet: generous whitespace inside ruled frames, information carried by hairlines and tables rather than by containers. One variable family (Archivo, with a width axis) does every job; character comes from map-lettering conventions (spaced caps for regions, italic for water, wide tabular figures for scales), not from a second typeface. Surfaces are flat paper; depth is drawn (contours, hypsometric tint, insets), never cast.
+Every picture is real and credited: NASA EPIC/DSCOVR for the Earth (28 Dec 2021, the same day as the drone photo), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0) for the satellite zooms, Rafael's own photos for the ground. Nothing is generated, nothing is stock.
 
-The sheet is honest about what it shows: relief is schematic and labelled as schematic, the BA to BH route is a straight dashed line labelled "em linha reta", projects without a physical scale say "sem escala" / "not to scale", and missing evidence appears as a dashed "Espaço reservado" slot, never as a fabricated image or quote. There is no dark theme.
+Text is clean and sits on the picture, the way a good editorial photo spread does it: one big headline and one sentence per screen, left-aligned in the upper-left where the image leaves room. Cartography survives only at the edges: coordinate ticks, a live scale bar, a centre coordinate, the image credit, and an altimeter. Projects are paper plates pinned to real places with a thin leader line, and they drift a little behind the ground as the camera moves.
 
 **Key Characteristics:**
-- Light map-paper ground with a pure-white sheet (`paper-hi`) inside a double neatline.
-- Five-plate palette with strict plate roles; no hue outside the plates except the NDVI data ramp.
-- One family, Archivo variable, with width (`wdth`) as the expressive axis.
-- Square corners (0–2px), no shadows, hairline rules as structure.
-- Map conventions as UI: scale bars, locators, graticule, leader lines, label halos.
-- One orchestrated draw-in of contours on load; static under reduced motion.
+- Full-screen real imagery as the page; the interface recedes to the margins.
+- One headline and one sentence per screen; nothing above the headline.
+- Map marks only at the edges: graticule ticks, scale bar, coordinates, credits, altimeter.
+- Paper plates pinned to real points with a leader line; the only boxes on the page.
+- Black at both ends: the descent starts in space and ends on black with every project.
+- One family, Archivo; one italic word in the whole page ("Do satélite à *folha*.").
 
 ## Colors
 
-A printed-map palette: neutral greenish paper and black plate, with four thematic plates each locked to one cartographic meaning.
+The pictures carry the colour. The interface uses the old neutrals plus black, and keeps road red for one meaning.
 
-### Primary
-- **Road Red** (#b3241b): the road plate. Used for the primary action (CV button), the dashed BA→BH route and its distance label, map pins, scale-bar tick triangles, the locator pointer, and the measured "after" result figure in result tables. Hover state for ink buttons and plain list links. Its tint (`road-tint`, #f3dcd8) marks rejected rows in data tables and the alert toggle.
+### Neutrals
+- **Space** (#000000): the stage behind the Earth photo, the fade at the end, and the ground of the final project index. Pure black so the photo's own black edges disappear.
+- **Sheet White** (#fbfbf8): every text set on imagery, plate backgrounds, the primary button on imagery, pins and leader lines.
+- **Ink** (#1b1d1a): text on plates, and any interface text that sits over a light scene (sky, clouds).
+- **Ink 2 / Ink 3** (#3e433c / #5a6058): secondary text on paper surfaces.
+- **Paper** (#f4f5f0), **Rule** (#cdd0c6), **Strong Rule** (#8f948b): paper reading surfaces and hairlines between rows.
 
-### Secondary
-- **Hydrography Blue** (#1b59a3): the water plate. Rivers, the Três Marias reservoir outline, italic water names, every inline text link (underlined), and the focus ring. `hydro-tint` (#d6e4f1) fills water bodies and text selection.
-
-### Tertiary
-- **Relief Sepia** (#87461a): the contour plate's lettering colour. All scale figures, region names in spaced caps, the A–B terrain profile line, category tags, scale values in sheet indexes. Contours themselves use **Contour Tan** (#c9a383) at 0.7px and **Index Contour** (#a9764f) at 1.3px every 500 m.
-- **Vegetation Green** (#dde9cf / `veg-deep` #c9ddb5): large area fills only: hover wash on sheet rows (`veg` at 55%), adjoining-sheet hover, diagram fills. **Vegetation Ink** (#2e5f24) is its text-strength partner for "accepted"/OK states and the dense end of the NDVI ramp.
-
-### Neutral
-- **Map Paper** (#f4f5f0): page ground, nav bar, reserved slots.
-- **Sheet White** (#fbfbf8): the sheet inside the neatline, feature articles, insets, map base, label halos.
-- **Sunk Paper** (#e8eae2): recessed wells in lab demos.
-- **Black Plate** (#1b1d1a): all primary text, neatlines, 1px frame borders, scale-bar black segments, pressed toggles.
-- **Ink 2** (#3e433c): secondary text, body copy under titles, nav links at rest.
-- **Ink 3** (#5a6058): tertiary text, graticule crosses, dashed placeholder borders, struck-through superseded figures.
-- **Rule** (#cdd0c6) and **Strong Rule** (#8f948b): hairline dividers between rows (`line-strong`) and quieter diagram strokes (`line`).
+### Accents
+- **Road Red** (#b3241b): the dashed straight-line route between Luís Eduardo Magalhães and Belo Horizonte. On paper surfaces it may also fill the single primary action. Never a second filled surface in the same view.
+- **Relief Sepia** (#87461a): scale values on plates ("786 km · satélite & geo", "1 m").
+- **Hydrography Blue** (#1b59a3): inline text links and the focus ring on paper surfaces.
+- **Sky** (#6f93b8 → #a9c3da → #dde8f0 → #eef3f6): the atmosphere band between space and Brazil, a vertical gradient that stands for looking up at sky with no ground.
 
 ### Named Rules
-**The Plate Rule.** Every colour belongs to a plate and a plate means one thing. Blue is water, links and focus; sepia is relief and scale; green is area; red is road, route, pins and the single primary action. A new element picks its plate by meaning, never by taste.
+**The Real Picture Rule.** Every image is a real photograph or real satellite data, credited on screen while it is visible. No generated imagery, no stock, no decorative textures. Where the right picture does not exist yet, show a reserved slot.
 
-**The One Road Rule.** Road red fills at most one button per view (the primary action). Elsewhere it appears as line, marker or figure, not as a second filled surface.
+**The One Road Rule.** Red means the route. It is a line, never a fill, except for one primary action on a paper surface.
 
 ## Typography
 
-**Display Font:** Archivo (variable, `wdth` axis, roman and italic) with Helvetica Neue, Arial
-**Body Font:** Archivo, same family
-**Label/Mono Font:** Archivo with tabular figures; there is no monospace face (`font-mono` resolves to Archivo).
+**Family:** Archivo (variable, `wdth` axis, roman and italic), with Helvetica Neue, Arial. No second face, no monospace.
 
-**Character:** One grotesque stretched and condensed like map lettering: wide and heavy for the name and scale figures, normal width for reading, italic only for water.
+**Character:** a plain, confident grotesque set large and tight on photographs, like an editorial spread. Width (`wdth` 112%) is used only for spaced place lettering and the corner name mark.
 
 ### Hierarchy
-- **Display** (700, clamp(3rem, 7vw, 5.5rem), 0.92, width 112%): the name H1 on the home sheet. Case pages use the same treatment at clamp(2.5rem, 6vw, 4.5rem), width 110%.
-- **Headline** (700, 2.25rem → 3rem, width 108%, −0.02em): section heads such as "Projetos, por escala"; the About title at 600, 1.875rem → 2.25rem.
-- **Title** (600, 1.5rem, −0.01em): sheet-row titles, case section titles, secondary section heads.
-- **Body** (400, 1.125rem, 1.625; case articles 1.7): lead paragraphs, max 56–62ch. **Body small** (15.5px, 1.625) for descriptions, max 62–68ch.
-- **Label** (600, 0.875rem): table headers, figure numbers ("Figura 1."), definition terms, "Fora da régua física". Sentence case, no tracking.
-- **Scale figure** (650, width 118%, tabular, sepia): "10 cm", "1 m", "786 km"; 1.875–2.25rem in rows, 3.75–4.5rem on the feature article, 0.875rem on scale-bar ticks.
-- **Map lettering**: regions in spaced caps (500, width 112%, 0.32em, sepia, 14px); water in italic (450, hydro, 13–15px); places upright (600–700, ink, 14–17px); graticule values 600, 12px, tabular.
+- **Name display** (600, clamp(3.5rem, 11vw, 9rem), 0.9, −0.035em): "Rafael Moura" on the first screen, broken over two lines. The only text this big. It overrides the usual 6rem display cap because the brief asks for the name to dominate.
+- **Tagline** (500, clamp(1.35rem, 2.4vw, 2rem)): "Do satélite à *folha*." under the name. The italic word is the only italic in the system.
+- **Headline** (600, clamp(2rem, 4.6vw, 4rem), 1.02, −0.025em, balanced): one per screen, a short statement ("Dois lugares, 893 km em linha reta.").
+- **Lede** (400, 1rem → 1.125rem, 1.375, max 34ch): the one sentence under a headline.
+- **Body** (400, 1.125rem, 1.65, max 62–68ch): long reading on case pages, on paper or black.
+- **Card title / card body** (600 1.125rem / 400 0.875rem): plates.
+- **Margin** (500, 12px, tabular): scale bar values, coordinates, credits, altimeter stations.
+- **Place lettering** (600, 12.5px, 0.16em, uppercase, `wdth` 112%): city names on the imagery ("LUÍS EDUARDO MAGALHÃES", "BELO HORIZONTE"), with a dark paint-order halo.
 
 ### Named Rules
-**The One Family Rule.** Archivo does everything. Hierarchy comes from weight, width (100–118%) and size; never introduce a mono or a second display face.
+**The Headline Stands Alone Rule.** No eyebrow, kicker or small label above a headline or a card title. Context such as altitude and place lives in the margins or below the text.
 
-**The Lettering Convention Rule.** Spaced caps are reserved for regions and relief on the map. Italic is reserved for water. Any other uppercase tracked label is out of system.
+**The One Family Rule.** Archivo does every job. Hierarchy comes from size and weight.
 
-**The Twelve Pixel Floor.** No rendered text below 12px, including map lettering at mobile widths (map labels step up via `max-sm` sizes, e.g. 12→15px, 15→18px) and scale-bar decade labels.
+**The Twelve Pixel Floor.** No rendered text below 12px, including map lettering and credits on phones.
 
 ## Layout
 
-The home opens on one full-width sheet: a double neatline frame (max 80rem) holding the map at full bleed, an identity panel set into its top-left corner on desktop (max 33rem, 1px ink border, 36px padding), and a collar strip along the bottom edge carrying the logarithmic scale bar and the off-ruler list. On mobile the identity panel stacks above the map, the map becomes a 34rem crop, and the sheet keeps its neatline with 12px page margins.
+### The descent (home)
+A tall scroll container (one unit = 100svh) holds a sticky full-screen stage and, layered above it, one section per stop. Each section's text box is sticky at 15–17svh from the top, 16px/32px side gutters, max 38rem wide, and fades out before the next section's text arrives, so there is never more than one headline on screen. The camera is driven by scroll position only; nothing moves on its own.
 
-Below the sheet the page is a single 80rem column (16–24px gutters) of sections separated by 80–96px and introduced by a 2px ink rule. Sections use a label column plus text column at desktop (19rem / 1fr for the current role, 14rem / 1fr on case articles, 1fr / 22rem for about and timeline). Case pages narrow to 72rem.
+Stops, in order: Terra (name, tagline, positioning, CV and skip-to-projects buttons), Atmosfera (sky, no text), Brasil central (route LEM–BH; argos-ndvi pinned at LEM; one map note listing everything made in Belo Horizonte), Oeste da Bahia (FieldFlow), Talhão (rectangular plots and the dirt road, no text), Campo (clouds open onto the drone photo; Rodagem pinned on the road), Folha (leaf slot; AtlasLeaf), then a fade to black into the full project index and contacts.
 
-Lists are ruled, not boxed: sheet rows sit between 1px rules with 28px vertical padding, on a 9rem / 1fr / 15rem / 2rem grid at desktop (scale figure + locator, title + description, result, arrow), collapsing to two columns at `sm` and one below.
+The margins are fixed to the stage: name mark top-left (appears after the first screen, since the name is already huge there), CV / Projetos / Contato top-right, altimeter on the right edge (station names hidden on phones), scale bar plus frame width plus centre coordinate bottom-left, image credit bottom-right (short form on phones).
 
-Text measure is capped everywhere (56–68ch). Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.
+### Plates on the image
+Plates sit beside their pin with a 56px gap, on the side away from the text column, and never enter the upper-left headline area: when there is no room beside the pin, the plate drops below it. On phones (<640px) a plate docks at the bottom of the screen, 16px from the edges, and plates that share a stop take turns in time instead of sharing the screen.
+
+### Reading pages (case pages, to migrate)
+Same philosophy, applied to one project. Open on that project's own real picture at its scale, full screen, with the project name as the headline and one sentence. Then the long text: a single reading column (62–68ch) on paper or on black, sections separated by space and 1px rules, not boxes. Case pages may carry much more text than the descent; that is where projects without a physical scale (llm-bench, Enki) explain themselves.
+
+## Imagery
+
+- **Sources:** NASA EPIC (public domain), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0; the 2017+ mosaics are CC BY-NC-SA and are not used), and Rafael's own photos. Credit text is shown while each image is on screen.
+- **Framing for type:** pick or crop images so the upper-left is calm (sky, cloud, uniform field). Over dark scenes, text is Sheet White with a soft two-layer shadow and a top-left scrim (black 50% → 0 over the top 60%). Over light scenes (sky, clouds) text switches to Ink and the scrim is removed. Margin text above and below the horizon switches independently.
+- **Satellite zooms** are nested mosaics centred on one real point (a straight dirt road between rectangular plots near 11.43°S 45.48°W), each 4× finer than the last, served at 4096px on desktop and 2048px on small screens, with soft circular edge masks so each level fades into the coarser one.
+- **Privacy:** strip EXIF from every published photo. Never pin the farm's exact location; the farm is described only as being in the oeste da Bahia (it is in São Desidério). Cities are named on the map; the farm is not.
 
 ## Elevation & Depth
 
-Flat. The system has no shadows: all shadow tokens resolve to `none`. Depth is drawn the way a map draws it: contour lines and a six-band hypsometric tint for terrain, a double neatline (1px inner, 2.5px outer at 5px offset) for the sheet edge, and 1px ink or strong-rule borders for insets. Layering is tonal: page `paper`, sheet `paper-hi`, wells `paper-sunk`.
+Depth comes from the camera: layers of real imagery at different scales, cloud and blur during transitions, and plates that lag slightly behind the ground. Plates floating over imagery cast one soft shadow (`0 10px 30px -12px rgb(2 3 4 / 0.55)`) so they read as held above the land. Nothing on a paper or black reading surface casts a shadow.
 
 ### Named Rules
-**The Printed Sheet Rule.** Nothing floats above the paper. If an element needs separation, give it a rule or a frame, not a shadow.
+**The Held Plate Rule.** Only a plate over a photograph may cast a shadow, and only that one soft shadow. No glows, no glass, no blur behind plates.
 
 ## Shapes
 
-Square. Radii are capped at 2px system-wide (sm 0, md 1px, lg and above 2px), so even inherited rounded utilities render as nearly sharp corners. Frames are 1px black plate lines; the sheet itself gets the double neatline. Section openers use a 2px ink top rule. Dashed strokes carry meaning: the dashed road-red route (12/7), dashed scale segments in a locator for projects off the physical ruler, and dashed 2px ink-3 borders for reserved evidence slots. Map markers are geometric: a filled red dot inside a red ring for settlements, a black square for Brasília, downward red triangles for scale ticks.
+Square. 0px corners on plates, buttons and slots (2px maximum anywhere). Pins are 11px sheet-white circles with a 1.5px ink ring. Leader lines are 1.25px sheet-white. The route is a 2.5px road-red dash (12/7). Reserved slots are a 1px dashed sheet-white square on imagery.
 
 ## Components
 
-### Buttons
-Flat printed blocks with a 1px border; colour inversion on hover, 140ms.
-- **Shape:** square (0px).
-- **Primary (CV / live demo):** road red fill, white 0.95rem semibold text, 10px 16px, leading 16px icon. Hover: ink fill and border.
-- **Ink (open the case study):** ink fill, sheet-white text, trailing arrow. Hover: road red.
-- **Keycap (copy email, secondary links):** sheet-white fill, 1px ink border, ink text. Hover: inverts to ink fill. Copy email swaps its label and icon to a confirmation for 2.2s and falls back to a `mailto` link if copying fails.
+### Plate card (project)
+Sheet white, 1px ink border, 14px 16px padding, 19rem wide (full width minus 32px on phones), held-plate shadow. Content: title (card title), the project's one-line description (card body, ink at 80%), then a bottom row with the scale value in sepia on the left and "Abrir projeto" as an underlined link on the right. Projects without a physical scale show no scale value at all.
 
-### Links
-Hydrography blue, 1px underline at 0.2em offset, 0.95rem medium in action rows. Row-level links (sheet rows, adjoining sheets) underline only the title on hover and wash the row in vegetation green.
+### Map note (place legend)
+A plate that lists several projects at one pin: a title naming the place ("Feito em Belo Horizonte"), then ruled rows of project name (semibold) with the short scale value right-aligned in sepia, each row a link. Used when more than two projects share a place.
 
-### Toggles (lab demos)
-Square, 1px ink border, 12px medium text, 4px 10px. Pressed (`aria-pressed`): ink fill, sheet-white text. Semantic variants use their plate: OK (veg fill, veg-ink border), alert (road-tint fill, road border), sepia.
+### Buttons on imagery
+Primary: sheet-white fill, ink 0.875rem semibold text, 12px 20px, square. Hover: pure white. Secondary: transparent with a 1px sheet-white (80%) border and sheet-white text; hover adds a 10% white wash.
 
-### Navigation (sheet collar)
-Sticky 56px bar on map paper with a 1px ink bottom rule. Name at left in bold, width 112%. Links 0.95rem medium in ink-2, hover road red; the current page is ink with a 2px underline. Search (⌘K) and language switch are 32px keycap boxes. On small screens Colophon and Contact drop out; search collapses to its icon.
+### Altimeter
+A vertical list of stations on the right edge, evenly spaced over 48svh, each a 12px label plus a 12px tick; a small triangle marks the current position, moving continuously with scroll. Each station is a link that jumps to its stop. Colour follows the scene (sheet white over dark, ink over sky and clouds).
 
-### Sheet Frame (neatline)
-The page-level container for the home hero and the case header: sheet-white, double neatline, internal sections divided by 1px ink rules.
+### Edge cartography
+Longitude ticks along the top edge and latitude ticks along the lower left edge, 1px lines with 12px tabular labels, only while the view is from above and kept clear of the nav and the headline. A graphic scale bar (1-2-5 steps, half filled ink) with the live frame width ("quadro ≈ 2.390 km") and the centre coordinate. For the oblique drone photo the readout says "vista oblíqua · sem escala uniforme".
 
-### Scale Bar (signature)
-A logarithmic bar from 10 cm to 1,000 km in seven alternating black/white segments, 10px tall in a 1px ink frame, decade labels below at 12px tabular (odd decades hidden on mobile). Project ticks above it are red triangles with the project name in ink and its scale in sepia; on mobile names move to a list beneath the bar. Projects without a physical scale sit in a separate "Fora da régua física" list with "sem escala" / "not to scale" or a time scale ("10 ms"). Hovering or focusing a tick, pin or off-ruler entry dims every other `data-escala` mark to 38% opacity across map, bar and sheet rows.
+### Project index (end)
+On black: a headline ("Todos os projetos, da órbita ao código."), then ruled rows (1px sheet white at 20–40%) on a 12rem / 16rem / 1fr grid: scale value (blank when there is none), name (1.25rem semibold, underlined on hover), description. Contacts and the CV follow as underlined links.
 
-### Locator (signature)
-A miniature of the scale bar (140×14 viewBox, max 8.5rem) with a red pointer at the project's scale and the region name in sepia small caps (12px, 0.12em). Off-ruler projects show dashed, unfilled segments plus "fora da régua física".
+### Reserved slot
+A dashed square where a real picture will go, with one sentence saying what it will show and when ("foto de uma folha de soja vista de cima… entra depois da próxima ida ao campo").
 
-### Topographic Map (signature)
-Real hydrography (São Francisco, Grande, das Velhas, Três Marias) over schematic marching-squares contours at 100 m equidistance, a six-band hypsometric tint, graticule crosses with margin degree values, and settlement pins with leader lines to stacked project labels (name in ink, scale in sepia). All map lettering carries a 4px sheet-white halo (`paint-order: stroke`). The map generalises on mobile: secondary rivers, regions, leader lines and the route label are hidden, and remaining labels step up in size.
+## Motion
 
-### Reserved Slot
-Missing evidence (client screenshots, quotes) is shown as a 2px dashed ink-3 box on map paper with "Espaço reservado" / "Reserved slot" in semibold and a one-line description of what will go there.
-
-### Insets and Figures
-Demos and diagrams sit in map insets: sheet-white, 1px strong-rule or ink frame, tabular figures, with a figcaption under a hairline that begins "Figura N." in semibold ink.
-
-### Terrain Profile (footer)
-A schematic A–B elevation profile from western Bahia to Belo Horizonte, sepia line over hairline grid, the São Francisco crossing marked in blue italic, captioned "perfil esquemático, relevo exagerado".
-
-### Motion
-One orchestrated draw-in on load: contours and the route trace in with `stroke-dashoffset` over 1.8s (cubic-bezier(0.16, 1, 0.3, 1)), staggered 0.25s and 0.7s, while the hypsometric tint fades in over 1.2s. Hover transitions are 140–180ms colour or opacity changes. Under `prefers-reduced-motion` everything renders in its final, visible state.
+Scroll-linked only. The camera zooms on a log scale between stops with a smoothstep ease and pans early when zooming in and late when zooming out, so the target stays on screen. Transitions use crossfades, cloud (blur up to 10px) and a sky band; the last stop fades to black. Plates follow their pin with light inertia (16% per frame). Margin colours change in 300ms. Under `prefers-reduced-motion` the camera jumps between rest positions with no continuous zoom and plates do not lag.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep corners square: 0px on buttons, frames and toggles; nothing above 2px.
-- **Do** use the double neatline (1px inner, 2.5px outer at 5px) for a page-level sheet, and 1px ink frames for insets.
-- **Do** set scale figures in sepia, wide (118%) and tabular; say "sem escala" / "not to scale" for projects without a physical scale.
-- **Do** letter the map by convention: spaced caps in sepia for regions, italic hydro blue for water, upright ink for places, tabular figures for coordinates, a 4px sheet-white halo behind every label.
-- **Do** reserve road red for the primary action, the route, pins and scale pointers, and the measured result figure.
-- **Do** use hydrography blue for links and the 2px focus ring (2px offset).
-- **Do** keep all rendered text at 12px or larger, including map lettering on mobile.
-- **Do** mark missing evidence with a dashed reserved slot, and label schematic relief and straight-line distances as such.
-- **Do** separate content with rules (1px `line-strong` between rows, 2px ink above sections) rather than boxes.
+- **Do** use real, credited pictures for every scene, and a reserved slot where one is missing.
+- **Do** give each screen one headline and one sentence, upper-left, over the calmest part of the image.
+- **Do** keep cartography at the edges: ticks, scale bar, coordinates, credits, altimeter.
+- **Do** pin projects to the real place they belong to, with a leader line, and keep plates out of the headline area.
+- **Do** switch text to ink over light scenes and back to sheet white over dark ones.
+- **Do** label straight-line distances "em linha reta" and compute them from the real coordinates.
+- **Do** leave projects without a physical scale unlabelled, and let their case page explain them in text.
+- **Do** keep the name huge on the first screen.
 
 ### Don't:
-- **Don't** add shadows, glows or blurred elevation of any kind.
-- **Don't** use rounded cards or pill buttons; don't lay projects out as a card grid.
-- **Don't** dress text as code: no monospace face, no terminal or console styling, no dark theme.
-- **Don't** put eyebrows or kickers (small uppercase tracked labels) above headings.
-- **Don't** use gradient text or decorative gradients; the hypsometric tint is the only graded fill and it encodes elevation.
-- **Don't** introduce a hue outside the five plates (the NDVI data ramp sepia → #d6bf74 → #93b55e → veg-ink is the one data-encoding exception).
-- **Don't** draw invented geometry presented as real: routes stay straight and labelled, relief stays labelled schematic.
+- **Don't** put eyebrows, kickers or small labels above headlines or card titles.
+- **Don't** use generated, stock or decorative imagery, or invent geometry presented as real.
+- **Don't** let plates bob or float on their own; movement comes from the scroll.
+- **Don't** add glass, glows, gradient text, or shadows anywhere except the one held-plate shadow.
+- **Don't** use rounded cards or pill buttons, or lay out projects as a grid of identical cards over the imagery.
+- **Don't** use italic beyond the single word in the tagline, or a second typeface.
+- **Don't** publish photo metadata or the farm's exact location.
 - **Don't** fabricate screenshots, quotes or numbers to fill a slot.

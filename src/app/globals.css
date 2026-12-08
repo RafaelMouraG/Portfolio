@@ -548,3 +548,68 @@ dd,
 figcaption {
   text-wrap: pretty;
 }
+
+/* ── Descida (protótipo /descida) ─────────────────────────────────────
+ * Texto limpo sobre imagem real; a cartografia fica nas margens. */
+.descida .texto-descida {
+  color: var(--paper-hi);
+  text-shadow: 0 1px 2px rgb(2 3 4 / 0.35), 0 4px 24px rgb(2 3 4 / 0.35);
+}
+.descida .campo .texto-descida {
+  color: var(--ink);
+  text-shadow: 0 1px 18px rgb(244 245 240 / 0.55);
+}
+.descida .cartao-descida {
+  background: var(--paper-hi);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.9rem 1rem 0.85rem;
+  box-shadow: 0 10px 30px -12px rgb(2 3 4 / 0.55);
+}
+.descida a.cartao-descida:hover {
+  background: #ffffff;
+}
+.descida .camada-mosaico {
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+.descida .veu-atmosfera {
+  background: linear-gradient(180deg, #6f93b8 0%, #a9c3da 38%, #dde8f0 78%, #eef3f6 100%);
+}
+.descida .sobreposicao text {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  fill: var(--paper-hi);
+  paint-order: stroke;
+  stroke: rgb(2 3 4 / 0.55);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.descida .rotulo-mapa {
+  font-size: 14px;
+  font-weight: 500;
+}
+.descida .rotulo-regiao {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-stretch: 112%;
+}
+.descida .graticulado line {
+  stroke: var(--paper-hi);
+  stroke-width: 1;
+}
+.descida .graticulado text {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.descida .altimetro a,
+.descida footer {
+  text-shadow: var(--halo, 0 1px 6px rgb(2 3 4 / 0.45));
+}
+.descida .rotulo-regua {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
+}
