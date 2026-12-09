@@ -685,7 +685,9 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
               {ESTACOES.map((tr, i) => (
                 <li
                   key={tr.id}
-                  className="absolute right-0 flex -translate-y-1/2 items-center justify-end gap-2"
+                  /* gap-5: o marcador (9px, a 14px da borda) passa no vão entre o
+                   * rótulo e o traço, sem cobrir a última letra. */
+                  className="absolute right-0 flex -translate-y-1/2 items-center justify-end gap-5"
                   style={{ top: `${(i / (ESTACOES.length - 1)) * 100}%` }}
                 >
                   <a href={`#${tr.id}`} className="text-3xs font-medium opacity-85 hover:opacity-100 max-sm:sr-only">
