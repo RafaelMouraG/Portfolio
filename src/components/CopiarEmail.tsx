@@ -1,55 +1,89 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Mail } from "lucide-react";
 
-/*
- * Botão de copiar e-mail em texto: "Copiar e-mail" vira "Copiado" por 2s.
- * Usa a Clipboard API com fallback para execCommand. A aparência vem de
- * quem usa (link discreto na coluna fixa, pílula no bloco de contato).
- */
+type Estado = "pronto" | "copiado" | "falhou";
+
+function copiarPorFallback(texto: string): boolean {
+  const area = document.createElement("textarea");
+  area.value = texto;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(area);
+  return ok;
+}
+
 export function CopiarEmail({
   email,
   rotulo,
-  copiadoRotulo,
+  rotuloCopiado,
+  rotuloFalhou,
   className = "",
 }: {
   email: string;
   rotulo: string;
-  copiadoRotulo: string;
+  rotuloCopiado: string;
+  /** Quando a cópia falha, o botão vira um link mailto com este texto. */
+  rotuloFalhou?: string;
   className?: string;
 }) {
-  const [copiado, setCopiado] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [estado, setEstado] = useState<Estado>("pronto");
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
-      if (timer.current) clearTimeout(timer.current);
+      if (timerRef.current) window.clearTimeout(timerRef.current);
     };
   }, []);
 
   async function copiar() {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(email);
+      ok = true;
     } catch {
-      // Fallback para contextos sem Clipboard API (http, navegador antigo)
-      const area = document.createElement("textarea");
-      area.value = email;
-      area.setAttribute("readonly", "");
-      area.style.position = "absolute";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      document.body.removeChild(area);
+      ok = copiarPorFallback(email);
     }
-    setCopiado(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopiado(false), 2000);
+    if (!ok) {
+      setEstado("falhou");
+      return;
+    }
+    setEstado("copiado");
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setEstado("pronto"), 2200);
+  }
+
+  if (estado === "falhou") {
+    return (
+      <a href={`mailto:${email}`} className={`inline-flex items-center gap-2 ${className}`}>
+        <Mail className="size-4" strokeWidth={1.7} aria-hidden />
+        <span>{rotuloFalhou ?? email}</span>
+      </a>
+    );
   }
 
   return (
-    <button type="button" onClick={copiar} aria-live="polite" className={className}>
-      {copiado ? copiadoRotulo : rotulo}
+    <button
+      type="button"
+      onClick={copiar}
+      className={`inline-flex cursor-pointer items-center gap-2 ${className}`}
+    >
+      {estado === "copiado" ? (
+        <Check className="size-4" strokeWidth={2} aria-hidden />
+      ) : (
+        <Copy className="size-4" strokeWidth={1.7} aria-hidden />
+      )}
+      <span aria-live="polite">{estado === "copiado" ? rotuloCopiado : rotulo}</span>
     </button>
   );
 }

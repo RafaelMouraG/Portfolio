@@ -1,44 +1,37 @@
 import type { ReactNode } from "react";
-import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "@/app/globals.css";
 import { perfil } from "@/content/perfil";
+import { textos, type Idioma } from "@/lib/i18n";
 import { EasterEgg } from "./EasterEgg";
+import { PaletaComandos } from "./PaletaComandos";
 
-/*
- * As três vozes do design: Funnel Display nos títulos e números grandes (quase
- * sempre em peso leve), Funnel Sans no texto e na interface, e Geist Mono nas
- * etiquetas, legendas e rótulos dos diagramas.
- */
-const funnelDisplay = Funnel_Display({
-  variable: "--font-funnel-display",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+/* Uma família só, com eixo de largura: letreiro de carta (caixa-alta larga),
+ * texto corrido (largura normal) e algarismos tabulares nas escalas. */
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  style: ["normal", "italic"],
 });
 
-const funnelSans = Funnel_Sans({
-  variable: "--font-funnel-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-/*
- * Documento compartilhado pelos dois layouts raiz: (pt) e (en) são route
- * groups com <html> próprio só para o lang mudar; todo o resto é igual.
- */
-export function Documento({ lang, children }: { lang: "pt-BR" | "en"; children: ReactNode }) {
+export function Documento({
+  lang,
+  idioma,
+  children,
+}: {
+  lang: "pt-BR" | "en";
+  idioma: Idioma;
+  children: ReactNode;
+}) {
   return (
-    <html
-      lang={lang}
-      className={`${funnelDisplay.variable} ${funnelSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full px-4 sm:px-6 lg:px-10">
+    <html lang={lang} className={`${archivo.variable} h-full antialiased`}>
+      <body className="min-h-full">
+        <a href="#conteudo" className="skip-link">
+          {textos[idioma].skip}
+        </a>
         <EasterEgg email={perfil.links.email} />
+        <PaletaComandos idioma={idioma} />
         {children}
       </body>
     </html>

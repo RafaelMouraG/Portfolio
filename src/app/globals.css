@@ -1,106 +1,349 @@
 @import "tailwindcss";
 
 /*
- * Paleta "névoa": cinza frio claro, painéis quase brancos, tinta quase preta
- * e um único laranja. O laranja é reservado ao que está vivo: partículas dos
- * diagramas, o ponto de status, a métrica corrigida e o foco. Nada de
- * decoração em laranja.
- *
- * O tema segue o sistema: claro por padrão, escuro sob prefers-color-scheme.
- * Os componentes consomem só os tokens, então nenhum precisa de `dark:`.
- *
- * ink-2 é o cinza de TEXTO (acima de 4,5:1 sobre bg e panel). ink-3 só leva
- * texto grande (a segunda metade da tese) ou decoração.
+ * Carta de trabalho — o portfólio como uma folha topográfica.
+ * Placas de impressão de uma carta: preto (letreiro e traço), sépia (relevo
+ * e escalas), azul (hidrografia e links), verde (vegetação, áreas grandes)
+ * e vermelho (rodovias, rota BA → BH e a ação principal), sobre papel de mapa.
  */
 :root {
   color-scheme: light;
 
-  --bg: #eeefec;
-  --panel: #f8f8f6;
-  --ink: #17181a;
-  --ink-2: #5b5e63;
-  --ink-3: #86898e;
-  --line: #dcddd9;
-  --accent: #d9481e;
-}
+  /* papel */
+  --paper: #f4f5f0;
+  --paper-hi: #fbfbf8;
+  --paper-sunk: #e8eae2;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+  /* placa preta */
+  --ink: #1b1d1a;
+  --ink-2: #3e433c;
+  --ink-3: #5a6058;
+  --line: #cdd0c6;
+  --line-strong: #8f948b;
 
-    --bg: #0f1011;
-    --panel: #17181a;
-    --ink: #ecede9;
-    --ink-2: #a3a6ab;
-    --ink-3: #6c6f75;
-    --line: #26282b;
-    --accent: #ff7447;
-  }
+  /* placa sépia: curvas de nível, relevo, escalas */
+  --sepia: #87461a;
+  --contour: #c9a383;
+  --contour-index: #a9764f;
+
+  /* placa azul: hidrografia */
+  --hydro: #1b59a3;
+  --hydro-tint: #d6e4f1;
+
+  /* placa verde: vegetação */
+  --veg: #dde9cf;
+  --veg-deep: #c9ddb5;
+  --veg-ink: #2e5f24;
+
+  /* placa vermelha: rodovias */
+  --road: #b3241b;
+  --road-tint: #f3dcd8;
+
+  /* nomes antigos, mantidos para os componentes de laboratório */
+  --bg: var(--paper);
+  --surface: var(--paper-hi);
+  --surface-hi: #ffffff;
+  --recess: var(--paper-sunk);
+  --accent: var(--road);
+  --accent-soft: var(--road-tint);
+  --ok: var(--veg-ink);
+  --ok-soft: color-mix(in srgb, var(--veg-ink) 12%, transparent);
+  --warn: var(--sepia);
+  --warn-soft: color-mix(in srgb, var(--sepia) 12%, transparent);
+
+  /* "visores" viraram encartes de mapa: claros, com a mesma tinta */
+  --screen: var(--paper-hi);
+  --screen-2: var(--paper-sunk);
+  --screen-line: var(--line);
+  --screen-ink: var(--ink);
+  --screen-muted: #4b5149;
+  --screen-sig: var(--veg-ink);
+  --screen-amber: var(--sepia);
+  --screen-hot: var(--road);
+
+  --shadow-plate: none;
+  --shadow-recess: none;
+  --shadow-key: none;
+  --shadow-screen: none;
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-paper-hi: var(--paper-hi);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-sepia: var(--sepia);
+  --color-contour: var(--contour);
+  --color-hydro: var(--hydro);
+  --color-hydro-tint: var(--hydro-tint);
+  --color-veg: var(--veg);
+  --color-veg-deep: var(--veg-deep);
+  --color-veg-ink: var(--veg-ink);
+  --color-road: var(--road);
+  --color-road-tint: var(--road-tint);
+
   --color-bg: var(--bg);
-  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-surface-hi: var(--surface-hi);
+  --color-recess: var(--recess);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-screen: var(--screen);
+  --color-screen-2: var(--screen-2);
+  --color-screen-line: var(--screen-line);
+  --color-screen-ink: var(--screen-ink);
+  --color-screen-muted: var(--screen-muted);
+  --color-screen-sig: var(--screen-sig);
+  --color-screen-amber: var(--screen-amber);
+  --color-screen-hot: var(--screen-hot);
 
-  --font-display: var(--font-funnel-display);
-  --font-sans: var(--font-funnel-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  /* Sem mono de fantasia: dados usam a mesma família com algarismos tabulares. */
+  --font-mono: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-funnel-sans), "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  /* Cartas são impressas em folha reta: cantos quase vivos. */
+  --radius-sm: 0px;
+  --radius-md: 1px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+
+  --text-3xs: 12px;
+  --text-2xs: 12.5px;
+  --text-md: 15.5px;
 }
 
 html {
-  scrollbar-color: var(--line) var(--bg);
+  scrollbar-color: var(--line-strong) var(--paper);
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- convenções de letreiro cartográfico ---------- */
+
+/* Regiões e relevo: caixa-alta espaçada, em sépia */
+.letreiro-regiao {
+  font-stretch: 112%;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sepia);
+}
+
+/* Hidrografia: itálico azul */
+.letreiro-agua {
+  font-style: italic;
+  font-weight: 450;
+  color: var(--hydro);
+}
+
+/* Rótulo de margem (colarinho da folha) */
+.silk,
+.colarinho {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Linha neutra dupla da folha: traço externo grosso, interno fino */
+.neatline {
+  border: 1px solid var(--ink);
+  outline: 2.5px solid var(--ink);
+  outline-offset: 5px;
+}
+
+/* Algarismos de escala: largos e sépia */
+.algarismo-escala {
+  font-stretch: 118%;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sepia);
+}
+
+/* ---------- superfícies herdadas, redesenhadas no mundo da carta ---------- */
+
+.plate {
+  background: var(--paper-hi);
+  border: 1px solid var(--line-strong);
+}
+
+.recess-well {
+  background: var(--paper-sunk);
+  border: 1px solid var(--line);
+}
+
+.detent-ativo {
+  background: var(--ink);
+  color: var(--paper-hi);
+}
+
+.key-cap {
+  background: var(--paper-hi);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.key-cap:hover {
+  background: var(--ink);
+  color: var(--paper-hi);
+}
+
+/* Encarte de mapa (antigo visor): papel claro, moldura fina, dados tabulares */
+.oled-screen {
+  background-color: var(--paper-hi);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.tema-visor {
+  color: var(--ink);
+}
+
+/* ---------- navegador ---------- */
+
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--hydro);
+  outline-offset: 2px;
 }
 
 ::selection {
+  background: var(--hydro-tint);
+  color: var(--ink);
+}
+
+input,
+textarea {
+  caret-color: var(--road);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 60;
+  padding: 8px 14px;
   background: var(--ink);
-  color: var(--bg);
+  color: var(--paper-hi);
+  font-size: 14px;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 12px;
 }
 
-/* Ponto de status com halo que se expande: o único pulso fora dos diagramas. */
-.pulso {
-  position: relative;
+/* ---------- controles deslizantes ---------- */
+input[type="range"].field-range,
+input[type="range"].field-range-light {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
 }
-.pulso::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border-radius: 9999px;
-  border: 1px solid var(--accent);
-  opacity: 0;
-  animation: halo 2.4s ease-out infinite;
+input[type="range"].field-range::-webkit-slider-runnable-track,
+input[type="range"].field-range-light::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--ink);
 }
-@keyframes halo {
-  0% {
-    transform: scale(0.4);
-    opacity: 0.8;
+input[type="range"].field-range::-webkit-slider-thumb,
+input[type="range"].field-range-light::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: var(--road);
+  border: 2px solid var(--paper-hi);
+  outline: 1px solid var(--ink);
+  margin-top: -9.5px;
+}
+input[type="range"].field-range::-moz-range-track,
+input[type="range"].field-range-light::-moz-range-track {
+  height: 3px;
+  background: var(--ink);
+}
+input[type="range"].field-range::-moz-range-thumb,
+input[type="range"].field-range-light::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--road);
+  border: 2px solid var(--paper-hi);
+  outline: 1px solid var(--ink);
+}
+
+/* ---------- carta do herói: desenho das curvas e da rota ---------- */
+.traco-desenha {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: traco-entra 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.traco-desenha.atraso-1 {
+  animation-delay: 0.25s;
+}
+.traco-desenha.atraso-2 {
+  animation-delay: 0.7s;
+}
+@keyframes traco-entra {
+  from {
+    stroke-dashoffset: 1;
   }
-  100% {
-    transform: scale(1.4);
-    opacity: 0;
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-/* ---------- diagramas vivos ---------- */
+/* Destaque cruzado escala ↔ pino ↔ folha */
+[data-escala-ativa] .marca-escala {
+  opacity: 0.38;
+  transition: opacity 180ms ease;
+}
+[data-escala-ativa="10cm"] .marca-escala[data-escala="10cm"],
+[data-escala-ativa="1m"] .marca-escala[data-escala="1m"],
+[data-escala-ativa="12km"] .marca-escala[data-escala="12km"],
+[data-escala-ativa="786km"] .marca-escala[data-escala="786km"],
+[data-escala-ativa="10ms"] .marca-escala[data-escala="10ms"],
+[data-escala-ativa="0"] .marca-escala[data-escala="0"] {
+  opacity: 1;
+}
+
+/* ---------- diagramas vivos (agora encartes claros) ---------- */
 .d-line {
   stroke: var(--ink);
   stroke-width: 1.4;
@@ -109,43 +352,48 @@ html {
   stroke-linejoin: round;
 }
 .d-soft {
-  stroke: var(--ink-3);
-  stroke-width: 1.2;
+  stroke: var(--line-strong);
+  stroke-width: 1.15;
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.d-fill-soft {
+  fill: var(--veg);
 }
 .d-dot {
-  fill: var(--ink);
+  fill: var(--veg-ink);
 }
 .d-acc {
-  fill: var(--accent);
+  fill: var(--road);
 }
 .d-acc-line {
-  stroke: var(--accent);
-  stroke-width: 1.6;
+  stroke: var(--road);
+  stroke-width: 1.65;
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .d-lbl {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 10px;
+  font-family: var(--font-archivo);
+  font-size: 12px;
+  font-weight: 500;
   fill: var(--ink-2);
-  letter-spacing: 0.02em;
 }
 .d-lbl-acc {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 10px;
-  fill: var(--accent);
+  font-family: var(--font-archivo);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--sepia);
 }
 
-/* Conciliação: cada curva se desenha e o lançamento correspondente acende. */
 .d-match {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: desenha 6s cubic-bezier(0.5, 0, 0.2, 1) infinite;
 }
 .d-hit {
-  fill: var(--ink-3);
+  fill: var(--line-strong);
   animation: acende 6s ease infinite;
 }
 .d-orfao {
@@ -169,15 +417,15 @@ html {
 @keyframes acende {
   0%,
   14% {
-    fill: var(--ink-3);
+    fill: var(--line-strong);
   }
   20%,
   80% {
-    fill: var(--accent);
+    fill: var(--veg-ink);
   }
   92%,
   100% {
-    fill: var(--ink-3);
+    fill: var(--line-strong);
   }
 }
 @keyframes orfao {
@@ -187,7 +435,7 @@ html {
   }
   25%,
   80% {
-    opacity: 0.55;
+    opacity: 0.65;
   }
   92%,
   100% {
@@ -195,12 +443,11 @@ html {
   }
 }
 
-/* Grafos: o pulso atravessa as arestas da ponte. */
 .d-ponte {
-  stroke: var(--accent);
+  stroke: var(--hydro);
   stroke-width: 1.4;
   stroke-dasharray: 3 7;
-  animation: flui 1.2s linear infinite;
+  animation: flui 1.3s linear infinite;
 }
 @keyframes flui {
   to {
@@ -208,18 +455,63 @@ html {
   }
 }
 
-/*
- * Sob movimento reduzido, as animações CSS param num quadro que ainda conta a
- * história (curvas desenhadas, lançamentos acesos). As animações SMIL dos
- * diagramas são pausadas pelo próprio DiagramaVivo.
- */
+.d-anel {
+  stroke: var(--veg-ink);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: anel 8s linear infinite;
+}
+@keyframes anel {
+  0% {
+    stroke-dashoffset: 290;
+  }
+  82% {
+    stroke-dashoffset: 48;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 290;
+  }
+}
+
+.d-scl {
+  animation: scl 4.8s ease-in-out infinite;
+}
+@keyframes scl {
+  0%,
+  18% {
+    opacity: 0.2;
+  }
+  42%,
+  72% {
+    opacity: 0.9;
+  }
+  95%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .pulso::after,
-  .d-ponte {
+  .traco-desenha {
     animation: none;
+  }
+  .d-ponte,
+  .d-scl,
+  .d-anel {
+    animation: none;
+  }
+  .d-anel {
+    stroke-dashoffset: 92;
+  }
+  .d-scl {
+    opacity: 0.72;
   }
   .d-match {
     animation: none;
@@ -227,10 +519,130 @@ html {
   }
   .d-hit {
     animation: none;
-    fill: var(--accent);
+    fill: var(--veg-ink);
   }
   .d-orfao {
     animation: none;
-    opacity: 0.55;
+    opacity: 0.6;
   }
+}
+
+@keyframes tinta-entra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Quebra de linha cuidadosa: títulos equilibrados, parágrafos sem viúvas */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* ── Descida (protótipo /descida) ─────────────────────────────────────
+ * Texto limpo sobre imagem real; a cartografia fica nas margens. */
+.descida .texto-descida {
+  color: var(--paper-hi);
+  text-shadow: 0 1px 2px rgb(2 3 4 / 0.35), 0 4px 24px rgb(2 3 4 / 0.35);
+}
+.descida .campo .texto-descida {
+  color: var(--ink);
+  text-shadow: 0 1px 18px rgb(244 245 240 / 0.55);
+}
+.descida .cartao-descida {
+  background: var(--paper-hi);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.9rem 1rem 0.85rem;
+  box-shadow: 0 10px 30px -12px rgb(2 3 4 / 0.55);
+}
+.descida a.cartao-descida:hover {
+  background: #ffffff;
+}
+.descida .camada-mosaico {
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+.descida .veu-atmosfera {
+  background: linear-gradient(180deg, #6f93b8 0%, #a9c3da 38%, #dde8f0 78%, #eef3f6 100%);
+}
+.descida .sobreposicao text {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  fill: var(--paper-hi);
+  paint-order: stroke;
+  stroke: rgb(2 3 4 / 0.55);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.descida .rotulo-mapa {
+  font-size: 14px;
+  font-weight: 500;
+}
+.descida .rotulo-regiao {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-stretch: 112%;
+}
+.descida .graticulado line {
+  stroke: var(--paper-hi);
+  stroke-width: 1;
+}
+.descida .graticulado text {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.descida .altimetro a,
+.descida footer {
+  text-shadow: var(--halo, 0 1px 6px rgb(2 3 4 / 0.45));
+}
+.descida .rotulo-regua {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Case (/projetos/[slug]) ──────────────────────────────────────────
+ * Uma parada da descida, parada: a imagem real do projeto em tela cheia,
+ * depois uma coluna longa de leitura no papel e o índice no preto. */
+.case-capa .texto-sobre {
+  color: var(--paper-hi);
+  text-shadow:
+    0 1px 2px rgb(2 3 4 / 0.35),
+    0 4px 24px rgb(2 3 4 / 0.35);
+}
+.case-capa[data-clara] .texto-sobre {
+  color: var(--ink);
+  text-shadow: none;
+}
+.case-capa .margem {
+  text-shadow: 0 1px 6px rgb(2 3 4 / 0.45);
+}
+.case-capa[data-clara] .margem-topo {
+  color: var(--ink);
+  text-shadow: none;
+}
+.case-indice ::selection {
+  background: var(--paper-hi);
+  color: var(--ink);
+}
+.case-indice :focus-visible,
+.case-capa :focus-visible {
+  outline-color: var(--paper-hi);
+}
+.case-capa[data-clara] .texto-sobre :focus-visible,
+.case-capa[data-clara] .margem-topo :focus-visible {
+  outline-color: var(--ink);
 }

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "title": "Design System: Rafael Moura — A descida",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "oklch(96.8% 0.007 116)",
+        "tonalRamp": [
+          "oklch(15% 0.003 116)",
+          "oklch(27% 0.004 116)",
+          "oklch(39% 0.005 116)",
+          "oklch(51% 0.006 116)",
+          "oklch(63% 0.006 116)",
+          "oklch(75% 0.005 116)",
+          "oklch(86% 0.004 116)",
+          "oklch(95% 0.003 116)"
+        ]
+      },
+      "paper-hi": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(98.7% 0.004 106)",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(27% 0.003 106)",
+          "oklch(39% 0.003 106)",
+          "oklch(51% 0.004 106)",
+          "oklch(63% 0.004 106)",
+          "oklch(75% 0.003 106)",
+          "oklch(86% 0.002 106)",
+          "oklch(95% 0.002 106)"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "canonical": "oklch(93.3% 0.011 118)",
+        "tonalRamp": [
+          "oklch(15% 0.005 118)",
+          "oklch(27% 0.007 118)",
+          "oklch(39% 0.009 118)",
+          "oklch(51% 0.010 118)",
+          "oklch(63% 0.010 118)",
+          "oklch(75% 0.008 118)",
+          "oklch(86% 0.007 118)",
+          "oklch(95% 0.005 118)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Black Plate",
+        "canonical": "oklch(22.7% 0.006 135)",
+        "tonalRamp": [
+          "oklch(15% 0.003 135)",
+          "oklch(27% 0.004 135)",
+          "oklch(39% 0.005 135)",
+          "oklch(51% 0.006 135)",
+          "oklch(63% 0.006 135)",
+          "oklch(75% 0.005 135)",
+          "oklch(86% 0.004 135)",
+          "oklch(95% 0.003 135)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(37.6% 0.013 137)",
+        "tonalRamp": [
+          "oklch(15% 0.007 137)",
+          "oklch(27% 0.009 137)",
+          "oklch(39% 0.011 137)",
+          "oklch(51% 0.013 137)",
+          "oklch(63% 0.012 137)",
+          "oklch(75% 0.010 137)",
+          "oklch(86% 0.008 137)",
+          "oklch(95% 0.007 137)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(48.1% 0.015 138)",
+        "tonalRamp": [
+          "oklch(15% 0.007 138)",
+          "oklch(27% 0.009 138)",
+          "oklch(39% 0.012 138)",
+          "oklch(51% 0.014 138)",
+          "oklch(63% 0.013 138)",
+          "oklch(75% 0.011 138)",
+          "oklch(86% 0.009 138)",
+          "oklch(95% 0.007 138)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(85.2% 0.014 120)",
+        "tonalRamp": [
+          "oklch(15% 0.007 120)",
+          "oklch(27% 0.009 120)",
+          "oklch(39% 0.011 120)",
+          "oklch(51% 0.013 120)",
+          "oklch(63% 0.013 120)",
+          "oklch(75% 0.010 120)",
+          "oklch(86% 0.008 120)",
+          "oklch(95% 0.007 120)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(66.0% 0.014 131)",
+        "tonalRamp": [
+          "oklch(15% 0.007 131)",
+          "oklch(27% 0.009 131)",
+          "oklch(39% 0.011 131)",
+          "oklch(51% 0.014 131)",
+          "oklch(63% 0.013 131)",
+          "oklch(75% 0.011 131)",
+          "oklch(86% 0.009 131)",
+          "oklch(95% 0.007 131)"
+        ]
+      },
+      "sepia": {
+        "role": "tertiary",
+        "displayName": "Relief Sepia",
+        "canonical": "oklch(46.7% 0.105 51)",
+        "tonalRamp": [
+          "oklch(15% 0.051 51)",
+          "oklch(27% 0.067 51)",
+          "oklch(39% 0.083 51)",
+          "oklch(51% 0.099 51)",
+          "oklch(63% 0.094 51)",
+          "oklch(75% 0.078 51)",
+          "oklch(86% 0.063 51)",
+          "oklch(95% 0.051 51)"
+        ]
+      },
+      "hydro": {
+        "role": "secondary",
+        "displayName": "Hydrography Blue",
+        "canonical": "oklch(46.7% 0.135 256)",
+        "tonalRamp": [
+          "oklch(15% 0.066 256)",
+          "oklch(27% 0.087 256)",
+          "oklch(39% 0.107 256)",
+          "oklch(51% 0.128 256)",
+          "oklch(63% 0.121 256)",
+          "oklch(75% 0.100 256)",
+          "oklch(86% 0.082 256)",
+          "oklch(95% 0.066 256)"
+        ]
+      },
+      "hydro-tint": {
+        "role": "secondary",
+        "displayName": "Water Tint",
+        "canonical": "oklch(91.2% 0.023 246)",
+        "tonalRamp": [
+          "oklch(15% 0.011 246)",
+          "oklch(27% 0.015 246)",
+          "oklch(39% 0.019 246)",
+          "oklch(51% 0.022 246)",
+          "oklch(63% 0.021 246)",
+          "oklch(75% 0.017 246)",
+          "oklch(86% 0.014 246)",
+          "oklch(95% 0.011 246)"
+        ]
+      },
+      "veg-ink": {
+        "role": "tertiary",
+        "displayName": "Vegetation Ink",
+        "canonical": "oklch(43.6% 0.104 140)",
+        "tonalRamp": [
+          "oklch(15% 0.051 140)",
+          "oklch(27% 0.067 140)",
+          "oklch(39% 0.083 140)",
+          "oklch(51% 0.099 140)",
+          "oklch(63% 0.094 140)",
+          "oklch(75% 0.078 140)",
+          "oklch(86% 0.063 140)",
+          "oklch(95% 0.051 140)"
+        ]
+      },
+      "road": {
+        "role": "primary",
+        "displayName": "Road Red",
+        "canonical": "oklch(49.9% 0.180 29)",
+        "tonalRamp": [
+          "oklch(15% 0.088 29)",
+          "oklch(27% 0.116 29)",
+          "oklch(39% 0.143 29)",
+          "oklch(51% 0.171 29)",
+          "oklch(63% 0.162 29)",
+          "oklch(75% 0.134 29)",
+          "oklch(86% 0.109 29)",
+          "oklch(95% 0.088 29)"
+        ]
+      },
+      "road-tint": {
+        "role": "primary",
+        "displayName": "Road Tint",
+        "canonical": "oklch(91.2% 0.026 29)",
+        "tonalRamp": [
+          "oklch(15% 0.013 29)",
+          "oklch(27% 0.017 29)",
+          "oklch(39% 0.021 29)",
+          "oklch(51% 0.025 29)",
+          "oklch(63% 0.023 29)",
+          "oklch(75% 0.019 29)",
+          "oklch(86% 0.016 29)",
+          "oklch(95% 0.013 29)"
+        ]
+      },
+      "space": {
+        "role": "neutral",
+        "displayName": "Space",
+        "canonical": "oklch(0% 0 0)",
+        "tonalRamp": []
+      },
+      "sky-top": {
+        "role": "accent",
+        "displayName": "Sky (top)",
+        "canonical": "oklch(64% 0.07 250)",
+        "tonalRamp": []
+      },
+      "sky-bottom": {
+        "role": "accent",
+        "displayName": "Sky (bottom)",
+        "canonical": "oklch(96% 0.008 230)",
+        "tonalRamp": []
+      }
+    },
+    "colorMetaNotes": {
+      "sky-gradient": [
+        "#6f93b8",
+        "#a9c3da",
+        "#dde8f0",
+        "#eef3f6"
+      ],
+      "imagery": "Scene colour comes from real photographs and satellite data, not from tokens."
+    },
+    "typographyMeta": {
+      "name-display": {
+        "displayName": "Name display",
+        "purpose": "\"Rafael Moura\" on the first screen; the only text this big."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per screen, on the image or on the black index."
+      },
+      "tagline": {
+        "displayName": "Tagline",
+        "purpose": "\"Do satélite à folha.\" under the name; holds the only italic word."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one sentence under a headline, max 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long reading on case pages, 62–68ch."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "Plate and map-note titles."
+      },
+      "card-body": {
+        "displayName": "Card body",
+        "purpose": "One-line project description on plates."
+      },
+      "margin": {
+        "displayName": "Margin",
+        "purpose": "Scale bar, coordinates, credits, altimeter; 12px tabular."
+      },
+      "place-lettering": {
+        "displayName": "Place lettering",
+        "purpose": "City names on imagery, spaced caps with a dark halo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "held-plate",
+        "value": "0 10px 30px -12px rgb(2 3 4 / 0.55)",
+        "purpose": "Only plates floating over a photograph; nothing else casts a shadow."
+      },
+      {
+        "name": "text-on-image",
+        "value": "0 1px 2px rgb(2 3 4 / 0.35), 0 4px 24px rgb(2 3 4 / 0.35)",
+        "purpose": "Sheet-white headlines over dark imagery."
+      }
+    ],
+    "borders": [
+      {
+        "name": "plate",
+        "value": "1px solid var(--ink)",
+        "purpose": "Plates and map notes."
+      },
+      {
+        "name": "ghost-button",
+        "value": "1px solid rgb(251 251 248 / 0.8)",
+        "purpose": "Secondary button on imagery."
+      },
+      {
+        "name": "index-rule",
+        "value": "1px solid rgb(251 251 248 / 0.2)",
+        "purpose": "Rows of the black project index."
+      },
+      {
+        "name": "slot",
+        "value": "1px dashed rgb(251 251 248 / 0.8)",
+        "purpose": "Reserved slot on imagery."
+      },
+      {
+        "name": "route",
+        "value": "2.5px road red, dash 12 7",
+        "purpose": "Straight-line route between LEM and BH."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--hydro); outline-offset: 2px",
+      "purpose": "Every focusable element."
+    },
+    "motion": [
+      {
+        "name": "camera",
+        "value": "scroll-linked; log-scale zoom, smoothstep between stops, zoom-proportional pan",
+        "purpose": "The descent; jumps between rest positions under reduced motion."
+      },
+      {
+        "name": "plate-inertia",
+        "value": "16% per frame toward target",
+        "purpose": "Plates trail their pin slightly; off under reduced motion."
+      },
+      {
+        "name": "margin-colour",
+        "value": "300ms colour",
+        "purpose": "Edge text switching between sheet white and ink with the scene."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Plate Card",
+      "kind": "card",
+      "refersTo": "plate-card",
+      "description": "A project pinned to its place on the imagery.",
+      "html": "<article class=\"ds-plate\"><h3>Rodagem</h3><p class=\"ds-plate-text\">Gestão de caminhão entre fretes para terceiros e transporte interno na fazenda — feito para rodar sem sinal.</p><p class=\"ds-plate-foot\"><span>12 km · operação offline</span><a href=\"#\">Abrir projeto</a></p></article>",
+      "css": ".ds-plate { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; width: 19rem; padding: 14px 16px; background: #fbfbf8; color: #1b1d1a; border: 1px solid #1b1d1a; box-shadow: 0 10px 30px -12px rgb(2 3 4 / 0.55); } .ds-plate h3 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.25; } .ds-plate-text { margin: 6px 0 0; font-size: 0.875rem; line-height: 1.375; color: rgb(27 29 26 / 0.8); } .ds-plate-foot { margin: 12px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; } .ds-plate-foot span { color: #87461a; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-plate-foot a { font-size: 0.875rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; }"
+    },
+    {
+      "name": "Map Note",
+      "kind": "card",
+      "refersTo": "map-note",
+      "description": "Several projects that share one place, as a map legend.",
+      "html": "<article class=\"ds-note\"><h3>Feito em Belo Horizonte</h3><ul><li><a href=\"#\"><b>Hortifruti SL</b><span>1 m</span></a></li><li><a href=\"#\"><b>Biblioo</b><span>10 ms</span></a></li><li><a href=\"#\"><b>llm-bench</b></a></li></ul></article>",
+      "css": ".ds-note { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; width: 19rem; padding: 14px 16px; background: #fbfbf8; color: #1b1d1a; border: 1px solid #1b1d1a; box-shadow: 0 10px 30px -12px rgb(2 3 4 / 0.55); } .ds-note h3 { margin: 0 0 8px; font-size: 1.125rem; font-weight: 600; } .ds-note ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #cdd0c6; } .ds-note li { border-bottom: 1px solid #cdd0c6; } .ds-note li:last-child { border-bottom: 0; } .ds-note a { display: flex; justify-content: space-between; padding: 6px 0; color: inherit; text-decoration: none; font-size: 0.875rem; } .ds-note span { color: #87461a; font-size: 12.5px; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Buttons on Imagery",
+      "kind": "button",
+      "refersTo": "button-on-image",
+      "description": "Primary (sheet white) and secondary (ghost) actions over a photograph.",
+      "html": "<div class=\"ds-on-image\"><a class=\"ds-btn-light\" href=\"#\">Baixar currículo (PDF)</a><a class=\"ds-btn-ghost\" href=\"#\">Pular para os projetos</a></div>",
+      "css": ".ds-on-image { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: flex; gap: 12px; padding: 24px; background: #1d2a1f; } .ds-btn-light, .ds-btn-ghost { padding: 12px 20px; font-size: 0.875rem; font-weight: 600; text-decoration: none; border-radius: 0; } .ds-btn-light { background: #fbfbf8; color: #1b1d1a; } .ds-btn-light:hover { background: #fff; } .ds-btn-ghost { color: #fbfbf8; border: 1px solid rgb(251 251 248 / 0.8); } .ds-btn-ghost:hover { background: rgb(251 251 248 / 0.1); }"
+    },
+    {
+      "name": "Index Row",
+      "kind": "list",
+      "refersTo": "index-row",
+      "description": "One row of the black project index at the end of the descent.",
+      "html": "<a class=\"ds-index\" href=\"#\"><span class=\"ds-index-scale\">786 km · satélite &amp; geo</span><span class=\"ds-index-name\">argos-ndvi</span><span class=\"ds-index-text\">Microsserviço e CLI de NDVI com Sentinel-2 L2A.</span></a>",
+      "css": ".ds-index { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: 12rem 16rem 1fr; gap: 24px; align-items: baseline; padding: 20px 16px; background: #000; color: #fbfbf8; text-decoration: none; border-bottom: 1px solid rgb(251 251 248 / 0.2); } .ds-index-scale { font-size: 0.875rem; color: rgb(251 251 248 / 0.65); font-variant-numeric: tabular-nums; } .ds-index-name { font-size: 1.25rem; font-weight: 600; } .ds-index:hover .ds-index-name { text-decoration: underline; text-underline-offset: 4px; } .ds-index-text { color: rgb(251 251 248 / 0.8); }"
+    },
+    {
+      "name": "Reserved Slot",
+      "kind": "custom",
+      "refersTo": "reserved-slot",
+      "description": "Dashed square where a real picture will go; never a fake image.",
+      "html": "<div class=\"ds-slot\"><p>Espaço reservado: foto de uma folha de soja vista de cima, a ~10 cm. Entra depois da próxima ida ao campo.</p></div>",
+      "css": ".ds-slot { font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif; display: flex; align-items: center; justify-content: center; width: 22rem; aspect-ratio: 1; padding: 24px; background: #1d2a1f; border: 1px dashed rgb(251 251 248 / 0.8); text-align: center; } .ds-slot p { margin: 0; font-size: 0.875rem; line-height: 1.375; color: #fbfbf8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Descent",
+    "overview": "The home is one continuous camera move. It opens in space on a real photograph of the Earth, passes through a band of sky, comes down over Brazil, west Bahia and a field of rectangular plots with a straight dirt road, drops through clouds into Rafael's own drone photo of that kind of field, closes in on a soybean leaf, then fades to black and lists every project. Each altitude holds the projects that live at that scale and place. The page is a portfolio by geography and by scale, the same idea as the old sheet, now told with real pictures instead of a drawn map.\n\nEvery picture is real and credited: NASA EPIC/DSCOVR for the Earth (28 Dec 2021, the same day as the drone photo), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0) for the satellite zooms, Rafael's own photos for the ground. Nothing is generated, nothing is stock.\n\nText is clean and sits on the picture, the way a good editorial photo spread does it: one big headline and one sentence per screen, left-aligned in the upper-left where the image leaves room. Cartography survives only at the edges: coordinate ticks, a live scale bar, a centre coordinate, the image credit, and an altimeter. Projects are paper plates pinned to real places with a thin leader line, and they drift a little behind the ground as the camera moves.",
+    "keyCharacteristics": [
+      "Full-screen real imagery as the page; the interface recedes to the margins.",
+      "One headline and one sentence per screen; nothing above the headline.",
+      "Map marks only at the edges: graticule ticks, scale bar, coordinates, credits, altimeter.",
+      "Paper plates pinned to real points with a leader line; the only boxes on the page.",
+      "Black at both ends: the descent starts in space and ends on black with every project.",
+      "One family, Archivo; one italic word in the whole page (\"Do satélite à *folha*.\")."
+    ],
+    "rules": [
+      {
+        "name": "The Real Picture Rule",
+        "body": "Every image is a real photograph or real satellite data, credited on screen while it is visible. No generated imagery, no stock, no decorative textures. Where the right picture does not exist yet, show a reserved slot.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Road Rule",
+        "body": "Red means the route. It is a line, never a fill, except for one primary action on a paper surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Headline Stands Alone Rule",
+        "body": "No eyebrow, kicker or small label above a headline or a card title. Context such as altitude and place lives in the margins or below the text.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo does every job. Hierarchy comes from size and weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Twelve Pixel Floor",
+        "body": "No rendered text below 12px, including map lettering and credits on phones.",
+        "section": "typography"
+      },
+      {
+        "name": "The Held Plate Rule",
+        "body": "Only a plate over a photograph may cast a shadow, and only that one soft shadow. No glows, no glass, no blur behind plates.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "use real, credited pictures for every scene, and a reserved slot where one is missing.",
+      "give each screen one headline and one sentence, upper-left, over the calmest part of the image.",
+      "keep cartography at the edges: ticks, scale bar, coordinates, credits, altimeter.",
+      "pin projects to the real place they belong to, with a leader line, and keep plates out of the headline area.",
+      "switch text to ink over light scenes and back to sheet white over dark ones.",
+      "label straight-line distances \"em linha reta\" and compute them from the real coordinates.",
+      "leave projects without a physical scale unlabelled, and let their case page explain them in text.",
+      "keep the name huge on the first screen."
+    ],
+    "donts": [
+      "put eyebrows, kickers or small labels above headlines or card titles.",
+      "use generated, stock or decorative imagery, or invent geometry presented as real.",
+      "let plates bob or float on their own; movement comes from the scroll.",
+      "add glass, glows, gradient text, or shadows anywhere except the one held-plate shadow.",
+      "use rounded cards or pill buttons, or lay out projects as a grid of identical cards over the imagery.",
+      "use italic beyond the single word in the tagline, or a second typeface.",
+      "publish photo metadata or the farm's exact location.",
+      "fabricate screenshots, quotes or numbers to fill a slot."
+    ]
+  }
+}

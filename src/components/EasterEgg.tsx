@@ -2,15 +2,11 @@
 
 import { useEffect } from "react";
 
-/*
- * Recado no console para quem inspeciona: assinatura em ASCII + e-mail.
- * Roda uma vez no cliente; invisível na interface.
- */
 export function EasterEgg({ email }: { email: string }) {
   useEffect(() => {
     console.log(
-      `%c █▀█ █▀█ █▀▀ █▀█ █\n █▀▄ █▀█ █▀  █▀█ ▀\n ▀ ▀ ▀ ▀ ▀   ▀ ▀ ▄\n\n%cme escreve → ${email}`,
-      "font-family: monospace",
+      `%c FU-01 · FIELD UNIT\n █▀█ █▀█ █▀▀ █▀█ █\n █▀▄ █▀█ █▀  █▀█ ▀\n ▀ ▀ ▀ ▀ ▀   ▀ ▀ ▄\n\n%cme escreve → ${email}\ndica: aperte Ctrl+K / ⌘K e tente digitar "98.5" ou "legião"`,
+      "font-family: monospace; color: #d9481e",
       "font-family: monospace",
     );
   }, [email]);
