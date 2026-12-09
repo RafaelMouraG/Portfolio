@@ -86,17 +86,37 @@ const lerpLog = (a: number, b: number, u: number) => Math.exp(lerp(Math.log(a), 
 
 type Parada = { t: number; m: number; c: Vec };
 
-function paradas(vw: number, vh: number): Parada[] {
+/* Faixa livre da abertura, em px de tela: onde termina o texto (nome, subtítulo,
+ * botões) e onde começam os rótulos do altímetro. */
+type Faixa = { texto: number; altimetro: number };
+
+/* Aproximação lenta da Terra enquanto o nome está na tela (t de 0 a 0,7). */
+const ZOOM_TERRA = 1.12;
+
+function paradas(vw: number, vh: number, faixa?: Faixa): Parada[] {
   const vmax = Math.max(vw, vh);
   const vmin = Math.min(vw, vh);
   const retrato = vw < vh;
   /* m = metros Mercator por px de tela, para um quadro de `km` no lado maior. */
   const q = (km: number) => (km * 1000) / COS_FOCO / vmax;
-  const mTerra = (TERRA_DIAMETRO_PX * TERRA.mpp) / (0.8 * vmin);
-  const cTerra = {
-    x: (TERRA_CENTRO_DISCO.x - TERRA.foco.x) * TERRA.mpp,
+  /* Em paisagem, o disco não pode encostar no nome: anda para a direita da
+   * coluna de texto e, se faltar largura antes do altímetro, encolhe. A conta
+   * já usa o raio do fim da aproximação lenta. Em telas largas segue centrado. */
+  let raio = 0.4 * vmin;
+  let cx = vw / 2;
+  if (!retrato && faixa && faixa.texto > 0) {
+    const folga = Math.max(24, 0.025 * vw);
+    const cabe = (faixa.altimetro - faixa.texto - 2 * folga) / (2 * ZOOM_TERRA);
+    raio = clamp(cabe, 0.3 * vmin, raio);
+    cx = Math.max(cx, faixa.texto + folga + ZOOM_TERRA * raio);
+  }
+  const mTerra = (TERRA_DIAMETRO_PX * TERRA.mpp) / (2 * raio);
+  /* Câmera que põe o centro do disco em x = cx na escala m. Como o pan é
+   * proporcional ao zoom (ver `camera`), o disco cresce sem sair do lugar. */
+  const cTerra = (m: number): Vec => ({
+    x: (TERRA_CENTRO_DISCO.x - TERRA.foco.x) * TERRA.mpp - (cx - vw / 2) * m,
     y: -(TERRA_CENTRO_DISCO.y - TERRA.foco.y) * TERRA.mpp,
-  };
+  });
   const bh = relativo(LUGARES.bh);
   const oe = relativo(LUGARES.oeste);
   /* Em paisagem, o mapa anda para a direita e libera a coluna do título. */
@@ -110,8 +130,8 @@ function paradas(vw: number, vh: number): Parada[] {
     return { ...p, c: { x: p.c.x, y: p.c.y + k * vh * p.m } };
   };
   return [
-    { t: 0, m: mTerra, c: cTerra },
-    { t: 0.7, m: mTerra / 1.12, c: cTerra },
+    { t: 0, m: mTerra, c: cTerra(mTerra) },
+    { t: 0.7, m: mTerra / ZOOM_TERRA, c: cTerra(mTerra / ZOOM_TERRA) },
     { t: I.brasil, m: q(retrato ? 3100 : 2600), c: cBrasil },
     { t: I.brasil + 1.0, m: q(retrato ? 2700 : 2200), c: cBrasil },
     { t: I.oeste, m: q(160), c: cOeste },
@@ -120,6 +140,30 @@ function paradas(vw: number, vh: number): Parada[] {
     { t: I.talhao + 0.6, m: q(7), c: { x: 0, y: 0 } },
     { t: I.campo + 0.1, m: q(2.2), c: { x: 0, y: 0 } },
   ].map(desloca);
+}
+
+function medirFaixa(texto: HTMLElement | null, altimetro: HTMLElement | null, vw: number): Faixa {
+  /* Borda do texto pelas linhas de fato (o h1 é um bloco de 38rem; o nome não). */
+  let dir = 0;
+  if (texto) {
+    const linhas = document.createTreeWalker(texto, NodeFilter.SHOW_TEXT);
+    const r = document.createRange();
+    for (let n = linhas.nextNode(); n; n = linhas.nextNode()) {
+      if (!n.textContent?.trim()) continue;
+      r.selectNodeContents(n);
+      for (const q of r.getClientRects()) dir = Math.max(dir, q.right);
+    }
+    /* Botões: a moldura passa do texto. */
+    texto.querySelectorAll("a").forEach((a) => {
+      dir = Math.max(dir, a.getBoundingClientRect().right);
+    });
+  }
+  let esq = vw;
+  altimetro?.querySelectorAll("a").forEach((a) => {
+    const q = a.getBoundingClientRect();
+    if (q.width > 1) esq = Math.min(esq, q.left);
+  });
+  return { texto: dir, altimetro: esq };
 }
 
 function camera(ps: Parada[], t: number): { m: number; c: Vec } {
@@ -229,6 +273,7 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
   const cartoes = useRef<(HTMLElement | null)[]>([]);
   const marca = useRef<HTMLAnchorElement>(null);
   const marcador = useRef<HTMLSpanElement>(null);
+  const altimetro = useRef<HTMLElement>(null);
   const regua = useRef<SVGSVGElement>(null);
   const leitura = useRef<HTMLSpanElement>(null);
   const coord = useRef<HTMLSpanElement>(null);
@@ -246,11 +291,12 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
     const posCartao = CARTOES.map(() => ({ x: NaN, y: NaN }));
     let pedido = 0;
     let ultimoCredito = "";
+    let vivo = true;
 
     const medir = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
-      ps = paradas(vw, vh);
+      ps = paradas(vw, vh, medirFaixa(textos.current[0], altimetro.current, vw));
     };
 
     const quadro = () => {
@@ -500,10 +546,15 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
     const tInicial = Number(new URLSearchParams(window.location.search).get("t"));
     if (tInicial > 0) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + tInicial * vh);
     quadro();
+    /* A largura do nome muda quando a fonte da marca termina de carregar. */
+    document.fonts?.ready.then(() => {
+      if (vivo) aoRedimensionar();
+    });
     window.addEventListener("scroll", agendar, { passive: true });
     window.addEventListener("resize", aoRedimensionar);
     reduz.addEventListener("change", agendar);
     return () => {
+      vivo = false;
       cancelAnimationFrame(pedido);
       window.removeEventListener("scroll", agendar);
       window.removeEventListener("resize", aoRedimensionar);
@@ -584,7 +635,22 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
 
           {/* Margens da folha */}
           <header className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-4 pt-4 text-(--margem) transition-colors duration-300 sm:px-8 sm:pt-6">
-            <Link ref={marca} href={caminhoDaHome(idioma)} className="text-sm font-semibold tracking-[0.14em] whitespace-nowrap uppercase opacity-0 [font-stretch:112%]">
+            <Link
+              ref={marca}
+              href={caminhoDaHome(idioma)}
+              onClick={(e) => {
+                /* Já estamos na home: o nome sobe de volta à órbita em vez de
+                 * renavegar para a mesma rota. Ctrl/⌘ e botão do meio continuam
+                 * abrindo em nova aba. */
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                /* Tira #indice, #contato ou ?t= da URL, para recarregar também no começo. */
+                window.history.replaceState(null, "", caminhoDaHome(idioma));
+                /* Sem `behavior`: vale o scroll-behavior do CSS (suave, ou instantâneo
+                 * com prefers-reduced-motion). */
+                window.scrollTo(0, 0);
+              }}
+              className="text-sm font-semibold tracking-[0.14em] whitespace-nowrap uppercase opacity-0 [font-stretch:112%]">
               {perfil.nomeCurto}
             </Link>
             <nav aria-label={en ? "Shortcuts" : "Atalhos"} className="flex gap-3.5 text-sm font-medium sm:gap-5">
@@ -611,6 +677,7 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
           </header>
 
           <nav
+            ref={altimetro}
             aria-label={en ? "Altimeter" : "Altímetro"}
             className="altimetro absolute top-1/2 right-3 h-[48svh] -translate-y-1/2 text-(--margem-base) transition-colors duration-300 sm:right-6"
           >
