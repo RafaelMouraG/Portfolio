@@ -95,8 +95,8 @@ export const CAPAS: Record<string, Capa> = {
       en: "A soybean leaf held in a hand in the field, yellowing between the veins",
     },
     credito: {
-      pt: "Foto: Rafael Moura · folha de soja na lavoura, oeste da Bahia",
-      en: "Photo: Rafael Moura · soybean leaf in the field, western Bahia",
+      pt: "Foto: Rafael Moura, ampliada com IA · folha de soja na lavoura, oeste da Bahia",
+      en: "Photo: Rafael Moura, upscaled with AI · soybean leaf in the field, western Bahia",
     },
     foco: "55% 42%",
     focoEstreito: "55% 45%",
