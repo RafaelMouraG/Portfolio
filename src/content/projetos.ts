@@ -71,7 +71,6 @@ export const projetos: Projeto[] = [
     slug: "hortifruti-santa-luzia",
     codigo: "01",
     titulo: "Hortifruti Santa Luzia",
-    nomeCurto: "Hortifruti SL",
     escala: "1m",
     escalaRotulo: "1 m · cliente real",
     local: "bh",
@@ -100,7 +99,6 @@ export const projetos: Projeto[] = [
       "Railway",
     ],
     links: {
-      repo: "https://github.com/marcosffp/hortifruti",
       demo: "https://www.hortifrutisl.zone.id/",
     },
     capturas: [
@@ -260,16 +258,16 @@ export const projetos: Projeto[] = [
     papel: "Pipeline completo: curadoria de datasets, splits por domínio, treino PyTorch, export ONNX e avaliação.",
     fronteiras: ["Split por câmera", "Probe de vazamento", "ONNX Runtime", "Rejeição por limiar"],
     linha:
-      "Classificador de 7 doenças foliares de soja. Um probe provou que 98,5% era câmera; reconstruí a avaliação e o treino.",
+      "Separa folha de soja sadia de cinco doenças e da falta de potássio. Um probe provou que 98,5% era câmera; reconstruí a avaliação e o treino.",
     abertura:
       "Classificador de doenças foliares de soja, reconstruído depois que um probe provou que os 98,5% mediam a câmera, não a folha.",
     resumo:
-      "Classificador de sete doenças foliares de soja em campo (EfficientNet-V2-S, PyTorch, ONNX) avaliado com split por câmera nunca vista, teste cross-região e abstenção abaixo do limiar calibrado.",
+      "Classificador de folhas de soja em campo com sete classes: cinco doenças, deficiência de potássio e folha sadia (EfficientNet-V2-S, PyTorch, ONNX). Avaliado em câmera nunca vista no treino, com abstenção abaixo do limiar calibrado.",
     legenda: "abaixo do limiar calibrado (0,565), o modelo se abstém e pede revisão",
     metrica: {
       valor: "95,3%",
       antes: "98,5%",
-      rotulo: "câmera nunca vista (v2.0) · 84,4% cross-região",
+      rotulo: "acurácia balanceada em câmera nunca vista (v2.0)",
       etapas: [
         { rotulo: "split aleatório", valor: "98,5%", riscado: true },
         { rotulo: "v1 congelado (câmera)", valor: "74,6%" },
@@ -289,7 +287,7 @@ export const projetos: Projeto[] = [
       arquitetura:
         "Protocolo de avaliação por split de câmera (treino em ASDID Canon + Mendeley V2 = 6.976 imgs; teste exclusivo em 2.477 fotos Motorola nunca vistas) e teste cross-região (EUA → Índia). EfficientNet-V2-S (384×384, 7 logits nativos), fine-tune completo com LR baixo (1e-4), domain_aug (resolução/JPEG/cor), Mixup/CutMix, Focal Loss, amostragem 1/√n, export para ONNX e limiar de confiança calibrado só na validação (0,565).",
       resultado:
-        "No v1 com backbone congelado a métrica honesta caiu de 98,5% para 74,6%. No field7 v2.0, LR baixo + domain_aug + 2ª fonte elevaram a acurácia balanceada cross-camera para 95,3% (Cercospora foi de 42% para 96,7% de recall). Com o limiar 0,565: 96,7% de acerto cobrindo 97,9% dos casos. No teste mais duro (cross-região, 295 fotos fora do país), 84,4%.",
+        "No v1 com backbone congelado a métrica honesta caiu de 98,5% para 74,6%. No field7 v2.0, LR baixo + domain_aug + 2ª fonte elevaram a acurácia balanceada cross-camera para 95,3% (Cercospora foi de 42% para 96,7% de recall). Com o limiar 0,565: 96,7% de acerto cobrindo 97,9% dos casos. O teste cross-região foi com outro modelo, uma ConvNeXt-Tiny congelada: 84,4% nas 295 fotos do Mendeley V2, de outro país, todas fora do treino. A v2.0 treina com essas fotos, então não tem esse número.",
     },
     notas: {
       primeiraTomada:
@@ -318,7 +316,7 @@ export const projetos: Projeto[] = [
     legenda: "lê SCL primeiro; se o talhão estiver nublado, pula a cena sem baixar B04/B08",
     metrica: {
       valor: "COG · SCL",
-      rotulo: "leitura por janela · 10 m / 20 m · SIRGAS 2000",
+      rotulo: "leitura por janela · 10\u00a0m\u00a0/\u00a020\u00a0m · SIRGAS 2000",
     },
     stack: ["Python 3.11+", "FastAPI", "Sentinel-2 L2A", "STAC", "GeoTIFF (COG)", "pytest", "QGIS"],
     links: {
@@ -453,13 +451,13 @@ export const projetos: Projeto[] = [
       primeiraTomada:
         "A primeira exportação de sessão truncava em 128 KiB e escondia o motivo da entrega vazia; a primeira tentativa do Sol falhou por defeito da minha imagem (codex-code-mode-host ausente), não do modelo. Separar falha de infra de falha de agente foi essencial.",
       regravariaHoje:
-        "A coleta oficial ainda depende de fechar os parâmetros pendentes de carga (RNF11), repetir execuções para medir variância (Q6) e manter o material privado do avaliador fora de alcance durante a rodada.",
+        "A coleta oficial ainda depende de fechar os parâmetros pendentes de carga (RNF11), repetir execuções para medir variância (Q6) e manter o material do avaliador fora do alcance dos agentes durante a rodada.",
     },
     aprofundamento: [
       {
         titulo: "Como uma tentativa roda",
         paragrafos: [
-          "O agente recebe só a Parte A do contrato: o enunciado de um encurtador de URL, com stack livre. A Parte B e os checks do avaliador nunca saem da minha máquina. A tentativa roda num container com 4 GiB de RAM, 2 CPUs, no máximo 512 processos e usuário 1001, com home e workspace vazios em tmpfs, sem o home do host e sem o socket do Docker. Toda saída de rede passa por um proxy com allowlist; antes de cada tentativa, o runner confere que o pypi.org responde, que o example.com é bloqueado e que a saída direta por IP também é.",
+          "O agente recebe só a Parte A do contrato: o enunciado de um encurtador de URL, com stack livre. A Parte B e os checks do avaliador ficam fora do container. A tentativa roda num container com 4 GiB de RAM, 2 CPUs, no máximo 512 processos e usuário 1001, com home e workspace vazios em tmpfs, sem o home do host e sem o socket do Docker. Toda saída de rede passa por um proxy com allowlist, que só libera o provedor do modelo e os registros de pacotes; o GitHub, onde está este repositório, fica bloqueado. Antes de cada tentativa, o runner confere que o pypi.org responde, que o example.com é bloqueado e que a saída direta por IP também é.",
           "Quando o agente termina, ou o prazo acaba (3.600 s no piloto; 1.800 s decididos para a coleta), a entrega é congelada num delivery.tar e avaliada em ambiente limpo. O avaliador roda o build.sh e o start.sh da própria entrega e marca cada um dos 35 requisitos como S (satisfeito, com evidência), V (violado) ou U (sem resultado conclusivo). Entrega vazia, build quebrado e estouro de prazo são resultados observados, não motivos para descartar a tentativa.",
         ],
       },
@@ -578,7 +576,7 @@ export const projetos: Projeto[] = [
       {
         titulo: "Como é empacotado",
         paragrafos: [
-          "O GPUI desenha com Metal no macOS e com Vulkan no Linux. Os shaders Metal são compilados em tempo de execução, então o build não depende do Metal Toolchain do Xcode. As releases trazem um .dmg para Apple Silicon, assinado ad-hoc, e um .deb e um .tar.gz para Linux x86_64; scripts próprios instalam o app em /Applications ou no menu de aplicativos do usuário.",
+          "O GPUI desenha com Metal no macOS e com Vulkan no Linux. Os shaders Metal são compilados em tempo de execução, então o build não depende do Metal Toolchain do Xcode. Ainda não há versão publicada: por enquanto, instala-se a partir do código, com scripts que põem o app em /Applications ou no menu de aplicativos do usuário. O workflow de release já está escrito e gera um .dmg para Apple Silicon, assinado ad-hoc, e um .deb e um .tar.gz para Linux x86_64.",
           "Configurações ficam num settings.json, o histórico num banco SQLite (enki.db) e o cache de fundos e capas num diretório à parte, nos caminhos padrão de cada sistema. A variável ENKI_HOME junta tudo num lugar só, o que permite testar sem tocar nos dados reais.",
         ],
       },

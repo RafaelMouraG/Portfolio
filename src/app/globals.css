@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* Telas baixas: celular com as barras do navegador à mostra, notebook pequeno. */
+@custom-variant curta (@media (max-height: 700px));
+/* Celular deitado, ou zoom alto: o cartão da descida vai para a direita do texto. */
+@custom-variant baixa (@media (max-height: 500px));
+/* Celular muito baixo (iPhone SE com as barras do navegador à mostra). */
+@custom-variant mini (@media (max-width: 639.98px) and (max-height: 600px));
+/* Onde o cartão tem de encurtar para dividir a tela com o texto. */
+@custom-variant apertada {
+  @media (max-height: 500px) {
+    @slot;
+  }
+  @media (max-width: 639.98px) and (max-height: 700px) {
+    @slot;
+  }
+}
+
 /*
  * Carta de trabalho — o portfólio como uma folha topográfica.
  * Placas de impressão de uma carta: preto (letreiro e traço), sépia (relevo
@@ -125,6 +141,9 @@
 
 html {
   scrollbar-color: var(--line-strong) var(--paper);
+}
+/* Rolagem suave só na home, onde as âncoras percorrem a descida. */
+html:has(.descida) {
   scroll-behavior: smooth;
 }
 
@@ -496,7 +515,7 @@ input[type="range"].field-range-light::-moz-range-thumb {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:has(.descida) {
     scroll-behavior: auto;
   }
   .traco-desenha {
@@ -549,7 +568,7 @@ figcaption {
   text-wrap: pretty;
 }
 
-/* ── Descida (protótipo /descida) ─────────────────────────────────────
+/* ── Descida (a home) ─────────────────────────────────────────────────
  * Texto limpo sobre imagem real; a cartografia fica nas margens. */
 .descida .texto-descida {
   color: var(--paper-hi);
@@ -569,6 +588,7 @@ figcaption {
 .descida a.cartao-descida:hover {
   background: #ffffff;
 }
+/* O 72% também está em `MASCARA_OPACA`, em Descida.tsx. */
 .descida .camada-mosaico {
   -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
@@ -603,9 +623,31 @@ figcaption {
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-.descida .altimetro a,
+/* Foco visível sobre a imagem: branco no texto, a cor da margem nas margens. */
+.descida :focus-visible {
+  outline-color: var(--paper-hi);
+}
+.descida header :focus-visible,
+.descida .altimetro :focus-visible {
+  outline-color: currentColor;
+}
+.descida .cartao-descida :focus-visible {
+  outline-color: var(--hydro);
+}
 .descida footer {
   text-shadow: var(--halo, 0 1px 6px rgb(2 3 4 / 0.45));
+}
+/* Altímetro: cada estação toma a cor da cena no ponto da tela em que está. */
+.descida .altimetro :is(li, .marcador) {
+  color: var(--paper-hi);
+  text-shadow:
+    0 0 4px rgb(2 3 4 / 0.55),
+    0 1px 6px rgb(2 3 4 / 0.45);
+  transition: color 300ms;
+}
+.descida .altimetro :is(li, .marcador)[data-claro] {
+  color: var(--ink);
+  text-shadow: none;
 }
 .descida .rotulo-regua {
   font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
@@ -634,11 +676,12 @@ figcaption {
   color: var(--ink);
   text-shadow: none;
 }
-.case-indice ::selection {
+/* Seções sobre o preto: fim da home e fim de cada case. */
+.fim-escuro ::selection {
   background: var(--paper-hi);
   color: var(--ink);
 }
-.case-indice :focus-visible,
+.fim-escuro :focus-visible,
 .case-capa :focus-visible {
   outline-color: var(--paper-hi);
 }

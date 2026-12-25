@@ -10,7 +10,9 @@ import { PaletaComandos } from "./PaletaComandos";
  * texto corrido (largura normal) e algarismos tabulares nas escalas. */
 const archivo = Archivo({
   variable: "--font-archivo",
-  subsets: ["latin", "latin-ext"],
+  /* O que é pré-carregado. O latin-ext não entra: o português não usa essas letras, e
+   * em conexão lenta ele atrasava a abertura (baixa sozinho se um dia for preciso). */
+  subsets: ["latin"],
   axes: ["wdth"],
   style: ["normal", "italic"],
 });
@@ -25,7 +27,9 @@ export function Documento({
   children: ReactNode;
 }) {
   return (
-    <html lang={lang} className={`${archivo.variable} h-full antialiased`}>
+    /* data-scroll-behavior: ao trocar de página, o Next pula direto para o topo (ou para
+     * onde o visitante estava, ao voltar) em vez de animar a rolagem suave do CSS. */
+    <html lang={lang} data-scroll-behavior="smooth" className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full">
         <a href="#conteudo" className="skip-link">
           {textos[idioma].skip}

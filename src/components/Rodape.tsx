@@ -125,8 +125,8 @@ export function Rodape({
             >
               {compacto
                 ? pt
-                  ? "Quer conversar sobre este projeto?"
-                  : "Want to talk about this project?"
+                  ? "Quer conversar?"
+                  : "Want to talk?"
                 : pt
                   ? "Vamos conversar?"
                   : "Let's talk"}
@@ -198,7 +198,7 @@ export function Rodape({
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink pt-5 text-[0.95rem]">
           <span className="font-semibold text-ink">{perfil.nome}</span>
           <nav aria-label={pt ? "Rodapé" : "Footer"} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-ink-2">
-            <Link href={`${caminhoDaHome(idioma)}#folhas`} className="hover:text-road hover:underline">
+            <Link href={`${caminhoDaHome(idioma)}#indice`} className="hover:text-road hover:underline">
               {pt ? "Projetos" : "Projects"}
             </Link>
             <Link href={caminhoAgora(idioma)} className="hover:text-road hover:underline">

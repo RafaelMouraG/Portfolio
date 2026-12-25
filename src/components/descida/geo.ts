@@ -44,6 +44,9 @@ export const LUGARES = {
   bh: { lat: -19.93, lon: -43.93 } satisfies LatLon,
   /* Luís Eduardo Magalhães: mesmo ponto que o site usa para "Oeste da Bahia" (estado.ts). */
   oeste: { lat: -12.1, lon: -45.79 } satisfies LatLon,
+  /* Talhão retangular entre duas estradas de terra, a 2 km do FOCO: é nele que o
+   * cartão do argos-ndvi fica preso enquanto a câmera desce da região ao talhão. */
+  talhao: { lat: -11.4441, lon: -45.4622 } satisfies LatLon,
 };
 
 export type Camada = {

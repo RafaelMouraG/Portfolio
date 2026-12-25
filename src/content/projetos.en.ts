@@ -5,7 +5,6 @@ export const projetosEn: Projeto[] = [
     slug: "hortifruti-santa-luzia",
     codigo: "01",
     titulo: "Hortifruti Santa Luzia",
-    nomeCurto: "Hortifruti SL",
     escala: "1m",
     escalaRotulo: "1 m · real client",
     local: "bh",
@@ -34,7 +33,6 @@ export const projetosEn: Projeto[] = [
       "Railway",
     ],
     links: {
-      repo: "https://github.com/marcosffp/hortifruti",
       demo: "https://www.hortifrutisl.zone.id/",
     },
     capturas: [
@@ -194,16 +192,16 @@ export const projetosEn: Projeto[] = [
     papel: "Full pipeline: dataset curation, domain splits, PyTorch training, ONNX export, and evaluation.",
     fronteiras: ["Camera split", "Leakage probe", "ONNX Runtime", "Threshold abstention"],
     linha:
-      "7-class soybean leaf disease classifier. A linear probe proved 98.5% was camera leakage; I rebuilt evaluation and training.",
+      "Tells a healthy soybean leaf from five diseases and potassium deficiency. A linear probe proved 98.5% was camera leakage; I rebuilt evaluation and training.",
     abertura:
       "A soybean leaf-disease classifier, rebuilt after a probe proved its 98.5% was measuring the camera, not the leaf.",
     resumo:
-      "Field-oriented classifier for seven soybean foliar diseases (EfficientNet-V2-S, PyTorch, ONNX), evaluated on an unseen camera holdout, cross-region test, and calibrated confidence abstention.",
+      "Field-oriented soybean leaf classifier with seven classes: five diseases, potassium deficiency and healthy leaf (EfficientNet-V2-S, PyTorch, ONNX). Evaluated on a camera never seen in training, abstaining below a calibrated threshold.",
     legenda: "below the calibrated threshold (0.565), the model abstains for human review",
     metrica: {
       valor: "95.3%",
       antes: "98.5%",
-      rotulo: "unseen camera (v2.0) · 84.4% cross-region",
+      rotulo: "balanced accuracy on an unseen camera (v2.0)",
       etapas: [
         { rotulo: "random split", valor: "98.5%", riscado: true },
         { rotulo: "v1 frozen (camera)", valor: "74.6%" },
@@ -223,7 +221,7 @@ export const projetosEn: Projeto[] = [
       arquitetura:
         "Strict camera-split evaluation (trained on ASDID Canon + Mendeley V2 = 6,976 images; tested strictly on 2,477 unseen Motorola images) plus a cross-region holdout (US → India). EfficientNet-V2-S (384×384, 7 native logits), full fine-tune at low LR (1e-4), domain_aug (resolution/JPEG/color), Mixup/CutMix, Focal Loss, 1/√n sampling, ONNX export, and confidence threshold calibrated strictly on validation (0.565).",
       resultado:
-        "In v1 (frozen backbone), honest evaluation dropped accuracy from 98.5% to 74.6%. In field7 v2.0, low LR + domain_aug + a second field source lifted unseen-camera balanced accuracy to 95.3% (Cercospora recall jumped from 42% to 96.7%). At threshold 0.565: 96.7% accuracy covering 97.9% of samples. On the harder cross-region test (295 held-out images), 84.4%.",
+        "In v1 (frozen backbone), honest evaluation dropped accuracy from 98.5% to 74.6%. In field7 v2.0, low LR + domain_aug + a second field source lifted unseen-camera balanced accuracy to 95.3% (Cercospora recall jumped from 42% to 96.7%). At threshold 0.565: 96.7% accuracy covering 97.9% of samples. The cross-region test used a different model, a frozen ConvNeXt-Tiny: 84.4% on the 295 Mendeley V2 photos, from another country, all kept out of training. v2.0 trains on those photos, so it has no such number.",
     },
     notas: {
       primeiraTomada:
@@ -252,7 +250,7 @@ export const projetosEn: Projeto[] = [
     legenda: "reads SCL first; if the plot is clouded out, skips B04/B08 download",
     metrica: {
       valor: "COG · SCL",
-      rotulo: "windowed reads · 10 m / 20 m · SIRGAS 2000",
+      rotulo: "windowed reads · 10\u00a0m\u00a0/\u00a020\u00a0m · SIRGAS 2000",
     },
     stack: ["Python 3.11+", "FastAPI", "Sentinel-2 L2A", "STAC", "GeoTIFF (COG)", "pytest", "QGIS"],
     links: {
@@ -387,13 +385,13 @@ export const projetosEn: Projeto[] = [
       primeiraTomada:
         "Early session export truncated at 128 KiB and hid why the delivery was empty; Sol’s first attempt failed due to my own image missing codex-code-mode-host. Separating infra defects from agent defects was critical.",
       regravariaHoje:
-        "Official data collection still requires locking load-profile thresholds (RNF11), running repeats to measure variance (Q6), and keeping private grading material isolated during the collection phase.",
+        "Official data collection still requires locking load-profile thresholds (RNF11), running repeats to measure variance (Q6), and keeping the grading material out of the agents’ reach during the collection phase.",
     },
     aprofundamento: [
       {
         titulo: "How an attempt runs",
         paragrafos: [
-          "The agent receives only Part A of the contract: the brief for a URL shortener, any stack. Part B and the grader’s checks never leave my machine. The attempt runs in a container with 4 GiB of RAM, 2 CPUs, at most 512 processes and user 1001, with an empty home and workspace on tmpfs, no host home and no Docker socket. All outbound traffic goes through an allowlist proxy; before every attempt the runner checks that pypi.org answers, that example.com is blocked and that direct IP egress is blocked too.",
+          "The agent receives only Part A of the contract: the brief for a URL shortener, any stack. Part B and the grader’s checks stay outside the container. The attempt runs in a container with 4 GiB of RAM, 2 CPUs, at most 512 processes and user 1001, with an empty home and workspace on tmpfs, no host home and no Docker socket. All outbound traffic goes through an allowlist proxy that only lets through the model’s provider and the package registries; GitHub, where this repository lives, is blocked. Before every attempt the runner checks that pypi.org answers, that example.com is blocked and that direct IP egress is blocked too.",
           "When the agent finishes, or the deadline hits (3,600 s in the pilot; 1,800 s decided for the collection), the delivery is frozen into a delivery.tar and graded in a clean environment. The grader runs the delivery’s own build.sh and start.sh and marks each of the 35 requirements S (satisfied, with evidence), V (violated) or U (no conclusive result). An empty delivery, a broken build and a timeout are observed results, not reasons to discard the attempt.",
         ],
       },
@@ -512,7 +510,7 @@ export const projetosEn: Projeto[] = [
       {
         titulo: "How it ships",
         paragrafos: [
-          "GPUI draws with Metal on macOS and Vulkan on Linux. Metal shaders are compiled at runtime, so the build does not need Xcode’s Metal Toolchain. Releases include an ad-hoc signed .dmg for Apple Silicon, and a .deb and a .tar.gz for Linux x86_64; dedicated scripts install the app into /Applications or the user’s application menu.",
+          "GPUI draws with Metal on macOS and Vulkan on Linux. Metal shaders are compiled at runtime, so the build does not need Xcode’s Metal Toolchain. There is no published version yet: for now you install from source, with scripts that put the app in /Applications or in the user’s application menu. The release workflow is already written and builds an ad-hoc signed .dmg for Apple Silicon, plus a .deb and a .tar.gz for Linux x86_64.",
           "Settings live in a settings.json, history in an SQLite database (enki.db) and the background and cover cache in a separate directory, at each system’s standard paths. The ENKI_HOME variable puts everything in one place, which makes it possible to test without touching real data.",
         ],
       },
