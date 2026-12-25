@@ -47,7 +47,7 @@ export function BarraInstrumento({
         </Link>
 
         <nav aria-label={pt ? "Navegação principal" : "Main navigation"} className="flex items-center gap-0.5 sm:gap-2">
-          <Link href={`${home}#folhas`} className={link(atual === "case")}>
+          <Link href={`${home}#indice`} className={link(atual === "case")}>
             {pt ? "Projetos" : "Projects"}
           </Link>
           <Link

@@ -23,6 +23,12 @@ export type Perfil = {
   origemLinha: string;
   statusLinha: string;
   focoVagas: string;
+  /** Primeira tela da home: papel, quem é e uma prova com número (o resto vem de `focoVagas`). */
+  abertura: {
+    papel: string;
+    quem: string;
+    prova: { texto: string; forte: string; slug: string };
+  };
   cidade: string;
   rota: string;
   idiomasResumo: string;
@@ -84,7 +90,16 @@ export const perfil: Perfil = {
     "Cresci na Fazenda Moura, no oeste da Bahia. Hoje estudo Engenharia de Software na PUC Minas e construo sistemas que resolvem trabalho manual de verdade.",
 
   statusLinha: "Estagiário na Business Tec · PUC Minas",
-  focoVagas: "Aberto a oportunidades em Desenvolvimento e Engenharia de Campo (FDE)",
+  focoVagas: "Aberto a oportunidades em desenvolvimento e engenharia de campo (FDE).",
+  abertura: {
+    papel: "Desenvolvedor backend, Java e Python",
+    quem: "Estagiário na Business Tec e aluno do 6º período de Engenharia de Software na PUC Minas, em Belo Horizonte.",
+    prova: {
+      texto: "Num hortifruti real, nosso sistema baixou a conciliação bancária de cerca de",
+      forte: "4 horas por semana para 15 minutos",
+      slug: "hortifruti-santa-luzia",
+    },
+  },
   cidade: "Belo Horizonte",
   rota: "Oeste da BA ↔ BH",
   idiomasResumo: "PT nativo · EN técnico (B1 Pearson)",
@@ -251,7 +266,7 @@ export const perfil: Perfil = {
 
   colophon: {
     abertura:
-      "Este portfólio é desenhado como uma folha topográfica: a geografia real entre o oeste da Bahia e Belo Horizonte, e uma régua de escala que vai da folha de soja (10 cm) à órbita do satélite (786 km). Leitura rápida para quem recruta e profundidade para quem quer auditar as decisões.",
+      "Este portfólio é uma descida só, da órbita até uma folha de soja, feita com imagens reais: a Terra fotografada pela NASA, mosaicos de satélite do oeste da Bahia e fotos minhas. Cada projeto aparece no lugar ou na escala a que pertence. Leitura rápida para quem recruta e profundidade para quem quer auditar as decisões.",
     arquitetura: [
       {
         item: "Stack",
@@ -270,8 +285,8 @@ export const perfil: Perfil = {
         detalhe: "Archivo, uma família só com eixo de largura: caixa-alta larga para o letreiro de mapa, largura normal para o texto e algarismos tabulares nas escalas. Ícones do Lucide.",
       },
       {
-        item: "Carta",
-        detalhe: "Relevo esquemático calculado no próprio código, com curvas de nível de 100 m extraídas por marching squares, tintas hipsométricas e hidrografia real (São Francisco, Rio Grande, Rio das Velhas). Os rios e as cidades estão no lugar certo; o relevo é aproximado.",
+        item: "Imagens",
+        detalhe: "Terra: NASA EPIC/DSCOVR, 28 dez 2021. Satélite: Sentinel-2 cloudless 2016, da EOX (CC BY 4.0). O campo e a folha são fotos minhas; a da folha foi ampliada com IA. A câmera, a régua e as coordenadas são calculadas no código a partir da posição real de cada imagem.",
       },
     ],
     agentesTitulo: "Transparência sobre agentes",

@@ -225,7 +225,7 @@ export const textos: Record<Idioma, Textos> = {
       somOn: "Desativar clique tátil",
       somOff: "Ativar clique tátil",
       idiomaAlvo: "EN",
-      idiomaAria: "Read this page in English",
+      idiomaAria: "EN, read this page in English",
     },
     escalas: {
       "1m": { curto: "1m", nome: "Balcão & legado", sub: "cliente real" },
@@ -426,7 +426,7 @@ export const textos: Record<Idioma, Textos> = {
       somOn: "Mute tactile click",
       somOff: "Enable tactile click",
       idiomaAlvo: "PT",
-      idiomaAria: "Ler esta página em português",
+      idiomaAria: "PT, ler esta página em português",
     },
     escalas: {
       "1m": { curto: "1m", nome: "Field & legacy", sub: "real clients" },

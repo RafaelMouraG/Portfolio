@@ -17,7 +17,16 @@ export const perfilEn: Perfil = {
     "I grew up on Fazenda Moura in western Bahia. Today I study Software Engineering at PUC Minas and build software that replaces messy manual work.",
 
   statusLinha: "Intern at Business Tec · PUC Minas",
-  focoVagas: "Open to Software Engineering & Forward Deployed Engineer roles",
+  focoVagas: "Open to software engineering and forward-deployed engineer (FDE) roles.",
+  abertura: {
+    papel: "Backend developer, Java and Python",
+    quem: "Intern at Business Tec and third-year Software Engineering student at PUC Minas, in Belo Horizonte, Brazil.",
+    prova: {
+      texto: "At a real produce store, our system cut bank reconciliation from about",
+      forte: "4 hours a week to 15 minutes",
+      slug: "hortifruti-santa-luzia",
+    },
+  },
   cidade: "Belo Horizonte",
   rota: "Western Bahia ↔ BH",
   idiomasResumo: "PT native · EN working proficiency (B1 Pearson)",
@@ -184,7 +193,7 @@ export const perfilEn: Perfil = {
 
   colophon: {
     abertura:
-      "This portfolio is drawn as a topographic sheet: the real geography between western Bahia and Belo Horizonte, and a scale bar that runs from a soybean leaf (10 cm) to a satellite orbit (786 km). Quick to scan for recruiters, deep enough for anyone who wants to audit the decisions.",
+      "This portfolio is one continuous descent, from orbit to a soybean leaf, made with real images: NASA’s photo of the Earth, satellite mosaics of western Bahia and my own photos. Each project sits at the place or scale it belongs to. Quick to scan for recruiters, deep enough for anyone who wants to audit the decisions.",
     arquitetura: [
       {
         item: "Stack",
@@ -203,8 +212,8 @@ export const perfilEn: Perfil = {
         detalhe: "Archivo, a single family with a width axis: wide capitals for map lettering, normal width for reading, tabular figures on the scales. Lucide icons.",
       },
       {
-        item: "Map",
-        detalhe: "A schematic relief computed in code, with 100 m contour lines traced by marching squares, hypsometric tints and real rivers (São Francisco, Rio Grande, Rio das Velhas). Rivers and cities are in the right place; the relief is approximate.",
+        item: "Images",
+        detalhe: "Earth: NASA EPIC/DSCOVR, 28 Dec 2021. Satellite: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). The field and the leaf are my own photos; the leaf was upscaled with AI. The camera, scale bar and coordinates are computed in code from each image’s real position.",
       },
     ],
     agentesTitulo: "Agent transparency",

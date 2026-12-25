@@ -4,23 +4,22 @@ import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { CAPAS, type Capa } from "@/content/capas";
 import type { Projeto } from "@/content/projetos";
-import { porEscala, rotuloEscala } from "@/lib/escala";
+import { rotuloEscala } from "@/lib/escala";
 import { COORDENADAS } from "@/lib/estado";
 import {
-  caminhoAgora,
-  caminhoColophon,
   caminhoDaHome,
   caminhoDoCase,
   conteudo,
   textos,
   type Idioma,
 } from "@/lib/i18n";
-import { BotaoBusca } from "./case/BotaoBusca";
 import { DiagramaVivo } from "./DiagramaVivo";
 import { ExperimentoArgosNdvi } from "./ExperimentoArgosNdvi";
 import { ExperimentoAtlasLeaf } from "./ExperimentoAtlasLeaf";
 import { ExperimentoBiblioo } from "./ExperimentoBiblioo";
+import { IndiceProjetos } from "./IndiceProjetos";
 import { LabCompacto } from "./LabsCompactos";
+import { RodapeContato } from "./RodapeContato";
 
 /* Evidências reais que ainda faltam: ficam marcadas, nunca inventadas. */
 const PENDENTES: Record<string, Array<{ pt: string; en: string }>> = {
@@ -661,17 +660,14 @@ function Tela({
 
 function Indice({ projeto, idioma }: { projeto: Projeto; idioma: Idioma }) {
   const pt = idioma === "pt";
-  const { perfil, projetos } = conteudo[idioma];
-  const cv = perfil.curriculos.find((c) => c.principal) ?? perfil.curriculos[0];
-  const lista = [...projetos].sort(porEscala);
-  const idx = lista.findIndex((p) => p.slug === projeto.slug);
-  const anterior = lista[(idx - 1 + lista.length) % lista.length];
-  const proximo = lista[(idx + 1) % lista.length];
-  const outro: Idioma = pt ? "en" : "pt";
-  const link = "underline decoration-1 underline-offset-4";
+  /* Anterior e próximo seguem a mesma ordem da lista logo abaixo. */
+  const { projetos } = conteudo[idioma];
+  const idx = projetos.findIndex((p) => p.slug === projeto.slug);
+  const anterior = projetos[(idx - 1 + projetos.length) % projetos.length];
+  const proximo = projetos[(idx + 1) % projetos.length];
 
   return (
-    <footer id="indice" className="case-indice bg-black text-paper-hi">
+    <footer id="indice" className="fim-escuro bg-black text-paper-hi">
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-16 sm:px-8 sm:pt-24">
         <nav
           aria-label={
@@ -703,98 +699,14 @@ function Indice({ projeto, idioma }: { projeto: Projeto; idioma: Idioma }) {
           </Link>
         </nav>
 
-        <h2 id="indice-titulo" className={`${H1} mt-20`}>
-          {pt
-            ? "Todos os projetos, da órbita ao código."
-            : "Every project, from orbit to code."}
-        </h2>
-        <ol className="mt-12 border-t border-paper-hi/40">
-          {lista.map((p) => {
-            const atual = p.slug === projeto.slug;
-            return (
-              <li key={p.slug} className="border-b border-paper-hi/20">
-                <Link
-                  href={caminhoDoCase(idioma, p.slug)}
-                  aria-current={atual ? "page" : undefined}
-                  className="group grid gap-1 py-5 sm:grid-cols-[10rem_13rem_1fr] sm:items-baseline sm:gap-x-6 sm:gap-y-2 lg:grid-cols-[10rem_13rem_1fr_15rem]"
-                >
-                  <span className="text-sm font-medium text-paper-hi/65 tabular-nums max-sm:empty:hidden">
-                    {rotuloEscala(p)}
-                  </span>
-                  <span className="text-xl leading-tight font-semibold">
-                    <span className="group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                      {p.nomeCurto ?? p.titulo}
-                    </span>
-                    {atual && (
-                      <span className="ml-2 text-sm font-normal text-paper-hi/65">
-                        {pt ? "(esta página)" : "(this page)"}
-                      </span>
-                    )}
-                  </span>
-                  <span className="max-w-[62ch] text-base leading-snug text-paper-hi/80">
-                    {p.linha}
-                  </span>
-                  <span className="mt-2 flex flex-col sm:col-start-3 sm:mt-0 lg:col-start-auto lg:text-right">
-                    <span className="text-xl leading-tight font-semibold tabular-nums">
-                      {p.metrica.valor}
-                    </span>
-                    <span className="text-sm leading-snug text-paper-hi/65">
-                      {p.metrica.rotulo}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-
-        <div
-          id="contato"
-          className="mt-16 flex flex-wrap items-baseline gap-x-6 gap-y-3 text-lg"
-        >
-          <a
-            href={`mailto:${perfil.links.email}`}
-            className={`font-semibold ${link}`}
-          >
-            {perfil.links.email}
-          </a>
-          <a href={perfil.links.linkedin} className={link}>
-            LinkedIn
-          </a>
-          <a href={perfil.links.github} className={link}>
-            GitHub
-          </a>
-          <a href={cv.href} className={link}>
-            {pt ? "Currículo (PDF)" : "Résumé (PDF)"}
-          </a>
+        <div className="mt-20">
+          <IndiceProjetos idioma={idioma} atual={projeto.slug} />
         </div>
 
-        <nav
-          aria-label={pt ? "Rodapé" : "Footer"}
-          className="mt-16 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-paper-hi/20 pt-5 text-sm text-paper-hi/80"
-        >
-          <span className="font-semibold text-paper-hi">{perfil.nome}</span>
-          <Link href={caminhoAgora(idioma)} className={link}>
-            {pt ? "Agora" : "Now"}
-          </Link>
-          <Link href={caminhoColophon(idioma)} className={link}>
-            {pt ? "Sobre o site" : "Colophon"}
-          </Link>
-          <BotaoBusca
-            rotulo={pt ? "Buscar (⌘K)" : "Search (⌘K)"}
-            className={`cursor-pointer ${link}`}
-          />
-          <Link
-            href={caminhoDoCase(outro, projeto.slug)}
-            hrefLang={outro === "pt" ? "pt-BR" : "en"}
-            className={link}
-          >
-            {pt ? "English" : "Português"}
-          </Link>
-          <a href="#conteudo" className={link}>
-            {pt ? "Voltar ao topo" : "Back to top"}
-          </a>
-        </nav>
+        <RodapeContato
+          idioma={idioma}
+          destinoIdioma={caminhoDoCase(pt ? "en" : "pt", projeto.slug)}
+        />
       </div>
     </footer>
   );
