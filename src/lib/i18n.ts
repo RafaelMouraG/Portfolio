@@ -65,7 +65,6 @@ type Textos = {
     lerCase: string;
     abrirDemo: string;
     repoPrivado: string;
-    temExperimento: string;
     realidade: string;
     fronteira: string;
     papel: string;
@@ -268,7 +267,6 @@ export const textos: Record<Idioma, Textos> = {
       lerCase: "Abrir encarte →",
       abrirDemo: "no ar ↗",
       repoPrivado: "repo privado",
-      temExperimento: "experimento interativo",
       realidade: "realidade",
       fronteira: "fronteira feia",
       papel: "meu papel",
@@ -382,7 +380,7 @@ export const textos: Record<Idioma, Textos> = {
       },
       easter985: {
         codigo: "MÉTRICA REVOGADA · 98,5%",
-        msg: "Split aleatório vazou assinatura da câmera (probe linear acertou 99% da fonte).",
+        msg: "O modelo reconhecia a câmera da foto, não a doença da folha.",
         acao: "Abrir calibrador honesto do AtlasLeaf →",
       },
       atalhoEsc: "ESC fecha",
@@ -469,7 +467,6 @@ export const textos: Record<Idioma, Textos> = {
       lerCase: "Open spec sheet →",
       abrirDemo: "live ↗",
       repoPrivado: "private repo",
-      temExperimento: "interactive lab",
       realidade: "reality",
       fronteira: "ugly boundary",
       papel: "my role",
@@ -583,7 +580,7 @@ export const textos: Record<Idioma, Textos> = {
       },
       easter985: {
         codigo: "REVOKED METRIC · 98.5%",
-        msg: "Random split leaked camera signatures (linear probe hit 99% predicting source).",
+        msg: "The model was recognizing the camera, not the leaf disease.",
         acao: "Open AtlasLeaf’s honest calibrator →",
       },
       atalhoEsc: "ESC closes",

@@ -230,10 +230,10 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
 
   if (!aberto) return null;
 
-  const abrirAtlasExperimento = () => {
+  const abrirCaseAtlas = () => {
     setAberto(false);
     tocarClique("forte");
-    router.push(`${caminhoDoCase(idioma, "atlasleaf")}#experimento`);
+    router.push(caminhoDoCase(idioma, "atlasleaf"));
   };
 
   const grupos: Array<"cases" | "arquivo" | "acoes"> = ["cases", "arquivo", "acoes"];
@@ -272,7 +272,7 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
               } else if (e.key === "Enter") {
                 if (eh985) {
                   e.preventDefault();
-                  abrirAtlasExperimento();
+                  abrirCaseAtlas();
                   return;
                 }
                 if (ehLegiao) {
@@ -317,7 +317,7 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
           {eh985 && (
             <button
               type="button"
-              onClick={abrirAtlasExperimento}
+              onClick={abrirCaseAtlas}
               className="m-2 block w-[calc(100%-1rem)] cursor-pointer rounded-xl border border-accent/45 bg-accent-soft p-4 text-left transition-colors hover:border-accent"
             >
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
@@ -326,7 +326,7 @@ export function PaletaComandos({ idioma }: { idioma: Idioma }) {
               </div>
               <p className="mt-1 text-sm text-ink">{t.easter985.msg}</p>
               <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent">
-                <span>{pt ? "Ver calibrador do AtlasLeaf" : "Open AtlasLeaf calibrator"}</span>
+                <span>{pt ? "Ver como isso foi descoberto" : "See how it was found out"}</span>
                 <ArrowRight className="size-3.5" strokeWidth={1.8} aria-hidden />
               </p>
             </button>

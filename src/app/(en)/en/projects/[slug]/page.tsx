@@ -15,7 +15,7 @@ export async function generateMetadata({
   if (!projeto) return {};
   return {
     title: projeto.titulo,
-    description: projeto.resumo,
+    description: projeto.simples ? projeto.linha : projeto.resumo,
     alternates: {
       canonical: `/en/projects/${slug}`,
       languages: { "pt-BR": `/projetos/${slug}`, en: `/en/projects/${slug}` },

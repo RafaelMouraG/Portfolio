@@ -32,7 +32,7 @@ Confirmed by owner: the honesty/metric-correction angle (AtlasLeaf 98.5% → 95%
 ## Capabilities and Constraints
 
 - Next.js 16 App Router, React 19, TypeScript, Tailwind v4; all content typed in `src/content/` (PT + EN parity enforced by types). No CMS, no backend.
-- Interactive, deterministic project demos exist (bank-statement reconciliation, persist-before-fanout, confidence threshold, NDVI cloud mask, llm-bench explorer, offline queue, pomodoro).
+- Case pages show an architecture diagram per project. The interactive demos were removed at the owner's request (2026-12-25): do not bring them back.
 - Owner-protected features: the ⌘K command palette and the Easter eggs (`legião`, `98.5`, console banner) must remain.
 - Terminology: "FDE" must be defined where first used.
 

@@ -474,28 +474,6 @@ input[type="range"].field-range-light::-moz-range-thumb {
   }
 }
 
-.d-anel {
-  stroke: var(--veg-ink);
-  stroke-width: 2.5;
-  fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 290;
-  stroke-dashoffset: 290;
-  animation: anel 8s linear infinite;
-}
-@keyframes anel {
-  0% {
-    stroke-dashoffset: 290;
-  }
-  82% {
-    stroke-dashoffset: 48;
-  }
-  95%,
-  100% {
-    stroke-dashoffset: 290;
-  }
-}
-
 .d-scl {
   animation: scl 4.8s ease-in-out infinite;
 }
@@ -523,12 +501,6 @@ input[type="range"].field-range-light::-moz-range-thumb {
   }
   .d-ponte,
   .d-scl,
-  .d-anel {
-    animation: none;
-  }
-  .d-anel {
-    stroke-dashoffset: 92;
-  }
   .d-scl {
     opacity: 0.72;
   }

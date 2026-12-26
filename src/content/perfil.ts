@@ -250,14 +250,14 @@ export const perfil: Perfil = {
         escala: "786 km",
         titulo: "Geoprocessamento, Teste de Software e Medição",
         detalhe:
-          "Fechando o semestre com a entrega do argos-ndvi (Sentinel-2 L2A / STAC / COG) e disciplinas de Teste de Software, Medição e Experimentação e Engenharia Econômica.",
+          "Fechando o semestre com a entrega do argos-ndvi, que mostra por satélite onde a lavoura está mais fraca, e das disciplinas de Teste de Software, Medição e Experimentação e Engenharia Econômica.",
       },
       {
         frente: "Construção pessoal",
         escala: "sem escala · craft",
         titulo: "Rodagem, Enki e llm-bench",
         detalhe:
-          "Evoluindo o fluxo offline-first do Rodagem com agentes supervisionados no Orca, refinando o timer nativo Enki em Rust/GPUI e calibrando os parâmetros da coleta oficial do llm-bench.",
+          "Evoluindo o fluxo offline-first do Rodagem com agentes supervisionados no Orca, refinando o timer nativo Enki em Rust/GPUI e preparando a rodada oficial do llm-bench, que compara agentes de IA na mesma tarefa.",
       },
     ],
     foraDoCodigo:
@@ -277,8 +277,8 @@ export const perfil: Perfil = {
         detalhe: "Rotas reais (/ e /en, /projetos/[slug] e /en/projects/[slug]) com layouts próprios, html lang, canonical e hreflang cruzado.",
       },
       {
-        item: "Diagramas & experimentos",
-        detalhe: "SVGs em traço fino animados com SMIL/CSS (pausados em prefers-reduced-motion) e 3 micro-experimentos determinísticos sem backend pago.",
+        item: "Diagramas",
+        detalhe: "SVGs em traço fino animados com SMIL/CSS (pausados em prefers-reduced-motion) e um desenho de arquitetura por projeto, em SVG gerado no servidor.",
       },
       {
         item: "Tipografia",

@@ -13,12 +13,9 @@ import {
   textos,
   type Idioma,
 } from "@/lib/i18n";
+import { Arquitetura } from "./Arquitetura";
 import { DiagramaVivo } from "./DiagramaVivo";
-import { ExperimentoArgosNdvi } from "./ExperimentoArgosNdvi";
-import { ExperimentoAtlasLeaf } from "./ExperimentoAtlasLeaf";
-import { ExperimentoBiblioo } from "./ExperimentoBiblioo";
 import { IndiceProjetos } from "./IndiceProjetos";
-import { LabCompacto } from "./LabsCompactos";
 import { RodapeContato } from "./RodapeContato";
 
 /* Evidências reais que ainda faltam: ficam marcadas, nunca inventadas. */
@@ -50,30 +47,6 @@ const H2 =
   "text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.015em] text-balance";
 const COLUNA = "mx-auto w-full max-w-[66ch]";
 const LARGO = "mx-auto w-full max-w-6xl";
-
-// O que cada demo mostra: dado real, simulação ou mistura (cada lab detalha na própria nota).
-const NOTA_LAB: Partial<Record<string, Record<Idioma, string>>> = {
-  atlasleaf: {
-    pt: "O limiar calibrado (0,565) e a tabela por classe são números reais do holdout; os pontos intermediários do controle e as 5 fotos são ilustrativos.",
-    en: "The calibrated threshold (0.565) and the per-class table are real holdout numbers; the in-between slider points and the 5 photos are illustrative.",
-  },
-  "argos-ndvi": {
-    pt: "Simulação no navegador com as regras reais do pipeline, aplicadas a um talhão fictício.",
-    en: "In-browser simulation running the pipeline's real rules on a fictitious plot.",
-  },
-  biblioo: {
-    pt: "Simulação do fluxo de notificações no navegador; nenhum serviço real é chamado.",
-    en: "In-browser simulation of the notification flow; no real service is called.",
-  },
-  "llm-bench": {
-    pt: "Números reais do piloto de 24/09/2026, arredondados.",
-    en: "Real numbers from the 2026-09-24 pilot, rounded.",
-  },
-};
-const NOTA_LAB_PADRAO: Record<Idioma, string> = {
-  pt: "Demonstração interativa no navegador.",
-  en: "Interactive in-browser demo.",
-};
 
 export function PaginaCase({
   projeto,
@@ -210,6 +183,21 @@ export function PaginaCase({
                 </figcaption>
               </figure>
             </Secao>
+          </div>
+
+          {/* ---------- arquitetura: quem fala com quem ---------- */}
+          <section aria-labelledby="titulo-arquitetura" className={`${LARGO} mt-16`}>
+            <div className={COLUNA}>
+              <h2 id="titulo-arquitetura" className={`${H2} border-t border-line-strong pt-8`}>
+                {pt ? "O sistema por dentro" : "Inside the system"}
+              </h2>
+            </div>
+            <div className="mt-8">
+              <Arquitetura slug={projeto.slug} idioma={idioma} />
+            </div>
+          </section>
+
+          <div className={`${COLUNA} text-lg leading-[1.65]`}>
             <Secao titulo={pt ? "Resultado" : "Result"}>
               <p>{projeto.case.resultado}</p>
             </Secao>
@@ -288,44 +276,6 @@ export function PaginaCase({
                     ))}
                   </tbody>
                 </table>
-              </div>
-            </section>
-          )}
-
-          {/* ---------- experimento interativo ---------- */}
-          {(projeto.experimento || projeto.destaque) && (
-            <section
-              aria-labelledby="titulo-experimento"
-              className={`${LARGO} mt-20`}
-            >
-              <div className={`${COLUNA} text-lg`}>
-                <h2
-                  id="titulo-experimento"
-                  className={`${H2} border-t border-line-strong pt-8`}
-                >
-                  {pt ? "Teste você mesmo" : "Try it yourself"}
-                </h2>
-                <p className="mt-4 text-lg leading-[1.65] text-ink-2">
-                  {(NOTA_LAB[projeto.slug] ?? NOTA_LAB_PADRAO)[idioma]}
-                </p>
-              </div>
-              <div className="mt-8">
-                {projeto.experimento === "atlasleaf" && (
-                  <ExperimentoAtlasLeaf idioma={idioma} />
-                )}
-                {projeto.experimento === "argos-ndvi" && (
-                  <ExperimentoArgosNdvi idioma={idioma} />
-                )}
-                {projeto.experimento === "biblioo" && (
-                  <ExperimentoBiblioo idioma={idioma} />
-                )}
-                {!projeto.experimento && (
-                  <div className={`${COLUNA} text-lg`}>
-                    <div className="border-y border-ink bg-paper-hi px-4 py-5 text-base sm:px-6">
-                      <LabCompacto slug={projeto.slug} idioma={idioma} />
-                    </div>
-                  </div>
-                )}
               </div>
             </section>
           )}
@@ -520,11 +470,11 @@ function Abertura({
         </>
       )}
 
-      {/* Margem superior */}
-      <div className="margem margem-topo absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-6 px-4 pt-4 text-paper-hi sm:px-8 sm:pt-6">
+      {/* Margem superior: acima do bloco do título, que começa no alto da tela e engolia os cliques. */}
+      <div className="margem margem-topo absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-6 px-4 pt-4 text-paper-hi sm:px-8 sm:pt-6">
         <Link
           href={caminhoDaHome(idioma)}
-          className="text-sm font-semibold tracking-[0.14em] uppercase [font-stretch:112%]"
+          className="-m-3 p-3 text-sm font-semibold tracking-[0.14em] uppercase [font-stretch:112%]"
         >
           {perfil.nomeCurto}
         </Link>

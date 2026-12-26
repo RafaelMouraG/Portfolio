@@ -934,7 +934,7 @@ export function Descida({ idioma = "pt" }: { idioma?: Idioma }) {
                    * com prefers-reduced-motion). */
                   window.scrollTo(0, 0);
                 }}
-                className="text-sm font-semibold tracking-[0.14em] whitespace-nowrap uppercase opacity-0 [font-stretch:112%]">
+                className="-m-3 p-3 text-sm font-semibold tracking-[0.14em] whitespace-nowrap uppercase opacity-0 [font-stretch:112%]">
                 {perfil.nomeCurto}
               </Link>
               <nav aria-label={en ? "Shortcuts" : "Atalhos"} className="flex gap-3.5 text-sm font-medium sm:gap-5">
@@ -1061,8 +1061,8 @@ function CartaoProjeto({ cfg, idioma }: { cfg: Cartao; idioma: Idioma }) {
       <p className={`mt-1.5 text-sm leading-snug text-ink/80 ${cfg.metrica ? "mini:hidden" : ""}`}>{semQuebraNoNumero(p.linha)}</p>
       {cfg.metrica && (
         <p className="mt-2.5 flex items-baseline gap-3">
-          <span className="text-xl leading-tight font-semibold whitespace-nowrap tabular-nums">{p.metrica.valor}</span>
-          <span className="text-2xs leading-snug text-ink/75">{p.metrica.rotulo}</span>
+          <span className="text-xl leading-tight font-semibold whitespace-nowrap tabular-nums">{(p.simples ?? p.metrica).valor}</span>
+          <span className="text-2xs leading-snug text-ink/75">{(p.simples ?? p.metrica).rotulo}</span>
         </p>
       )}
       <p className="mt-2 text-2xs font-medium text-ink/75 apertada:hidden">{p.stack.slice(0, 3).join(" · ")}</p>

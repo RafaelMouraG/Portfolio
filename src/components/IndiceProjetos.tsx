@@ -58,6 +58,7 @@ function Linha({
   atual: boolean;
   abre?: boolean;
 }) {
+  const metrica = p.simples ?? p.metrica;
   const corpo = abre ? "text-[clamp(1.35rem,2.4vw,2rem)] tracking-[-0.015em]" : "text-xl";
   return (
     <li className="border-b border-paper-hi/20">
@@ -80,8 +81,8 @@ function Linha({
         <span className={`max-w-[62ch] leading-snug text-paper-hi/80 ${abre ? "text-lg" : "text-base"}`}>{p.linha}</span>
         {/* Resultado medido, como está nos dados do projeto. */}
         <span className="mt-2 flex flex-col sm:col-start-3 sm:mt-0 lg:col-start-auto lg:text-right">
-          <span className={`leading-tight font-semibold tabular-nums ${corpo}`}>{p.metrica.valor}</span>
-          <span className="text-sm leading-snug text-balance text-paper-hi/65">{comPontoNoFim(p.metrica.rotulo)}</span>
+          <span className={`leading-tight font-semibold tabular-nums ${corpo}`}>{metrica.valor}</span>
+          <span className="text-sm leading-snug text-balance text-paper-hi/65">{comPontoNoFim(metrica.rotulo)}</span>
         </span>
       </Link>
     </li>
