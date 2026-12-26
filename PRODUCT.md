@@ -8,17 +8,17 @@ web
 
 ## Users
 
-Primary: hiring managers and technical leads filling **forward-deployed engineer (FDE)** and **backend** roles (internship / junior level). They arrive from a CV, LinkedIn or a referral, decide in about 30 seconds whether to keep reading, and then, if interested, dig into one or two projects to judge real engineering depth.
+Primary: hiring managers and technical leads filling **forward-deployed engineer (FDE)** and **full-stack** roles (internship / junior level). They arrive from a CV, LinkedIn or a referral, decide in about 30 seconds whether to keep reading, and then, if interested, dig into one or two projects to judge real engineering depth.
 
 Secondary: recruiters screening non-technically (need name, level, location, availability, CV in seconds); data/AI-in-agro reviewers arriving via the data CV (`?lente=dados`).
 
 ## Product Purpose
 
-Personal portfolio of Rafael Ganascini de Moura (Rafael Moura). It exists to get him hired into FDE or backend work by showing real systems built for real people and the engineering judgement behind them. Success: a visitor can answer "who is this, what level, what has he shipped, how do I reach him" within the first screen, and a tech lead finds enough depth in a case page to want an interview.
+Personal portfolio of Rafael Ganascini de Moura (Rafael Moura). It exists to get him hired into FDE or full-stack work by showing real systems built for real people and the engineering judgement behind them. Success: a visitor can answer "who is this, what level, what has he shipped, how do I reach him" within the first screen, and a tech lead finds enough depth in a case page to want an interview.
 
 ## Positioning
 
-A software engineering student (PUC Minas, 6th semester, graduating Dec 2027; Java intern at Business Tec) who grew up on his family's soybean farm (Fazenda Moura) in western Bahia, and whose projects span real physical scales: a 10 cm soybean leaf (AtlasLeaf), the 1 m shop counter of a real client (Hortifruti Santa Luzia), a 12 km farm road (Rodagem), and a satellite orbiting at 786 km (argos-ndvi), plus meta/tooling work at scale "0". No neighbouring portfolio can truthfully claim that range or that origin.
+A software engineering student (PUC Minas, 6th semester, graduating Dec 2027; full-stack intern, Java and Angular, at Business Tec) who grew up on his family's soybean farm (Fazenda Moura) in western Bahia, and whose projects span real physical scales: a 10 cm soybean leaf (AtlasLeaf), the 1 m shop counter of a real client (Hortifruti Santa Luzia), a 12 km farm road (Rodagem), and a satellite orbiting at 786 km (argos-ndvi), plus meta/tooling work at scale "0". No neighbouring portfolio can truthfully claim that range or that origin.
 
 Confirmed by owner: the honesty/metric-correction angle (AtlasLeaf 98.5% → 95%) is **not** part of the headline positioning; it stays inside the relevant case page.
 

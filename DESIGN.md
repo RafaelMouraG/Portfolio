@@ -161,7 +161,7 @@ The pictures carry the colour. The interface uses the old neutrals plus black, a
 
 ### Hierarchy
 - **Name display** (600, clamp(3rem, min(11vw, 16svh), 9rem), 0.9, −0.035em): "Rafael Moura" on the first screen, broken over two lines and pulled 0.055em left so the stems line up with the text column. The only text this big. It overrides the usual 6rem display cap because the brief asks for the name to dominate.
-- **Role line** (500, clamp(1.35rem, 2.4vw, 2rem)): what he does, under the name ("Desenvolvedor backend, Java e Python"). Not a slogan.
+- **Role line** (500, clamp(1.35rem, 2.4vw, 2rem)): what he does, under the name ("Desenvolvedor full stack, Java e TypeScript"). Not a slogan.
 - **Headline** (600, clamp(2rem, min(4.6vw, 8.5svh), 4rem), 1.02, −0.025em, balanced): one per screen, a short statement ("Dois lugares, 893 km em linha reta.").
 - **Lede** (400, 1rem → 1.125rem, 1.375, max 34ch): the one sentence under a headline. The leaf stop's lede holds the only italic word in the system.
 - **Body** (400, 1.125rem, 1.65, max 62–68ch): long reading on case pages, on paper or black.

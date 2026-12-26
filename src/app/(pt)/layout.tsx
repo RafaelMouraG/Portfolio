@@ -6,7 +6,7 @@ import { Documento } from "@/components/Documento";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${perfil.nome} — Backend, FDE & IA Aplicada`,
+    default: `${perfil.nome} — Full stack, FDE & IA Aplicada`,
     template: `%s — ${perfil.nome}`,
   },
   description: perfil.posicionamento,

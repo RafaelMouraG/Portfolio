@@ -6,11 +6,11 @@ export const perfilEn: Perfil = {
   serial: "FU-01",
 
   posicionamento:
-    "Software engineering, backend, and applied AI — from messy manual operations to production systems.",
+    "Full-stack software engineering and applied AI — from messy manual operations to production systems.",
 
   tese: {
     forte: "From real problems to live software.",
-    suave: "Backend systems, integrations, and practical AI built for daily use.",
+    suave: "From the backend to the screen, with integrations and practical AI built for daily use.",
   },
 
   origemLinha:
@@ -19,7 +19,7 @@ export const perfilEn: Perfil = {
   statusLinha: "Intern at Business Tec · PUC Minas",
   focoVagas: "Open to software engineering and forward-deployed engineer (FDE) roles.",
   abertura: {
-    papel: "Backend developer, Java and Python",
+    papel: "Full-stack developer, Java and TypeScript",
     quem: "Intern at Business Tec and third-year Software Engineering student at PUC Minas, in Belo Horizonte, Brazil.",
     prova: {
       texto: "At a real produce store, our system cut bank reconciliation from about",
@@ -34,20 +34,20 @@ export const perfilEn: Perfil = {
   estagioAtual: {
     etiqueta: "Current role",
     empresa: "Business Tec",
-    papel: "Java Software Engineering Intern · remote",
+    papel: "Full-stack Development Intern, Java and Angular · remote",
     periodo: "Aug 2026 – Aug 2027",
     resumo30s:
-      "Working on the company’s live Java portals: I documented Portal Useligas and now unify login and permissions across separate portals.",
+      "Working on the back end and front end of the company’s live systems, in Java and Angular: I documented Portal Useligas and now unify login and permissions across separate portals.",
     detalhe3min:
       "Day-to-day work inside an active legacy codebase (JSF, PrimeFaces, Hibernate, Tomcat), untangling workflows spread across separate portals and aligning access rules without disrupting existing operators.",
     notaLossless:
-      "Also ramping up on Angular and TypeScript on the job. Legacy code teaches a discipline greenfield repos skip: before rewriting any screen, document the contract and lock down the auth boundary.",
+      "On the front end, I work with Angular and TypeScript. Legacy code teaches a discipline greenfield repos skip: before rewriting any screen, document the contract and lock down the auth boundary.",
     entregas: [
       "Technical documentation for Portal Useligas",
       "Unified login & permissions across portals",
       "Production Java web maintenance and features",
     ],
-    stack: ["Java", "JSF", "PrimeFaces", "Hibernate", "Tomcat", "Angular"],
+    stack: ["Java", "Angular", "TypeScript", "JSF", "PrimeFaces", "Hibernate", "Tomcat"],
   },
 
   sobreTitulo: "I’d rather measure right than polish a vanity metric.",
@@ -70,8 +70,8 @@ export const perfilEn: Perfil = {
       itens: ["PyTorch", "ONNX", "Sentinel-2 / STAC", "GeoTIFF (COG)", "QGIS"],
     },
     {
-      grupo: "Clients & systems",
-      itens: ["Rust (GPUI)", "Flutter / SQLite", "JSF / PrimeFaces", "TypeScript (learning)"],
+      grupo: "Front end, apps & desktop",
+      itens: ["TypeScript", "Angular", "Next.js / React", "Flutter / SQLite", "JSF / PrimeFaces", "Rust (GPUI)"],
     },
   ],
 
@@ -88,7 +88,7 @@ export const perfilEn: Perfil = {
   ],
 
   experiencia: [
-    { local: "Business Tec", papel: "Java web intern, docs & unified auth", periodo: "Aug 2026 – now" },
+    { local: "Business Tec", papel: "full-stack internship, Java and Angular", periodo: "Aug 2026 – now" },
     { local: "Hortifruti Santa Luzia", papel: "backend & integrations · real client (team of 6)", periodo: "project" },
     { local: "Ávila Lótus", papel: "1st real client · 26 functional requirements", periodo: "project" },
     { local: "PUC Minas", papel: "B.Sc. in Software Engineering", periodo: "2024 – 2027" },
@@ -218,7 +218,7 @@ export const perfilEn: Perfil = {
     ],
     agentesTitulo: "Agent transparency",
     agentesTexto:
-      "I’m still early in my TypeScript/frontend curve — my home turf is Java and Python backend, data, and requirements engineering. This site was built and iterated with coding agents (inside Orca) from my own curation, real repositories, and strict verification of every published number. Nothing here is inflated or fabricated.",
+      "I started on the backend, in Java and Python. Today I’m full stack: Angular at my internship and Next.js in Rodagem. This site was built and iterated with coding agents (inside Orca) from my own curation, real repositories, and strict verification of every published number. Nothing here is inflated or fabricated.",
     enkiNota:
       "Slot reserved for the real CSV/Wrapped snapshot exported directly from Enki (local SQLite). Rather than fabricating pomodoro counts, it stays visibly pending until the session export is attached.",
     bandas: [

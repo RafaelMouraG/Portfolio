@@ -134,8 +134,8 @@ export function Rodape({
             {!compacto && (
               <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-2">
                 {pt
-                  ? "Procuro vagas de backend e de forward-deployed engineer. Também gosto de conversar sobre agro, dados de satélite e IA que funciona no dia a dia."
-                  : "I'm looking for backend and forward-deployed engineer roles, and I'm always up for talking about agriculture, satellite data and AI that works day to day."}
+                  ? "Procuro vagas de desenvolvedor full stack e de forward-deployed engineer. Também gosto de conversar sobre agro, dados de satélite e IA que funciona no dia a dia."
+                  : "I'm looking for full-stack and forward-deployed engineer roles, and I'm always up for talking about agriculture, satellite data and AI that works day to day."}
               </p>
             )}
             <a

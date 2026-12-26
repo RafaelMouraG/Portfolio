@@ -79,11 +79,11 @@ export const perfil: Perfil = {
   serial: "FU-01",
 
   posicionamento:
-    "Engenharia de software, backend e IA aplicada — do processo manual com cliente real ao sistema em produção.",
+    "Engenharia de software full stack e IA aplicada — do processo manual com cliente real ao sistema em produção.",
 
   tese: {
     forte: "Do problema real ao sistema no ar.",
-    suave: "Backend, integrações e IA feita para funcionar no dia a dia.",
+    suave: "Do backend à tela, com integrações e IA feitas para funcionar no dia a dia.",
   },
 
   origemLinha:
@@ -92,7 +92,7 @@ export const perfil: Perfil = {
   statusLinha: "Estagiário na Business Tec · PUC Minas",
   focoVagas: "Aberto a oportunidades em desenvolvimento e engenharia de campo (FDE).",
   abertura: {
-    papel: "Desenvolvedor backend, Java e Python",
+    papel: "Desenvolvedor full stack, Java e TypeScript",
     quem: "Estagiário na Business Tec e aluno do 6º período de Engenharia de Software na PUC Minas, em Belo Horizonte.",
     prova: {
       texto: "Num hortifruti real, nosso sistema baixou a conciliação bancária de cerca de",
@@ -107,20 +107,20 @@ export const perfil: Perfil = {
   estagioAtual: {
     etiqueta: "Trabalho atual",
     empresa: "Business Tec",
-    papel: "Estagiário de Desenvolvimento Java · remoto",
+    papel: "Estagiário de desenvolvimento full stack, Java e Angular · remoto",
     periodo: "ago/2026 – ago/2027",
     resumo30s:
-      "Atuo nos sistemas Java da empresa: escrevi a documentação do Portal Useligas e hoje unifico o login e as permissões entre diferentes portais.",
+      "Atuo no backend e no front dos sistemas da empresa, em Java e Angular: escrevi a documentação do Portal Useligas e hoje unifico o login e as permissões entre diferentes portais.",
     detalhe3min:
       "Rotina de engenharia dentro de base legada real (JSF, PrimeFaces, Hibernate e Tomcat), mapeando fluxos que antes viviam espalhados entre portais e alinhando regras de acesso sem interromper quem já usa o sistema.",
     notaLossless:
-      "Também venho evoluindo em Angular e TypeScript no estágio. Trabalhar com legado ensina disciplina que projeto verde não dá: antes de reescrever qualquer tela, documente o contrato e proteja a fronteira de autenticação.",
+      "No front, trabalho com Angular e TypeScript. Trabalhar com legado ensina disciplina que projeto verde não dá: antes de reescrever qualquer tela, documente o contrato e proteja a fronteira de autenticação.",
     entregas: [
       "Documentação técnica do Portal Useligas",
       "Unificação de login e permissões entre portais",
       "Manutenção e evolução Java web em produção",
     ],
-    stack: ["Java", "JSF", "PrimeFaces", "Hibernate", "Tomcat", "Angular"],
+    stack: ["Java", "Angular", "TypeScript", "JSF", "PrimeFaces", "Hibernate", "Tomcat"],
   },
 
   sobreTitulo: "Prefiro medir certo a mostrar um número bonito.",
@@ -143,8 +143,8 @@ export const perfil: Perfil = {
       itens: ["PyTorch", "ONNX", "Sentinel-2 / STAC", "GeoTIFF (COG)", "QGIS"],
     },
     {
-      grupo: "Clientes & sistemas",
-      itens: ["Rust (GPUI)", "Flutter / SQLite", "JSF / PrimeFaces", "TypeScript (em evolução)"],
+      grupo: "Front, apps & desktop",
+      itens: ["TypeScript", "Angular", "Next.js / React", "Flutter / SQLite", "JSF / PrimeFaces", "Rust (GPUI)"],
     },
   ],
 
@@ -161,7 +161,7 @@ export const perfil: Perfil = {
   ],
 
   experiencia: [
-    { local: "Business Tec", papel: "estágio em Java web, doc e unificação de acesso", periodo: "ago/2026 – atual" },
+    { local: "Business Tec", papel: "estágio full stack, Java e Angular", periodo: "ago/2026 – atual" },
     { local: "Hortifruti Santa Luzia", papel: "backend e integrações · cliente real (equipe de 6)", periodo: "projeto" },
     { local: "Ávila Lótus", papel: "1º cliente real · 26 requisitos funcionais", periodo: "projeto" },
     { local: "PUC Minas", papel: "Bacharelado em Engenharia de Software", periodo: "2024 – 2027" },
@@ -291,7 +291,7 @@ export const perfil: Perfil = {
     ],
     agentesTitulo: "Transparência sobre agentes",
     agentesTexto:
-      "Eu me considero iniciante em TypeScript/frontend — meu chão é backend em Java e Python, dados e engenharia de requisitos. Este site foi construído e iterado com auxílio de agentes de programação (no fluxo do Orca), partindo da minha curadoria, dos meus repositórios reais e de revisão crítica de cada métrica publicada. Nenhum número aqui foi inflado ou inventado.",
+      "Comecei pelo backend, em Java e Python. Hoje sou full stack: Angular no estágio e Next.js no Rodagem. Este site foi construído e iterado com auxílio de agentes de programação (no fluxo do Orca), partindo da minha curadoria, dos meus repositórios reais e de revisão crítica de cada métrica publicada. Nenhum número aqui foi inflado ou inventado.",
     enkiNota:
       "Espaço reservado para o snapshot CSV/Wrapped exportado diretamente do Enki (SQLite local). Em vez de inventar uma contagem falsa de pomodoros, o bloco fica marcado como pendente até plugar o export real da sessão.",
     bandas: [

@@ -138,7 +138,7 @@ export const projetos: Projeto[] = [
     destaque: true,
     status: "em evolução",
     contexto: "solo c/ agentes no Orca",
-    papel: "Arquitetura, requisitos, casos de uso, contrato OpenAPI, coordenação multi-agente e validação.",
+    papel: "Full stack: API em Spring Boot, painel em Next.js e app em Flutter. Também requisitos, contrato OpenAPI, validação e coordenação dos agentes.",
     fronteiras: ["SQLite offline-first", "Sync idempotente", "OpenAPI único", "Isolamento por perfil"],
     linha:
       "Gestão de caminhão entre fretes para terceiros e transporte interno na fazenda — feito para rodar sem sinal.",

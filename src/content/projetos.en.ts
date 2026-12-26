@@ -70,7 +70,7 @@ export const projetosEn: Projeto[] = [
     destaque: true,
     status: "in active development",
     contexto: "solo w/ Orca agents",
-    papel: "Architecture, requirements, use cases, OpenAPI contract, multi-agent orchestration, and validation.",
+    papel: "Full stack: Spring Boot API, Next.js dashboard and Flutter app. Also requirements, OpenAPI contract, validation and coordinating the agents.",
     fronteiras: ["SQLite offline-first", "Idempotent sync", "Single OpenAPI", "Role isolation"],
     linha:
       "Truck fleet and settlement platform split between third-party freight and internal farm hauling — built to run offline.",
