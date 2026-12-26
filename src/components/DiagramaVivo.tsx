@@ -297,13 +297,16 @@ function LlmBench({ t }: { t: Rotulos }) {
   );
 }
 
-// 0 · Enki: anel de foco + barra de onda/música + SQLite
+// 0 · Enki: tanque que esvazia no foco + barra de onda/música + SQLite
 function Enki({ t }: { t: Rotulos }) {
   const barras = [10, 22, 16, 28, 12, 24, 18, 14];
   return (
     <>
-      <circle className="d-soft" cx="152" cy="120" r="46" />
-      <circle className="d-anel" cx="152" cy="120" r="46" transform="rotate(-90 152 120)" />
+      <rect x="106" y="112" width="92" height="54" fill="var(--screen-sig)" opacity="0.28">
+        <animate attributeName="y" values="80;160;160;80" keyTimes="0;0.8;0.85;1" dur="9s" repeatCount="indefinite" />
+        <animate attributeName="height" values="86;6;6;86" keyTimes="0;0.8;0.85;1" dur="9s" repeatCount="indefinite" />
+      </rect>
+      <rect className="d-line" x="106" y="74" width="92" height="92" />
       <text className="d-lbl" x="152" y="117" textAnchor="middle" style={{ fontSize: "14px", fill: "var(--screen-ink)" }}>
         {t.foco}
       </text>
@@ -337,7 +340,7 @@ function Enki({ t }: { t: Rotulos }) {
           </rect>
         ))}
       </g>
-      <text className="d-lbl" x="352" y="94">{t.musica}</text>
+      <text className="d-lbl" x="343" y="94">{t.musica}</text>
 
       {/* SQLite heatmap */}
       <rect className="d-line" x="248" y="130" width="166" height="48" />

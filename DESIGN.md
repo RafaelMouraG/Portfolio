@@ -240,6 +240,12 @@ After the index, on the same black: his own line as the headline ("Prefiro medir
 ### Contacts (end)
 Email, LinkedIn, GitHub and CV as underlined links at 1.125rem, then a small ruled row: full name, Agora, Sobre o site, Buscar (⌘K), the other language, back to top.
 
+### Architecture diagram (case pages)
+"O sistema por dentro": one drawing per project, from the spec in `src/content/arquiteturas.ts`, rendered on the server as inline SVG by `Arquitetura.tsx`. Sheet-white boxes with a 1px border inside sunken groups, 1.5px ink arrows with right angles, Archivo at 13px or more. The only colour is in the product icons (`public/arquitetura/`, original brand colours). Each box says in plain words what the part does; technology names come after. From 1024px it is shown at its natural 904px; below that, the same content is a list, and the drawing opens on request and scrolls sideways inside its own frame. Draw only what exists in the project's code, and say in the caption what was left out.
+
+### Plain words outside the case
+On the plates, the index and link previews, machine-learning, AI and satellite projects say what they do for someone, in the description and in the result, with no model, metric or format names (`linha` and `simples` in `projetos.ts`). The stack line still lists the tools. The technical version (`abertura`, `resumo`, `metrica`) belongs to the case page.
+
 ### Reserved slot
 A dashed square where a real picture will go, with one sentence saying what it will show and when. The descent has none left; the case pages still use it (Hortifruti's redacted screenshots and quotes).
 

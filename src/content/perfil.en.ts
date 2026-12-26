@@ -177,14 +177,14 @@ export const perfilEn: Perfil = {
         escala: "786 km",
         titulo: "Geoprocessing, Software Testing & Measurement",
         detalhe:
-          "Wrapping up the term with argos-ndvi (Sentinel-2 L2A / STAC / COG) alongside Software Testing, Measurement & Experimentation, and Engineering Economics.",
+          "Wrapping up the term with argos-ndvi, which uses satellite images to show where a crop is weakest, alongside Software Testing, Measurement & Experimentation, and Engineering Economics.",
       },
       {
         frente: "Personal builds",
         escala: "not to scale · craft",
         titulo: "Rodagem, Enki, and llm-bench",
         detalhe:
-          "Refining Rodagem’s offline-first sync workflow with supervised agents in Orca, polishing the native Rust/GPUI timer Enki, and locking down parameters for llm-bench’s official collection.",
+          "Refining Rodagem’s offline-first sync workflow with supervised agents in Orca, polishing the native Rust/GPUI timer Enki, and preparing the official run of llm-bench, which compares AI agents on the same task.",
       },
     ],
     foraDoCodigo:
@@ -204,8 +204,8 @@ export const perfilEn: Perfil = {
         detalhe: "Real routes (/ and /en, /projetos/[slug] and /en/projects/[slug]) with dedicated root layouts, html lang, canonical URLs, and cross-linked hreflang.",
       },
       {
-        item: "Diagrams & experiments",
-        detalhe: "Thin-line SMIL/CSS SVGs (paused under prefers-reduced-motion) plus 3 deterministic browser micro-experiments with zero paid backend dependency.",
+        item: "Diagrams",
+        detalhe: "Thin-line SMIL/CSS SVGs (paused under prefers-reduced-motion) plus one architecture drawing per project, as server-rendered SVG.",
       },
       {
         item: "Typography",

@@ -120,7 +120,7 @@ export const projetosEn: Projeto[] = [
       primeiraTomada:
         "Without a locked contract, parallel agents across API, web, and mobile quickly drift on field names and visibility rules. Having ContratoOpenApiTest compare — not auto-regenerate — the spec removed cross-layer drift.",
       regravariaHoje:
-        "Photo uploads, receipt OCR, and checklists in the mobile app are still unhooked (explicitly tracked in the backlog). Next priority is a supervised physical-device pilot on a real route before expanding analytics screens.",
+        "I would put a supervised physical-device pilot on a real route ahead of expanding the analytics screens.",
     },
   },
   {
@@ -136,7 +136,7 @@ export const projetosEn: Projeto[] = [
     papel: "Backend: user module, async notifications, AI assistant, and k6 load test suite.",
     fronteiras: ["RabbitMQ fanout", "SSE & FCM", "Function calling", "Redis DTO cache"],
     linha:
-      "Production reading social network. Owned identity, async notifications, AI assistant, and k6 load testing.",
+      "A reading social network in production. I built the user side, the notifications, the load tests and an assistant that creates shelves and communities when a reader asks.",
     abertura:
       "A reading social network in production, where I owned identity, async notifications, the AI assistant and load testing.",
     resumo:
@@ -161,7 +161,6 @@ export const projetosEn: Projeto[] = [
       repo: "https://github.com/RafaelMouraG/biblioo",
       demo: "https://biblioo-rust.vercel.app/",
     },
-    experimento: "biblioo",
     case: {
       realidade:
         "A reading social network hides serious backend demands: social auth, follow graphs, full-text search, notifications that cannot vanish across web and mobile, and an AI assistant that performs real platform actions.",
@@ -192,9 +191,13 @@ export const projetosEn: Projeto[] = [
     papel: "Full pipeline: dataset curation, domain splits, PyTorch training, ONNX export, and evaluation.",
     fronteiras: ["Camera split", "Leakage probe", "ONNX Runtime", "Threshold abstention"],
     linha:
-      "Tells a healthy soybean leaf from five diseases and potassium deficiency. A linear probe proved 98.5% was camera leakage; I rebuilt evaluation and training.",
+      "You photograph a soybean leaf and it tells you whether it is healthy, has one of five diseases or lacks potassium. When unsure, it says so instead of guessing.",
     abertura:
       "A soybean leaf-disease classifier, rebuilt after a probe proved its 98.5% was measuring the camera, not the leaf.",
+    simples: {
+      valor: "95.3%",
+      rotulo: "correct, averaged over its seven possible answers, on photos from a phone it had never seen",
+    },
     resumo:
       "Field-oriented soybean leaf classifier with seven classes: five diseases, potassium deficiency and healthy leaf (EfficientNet-V2-S, PyTorch, ONNX). Evaluated on a camera never seen in training, abstaining below a calibrated threshold.",
     legenda: "below the calibrated threshold (0.565), the model abstains for human review",
@@ -208,11 +211,10 @@ export const projetosEn: Projeto[] = [
         { rotulo: "v2.0 fine-tune (Moto)", valor: "95.3%", destaque: true },
       ],
     },
-    stack: ["Python", "PyTorch", "EfficientNet-V2-S", "ONNX", "Streamlit", "ROCm / CUDA"],
+    stack: ["Python", "PyTorch", "ONNX", "EfficientNet-V2-S", "Streamlit", "ROCm / CUDA"],
     links: {
       repo: "https://github.com/RafaelMouraG/AtlasLeaf",
     },
-    experimento: "atlasleaf",
     case: {
       realidade:
         "In soybean farming, catching foliar disease early governs spraying decisions and yield. My first version hit 98.5% validation accuracy and collapsed on the first photo from outside the dataset.",
@@ -243,8 +245,12 @@ export const projetosEn: Projeto[] = [
     papel: "FastAPI service, QGIS export CLI, partial COG reader, and agronomic rules.",
     fronteiras: ["STAC Earth Search", "COG range requests", "SCL cloud mask", "SIRGAS 2000 / UTM"],
     linha:
-      "Sentinel-2 L2A NDVI microservice & CLI: reads only the plot pixels via range requests and skips cloudy scenes before fetching bands.",
+      "Shows, from satellite images, which part of a field has the weakest crop. If clouds cover the field, it skips that image.",
     abertura: "Reads only the plot’s pixels from Sentinel-2 and drops a cloudy scene before downloading its bands.",
+    simples: {
+      valor: "just the plot",
+      rotulo: "is downloaded from the satellite, not the whole image",
+    },
     resumo:
       "Python service analyzing agricultural plot vigor (GeoJSON) from Sentinel-2 L2A imagery, with SCL cloud masking, hectare management zoning, time series, and QGIS-ready exports.",
     legenda: "reads SCL first; if the plot is clouded out, skips B04/B08 download",
@@ -256,7 +262,6 @@ export const projetosEn: Projeto[] = [
     links: {
       repo: "https://github.com/RafaelMouraG/argos-ndvi",
     },
-    experimento: "argos-ndvi",
     case: {
       realidade:
         "Downloading full Sentinel-2 tiles to monitor a single field wastes bandwidth, disk, and time — and raw pixel-by-pixel NDVI without cloud masking or speckle cleanup produces maps no operator can act on.",
@@ -287,7 +292,13 @@ export const projetosEn: Projeto[] = [
     papel: "GQM experimental design, isolated Docker runner, allowlist proxy, contract, and automated grader.",
     fronteiras: ["35 S/V/U checks", "Isolated container", "Token normalization", "Proxy allowlist"],
     linha:
+      "Gives several AI coding agents the same programming task and checks what each one delivered with the same tests.",
+    abertura:
       "Exploratory benchmark evaluating full coding-agent setups (model + harness + skills) against 35 automated acceptance checks.",
+    simples: {
+      valor: "35 tests",
+      rotulo: "run automatically on every delivery · pilot on 2026-09-24",
+    },
     resumo:
       "GQM protocol and execution harness comparing coding agents building an HTTP API from scratch inside isolated containers, with frozen tarball deliveries, audited proxy traffic, and 35 automated checks.",
     legenda: "same frozen contract; the external grader scores S / V / U",
@@ -437,60 +448,84 @@ export const projetosEn: Projeto[] = [
     papel: "Design, state machine, native Rust/GPUI interface, SQLite schema, and macOS/Linux OS hooks.",
     fronteiras: ["Vulkan & Metal", "NSGlassEffectView", "Force Touch", "MPRIS / AppleScript"],
     linha:
-      "Native desktop focus app for macOS and Ubuntu written in Rust with GPUI (Zed’s UI engine), featuring Liquid Glass, SQLite, and focus music Wrapped.",
+      "A focus app for macOS and Ubuntu where the window is a tank of water: the level is the time left. Native, in Rust.",
     resumo:
-      "Native pomodoro timer in Rust and GPUI for macOS (Apple Silicon) and Ubuntu, bundling tasks, stats, login-free media controls (AppleScript/MPRIS), haptic feedback, and a Wrapped view of tracks played during focus sessions.",
+      "Native pomodoro timer in Rust and GPUI for macOS (Apple Silicon) and Ubuntu. Focus drains a tank of water, pausing freezes it and a break fills it up again. It bundles tasks, stats, login-free media controls (AppleScript/MPRIS), haptic feedback, and a Wrapped view of tracks played during focus sessions.",
     legenda: "focus cycles, tasks, and local playback logged in sync-ready SQLite",
     metrica: {
       valor: "Rust · GPUI",
       rotulo: "macOS (Metal) + Ubuntu (Vulkan) · fully native",
     },
-    stack: ["Rust", "GPUI", "SQLite", "Vulkan", "Metal", "MPRIS", "AppleScript"],
+    stack: ["Rust", "GPUI", "wgpu", "SQLite", "Vulkan", "Metal", "MPRIS", "AppleScript"],
     links: {
       repo: "https://github.com/RafaelMouraG/Enki",
     },
     capturas: [
       {
-        src: "/casos/enki-ubuntu.webp",
-        alt: "The Enki timer on Ubuntu, in the light theme",
-        legenda: "The same timer on Ubuntu, in the light theme. Screenshots from the Enki repository.",
-        largura: 1280,
+        src: "/casos/enki-descanso.webp",
+        alt: "Enki on a short break: it rains and the green water rises",
+        legenda: "On a break, it rains and the tank fills up again. The screens use sample data.",
+        largura: 1200,
         altura: 800,
       },
       {
-        src: "/casos/enki-stats.webp",
-        alt: "Enki’s statistics screen",
+        src: "/casos/enki-pausa.webp",
+        alt: "Enki paused, with the water surface frozen",
+        legenda: "Paused, the water freezes.",
         largura: 1200,
-        altura: 799,
+        altura: 800,
       },
       {
-        src: "/casos/enki-mini.webp",
-        alt: "Enki’s mini mode, a small window floating over the others",
+        src: "/casos/enki-estatisticas.webp",
+        alt: "Enki statistics: focus today, streak, last 7 days and last 6 months",
+        legenda: "The last 7 days are tubes that fill up; the last 6 months, bubbles.",
         largura: 1200,
-        altura: 336,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-wrapped.webp",
+        alt: "Enki Wrapped, with the month’s most played artist and tracks",
+        legenda: "Wrapped shows what played during focus.",
+        largura: 1200,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-mini-agua.webp",
+        alt: "Enki’s mini mode, during focus and on a short break",
+        legenda: "Mini mode: the same water in a small window.",
+        largura: 1200,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-ubuntu-agua.webp",
+        alt: "Enki on Ubuntu during a focus session",
+        legenda: "The same app on Ubuntu.",
+        largura: 1176,
+        altura: 776,
       },
     ],
     case: {
       realidade:
         "I split my week between a MacBook for my internship and Ubuntu on my desktop, and wanted a focus app that felt genuinely fast and crafted on both — without shipping an entire Electron browser just to run a timer and see what’s playing.",
       fronteiraFeia:
-        "True native cross-platform code bites at OS edges: Wayland blocks self-promoted always-on-top windows; GNOME tray icons rely on StatusNotifierItem; macOS 26 exposes native Liquid Glass (NSGlassEffectView) and Force Touch haptics, while Linux needs custom translucent surface rendering.",
+        "True native cross-platform code bites at OS edges: Wayland blocks self-promoted always-on-top windows; GNOME tray icons rely on StatusNotifierItem; macOS 26 exposes native Liquid Glass (NSGlassEffectView) and Force Touch haptics, which Linux does not have.",
       arquitetura:
-        "Pure, unit-tested state machine for timer transitions (timer.rs). SQLite storage modeled with UUIDs, updated_at timestamps, and soft deletes (sync-ready without destructive migrations) plus CSV export. Login-free “now playing” via AppleScript (macOS) and MPRIS (Linux), feeding a Wrapped breakdown of tracks played while focusing. Dedicated packaging scripts (bundle-macos.sh, install-macos.sh, install-linux.sh) and ENKI_DEBUG_* flags for deterministic screenshots.",
+        "Pure, unit-tested state machine for timer transitions (timer.rs). The water and the glass are a wgpu scene with its own simulation and shaders, drawn on a thread separate from the interface. SQLite storage modeled with UUIDs, updated_at timestamps, and soft deletes (sync-ready without destructive migrations) plus CSV export. Login-free “now playing” via AppleScript (macOS) and MPRIS (Linux), feeding a Wrapped breakdown of tracks played while focusing. Dedicated packaging scripts (bundle-macos.sh, install-macos.sh, install-linux.sh) and ENKI_DEBUG_* flags for deterministic screenshots.",
       resultado:
-        "Lightweight app rendering via Metal on macOS and Vulkan on Ubuntu, complete keyboard shortcuts, floating mini-mode, accent extraction from wallpaper, 6-month heatmap, and checks via cargo test / cargo clippy.",
+        "Lightweight app rendering via Metal on macOS and Vulkan on Ubuntu, complete keyboard shortcuts, floating mini-mode, accent extraction from wallpaper, 6-month history, and checks via cargo test / cargo clippy.",
     },
     notas: {
       primeiraTomada:
         "Assuming window behaviors (like floating mini-mode) behave identically across macOS, X11, and Wayland breaks fast. Documenting Wayland’s limitation and building a dedicated Linux glass fallback kept the experience honest.",
       regravariaHoje:
-        "Publish automated CI releases for .dmg and .deb artifacts and turn on cross-machine sync between my MacBook and LarpMachine using the UUIDs and tombstones already in SQLite.",
+        "Sign the app with an Apple developer account, since macOS now needs a terminal command before the first launch, and turn on cross-machine sync between my MacBook and LarpMachine using the UUIDs and tombstones already in SQLite.",
     },
     aprofundamento: [
       {
         titulo: "What’s inside",
         paragrafos: [
-          "A timer with a progress ring and configurable cycles: focus, short break and a long break every N focus sessions, with presets, a +5 min extension and optional auto-start. Tasks with pomodoro estimates (you can type ~N in the name), inline editing and automatic counting when a focus session ends. Statistics with today’s focus, the day streak, the record, charts for the last 7 days and a 6-month heatmap, plus CSV export.",
+          "The clock is the water: dragging the level while the timer is stopped changes the duration, and it reacts to the mouse, to clicks and to the window moving. Anyone who prefers the progress ring can switch back in the settings. At the bottom of the tank there is one pearl for each pomodoro in the daily goal.",
+          "A timer with configurable cycles: focus, short break and a long break every N focus sessions, with presets, a +5 min extension and optional auto-start. Tasks with pomodoro estimates (you can type ~N in the name), inline editing and automatic counting when a focus session ends. Statistics with today’s focus, the day streak, the record, charts for the last 7 days and the last 6 months, plus CSV export.",
           "Wrapped closes the loop: a look back at the most played tracks and artists per period (7 days, month, year or all time), with a filter for what played during focus.",
         ],
       },
@@ -503,14 +538,14 @@ export const projetosEn: Projeto[] = [
       {
         titulo: "Where macOS and Ubuntu part ways",
         paragrafos: [
-          "On macOS 26 or newer, the floating sidebar, the cards and the timer controls use the system’s Liquid Glass (NSGlassEffectView), which refracts the background image. On Ubuntu and older macOS the app draws the glass itself: translucent surfaces with a lit edge. On a Force Touch trackpad, the timer buttons and switches give a tap, and the settings sliders click into each position under your finger.",
+          "The app draws the glass itself, along with the water, on both systems: it bends what is behind it and splits the colours at the edges. On Ubuntu, menus and anything that opens over the content are opaque. With the water clock turned off, macOS 26 or newer uses the system’s Liquid Glass (NSGlassEffectView). On a Force Touch trackpad, the timer buttons and switches give a tap, and the settings sliders click into each position under your finger.",
           "On GNOME with Wayland, mini mode opens as a regular window, because Wayland does not let an app keep itself always on top; the README explains how to pin it through GNOME. On X11 it floats as intended. The tray icon uses StatusNotifierItem and relies on the AppIndicator extension, which Ubuntu ships enabled.",
         ],
       },
       {
         titulo: "How it ships",
         paragrafos: [
-          "GPUI draws with Metal on macOS and Vulkan on Linux. Metal shaders are compiled at runtime, so the build does not need Xcode’s Metal Toolchain. There is no published version yet: for now you install from source, with scripts that put the app in /Applications or in the user’s application menu. The release workflow is already written and builds an ad-hoc signed .dmg for Apple Silicon, plus a .deb and a .tar.gz for Linux x86_64.",
+          "GPUI draws with Metal on macOS and Vulkan on Linux. Metal shaders are compiled at runtime, so the build does not need Xcode’s Metal Toolchain. Versions are built by GitHub Actions and published under the repository’s Releases: an ad-hoc signed .dmg for Apple Silicon, plus a .deb and a .tar.gz for Linux x86_64. Version 1.1.0 is from 2026-12-25.",
           "Settings live in a settings.json, history in an SQLite database (enki.db) and the background and cover cache in a separate directory, at each system’s standard paths. The ENKI_HOME variable puts everything in one place, which makes it possible to test without touching real data.",
         ],
       },

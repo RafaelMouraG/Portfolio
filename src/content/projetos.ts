@@ -1,6 +1,5 @@
 import type { EscalaId, LocalOrigem } from "@/lib/estado";
 
-export type ExperimentoId = "atlasleaf" | "argos-ndvi" | "biblioo";
 
 export type LinhaPiloto = {
   participante: string;
@@ -26,9 +25,13 @@ export type Projeto = {
   contexto: string;
   papel: string;
   fronteiras: string[];
+  /** O que o visitante lê fora do case (home, índice, prévia de link): o que o projeto faz. */
   linha: string;
   /** Frase única sob o título na abertura do case. Sem ela, vale `linha`. */
   abertura?: string;
+  /** Projetos de ML, IA e dados: fora do case, esta métrica entra no lugar da técnica, em
+   * português comum. O termo técnico (acurácia balanceada, COG, GQM) só aparece no case. */
+  simples?: { valor: string; rotulo: string };
   resumo: string;
   legenda: string;
   metrica: {
@@ -46,7 +49,6 @@ export type Projeto = {
   };
   /** Imagens reais do projeto; `legenda` substitui o `alt` como legenda visível. */
   capturas?: Array<{ src: string; alt: string; largura: number; altura: number; legenda?: string }>;
-  experimento?: ExperimentoId;
   tabelaPiloto?: {
     aviso: string;
     linhas: LinhaPiloto[];
@@ -178,7 +180,7 @@ export const projetos: Projeto[] = [
       fronteiraFeia:
         "Sincronização offline-first gera reenvios e conflitos quando a conexão volta; além disso, o motorista não pode receber valores de frete, comissão ou indicadores financeiros no payload de sync. Dinheiro também não aceita float nem zero inventado quando falta base de cálculo.",
       arquitetura:
-        "App Android (Flutter + Drift/SQLite com banco isolado por conta) grava primeiro localmente em fila persistida de operações idempotentes com conferência de conflitos. API em Java 25 / Spring Boot 4.1 sobre PostgreSQL 17 + Flyway, com decimais exatos, coeficientes congelados no faturamento e OpenAPI como fonte única testada pelo ContratoOpenApiTest. Painel web em Next.js 16 com sessão no servidor e revogação de aparelhos. Infra em Docker Compose com só o Caddy exposto, SeaweedFS/Cloudflare R2 e pg_dump diário (retenção 7d/4s/12m) restaurando em banco paralelo.",
+        "App Android (Flutter + Drift/SQLite com banco isolado por conta) grava primeiro localmente em fila persistida de operações idempotentes com conferência de conflitos. API em Java 25 / Spring Boot 4.1 sobre PostgreSQL 17 + Flyway, com decimais exatos, coeficientes congelados no faturamento e OpenAPI como fonte única testada pelo ContratoOpenApiTest. Painel web em Next.js 16 com sessão no servidor e revogação de aparelhos. Infra em Docker Compose com só o Caddy exposto, fotos no Cloudflare R2 (SeaweedFS nos testes) e pg_dump diário (retenção 7d/4s/12m) restaurando em banco paralelo.",
       resultado:
         "Fluxo central implementado e testado em três camadas: backend com Testcontainers reais (PostgreSQL e SeaweedFS), painel com build/lint/typecheck/Playwright E2E e app Android com fila local, viagens, abastecimentos, despesas e oficina. Conduzido com especificações formais (requisitos, casos de uso e protocolo de sync) e múltiplos agentes supervisionados no Orca.",
     },
@@ -186,7 +188,7 @@ export const projetos: Projeto[] = [
       primeiraTomada:
         "Sem contrato rígido, agentes em frentes paralelas (API, painel e app) divergem rápido em nomes de campo e regras de visibilidade. Tratar o openapi.json como contrato que o teste compara — e não regenera sozinho — cortou o ruído entre camadas.",
       regravariaHoje:
-        "Ainda faltam ações reais no app para upload de fotos, leitura de notas/cupons e checklist (já sinalizados como pendentes no backlog). Também priorizaria um piloto assistido em aparelho físico na rota real antes de abrir telas analíticas.",
+        "Priorizaria um piloto assistido em aparelho físico na rota real antes de abrir telas analíticas.",
     },
   },
   {
@@ -202,7 +204,7 @@ export const projetos: Projeto[] = [
     papel: "Backend: módulo de usuários, notificações assíncronas, assistente de IA e suíte de testes de carga.",
     fronteiras: ["RabbitMQ fanout", "SSE & FCM", "Function calling", "Redis DTO cache"],
     linha:
-      "Rede social de leitura em produção. Dono de identidade, notificações assíncronas, assistente de IA e carga em k6.",
+      "Rede social de leitura em produção. Fiz a parte de usuários, os avisos, os testes de carga e um assistente que cria estantes e comunidades quando o leitor pede.",
     abertura:
       "Rede social de leitura em produção, onde fui dono de identidade, notificações assíncronas, assistente de IA e testes de carga.",
     resumo:
@@ -227,7 +229,6 @@ export const projetos: Projeto[] = [
       repo: "https://github.com/RafaelMouraG/biblioo",
       demo: "https://biblioo-rust.vercel.app/",
     },
-    experimento: "biblioo",
     case: {
       realidade:
         "Uma rede social de leitura exige mais backend do que parece: login social, grafo de follows, busca textual, notificações que não podem sumir entre web e mobile e um assistente de IA capaz de executar ações reais dentro da plataforma.",
@@ -258,9 +259,13 @@ export const projetos: Projeto[] = [
     papel: "Pipeline completo: curadoria de datasets, splits por domínio, treino PyTorch, export ONNX e avaliação.",
     fronteiras: ["Split por câmera", "Probe de vazamento", "ONNX Runtime", "Rejeição por limiar"],
     linha:
-      "Separa folha de soja sadia de cinco doenças e da falta de potássio. Um probe provou que 98,5% era câmera; reconstruí a avaliação e o treino.",
+      "Você fotografa uma folha de soja e ele diz se ela está sadia, com uma de cinco doenças ou com falta de potássio. Na dúvida, avisa em vez de chutar.",
     abertura:
       "Classificador de doenças foliares de soja, reconstruído depois que um probe provou que os 98,5% mediam a câmera, não a folha.",
+    simples: {
+      valor: "95,3%",
+      rotulo: "de acerto, na média das sete respostas possíveis, em fotos de um celular que ele nunca tinha visto",
+    },
     resumo:
       "Classificador de folhas de soja em campo com sete classes: cinco doenças, deficiência de potássio e folha sadia (EfficientNet-V2-S, PyTorch, ONNX). Avaliado em câmera nunca vista no treino, com abstenção abaixo do limiar calibrado.",
     legenda: "abaixo do limiar calibrado (0,565), o modelo se abstém e pede revisão",
@@ -274,11 +279,10 @@ export const projetos: Projeto[] = [
         { rotulo: "v2.0 fine-tune (Moto)", valor: "95,3%", destaque: true },
       ],
     },
-    stack: ["Python", "PyTorch", "EfficientNet-V2-S", "ONNX", "Streamlit", "ROCm / CUDA"],
+    stack: ["Python", "PyTorch", "ONNX", "EfficientNet-V2-S", "Streamlit", "ROCm / CUDA"],
     links: {
       repo: "https://github.com/RafaelMouraG/AtlasLeaf",
     },
-    experimento: "atlasleaf",
     case: {
       realidade:
         "Na lavoura de soja, identificar doença foliar cedo define manejo e custo. A primeira versão bateu 98,5% na validação e desmoronou assim que recebeu foto de fora do dataset.",
@@ -309,8 +313,12 @@ export const projetos: Projeto[] = [
     papel: "Serviço FastAPI, CLI de exportação QGIS, leitura parcial de COGs e regras agronômicas.",
     fronteiras: ["STAC Earth Search", "COG range requests", "Máscara SCL", "SIRGAS 2000 / UTM"],
     linha:
-      "Microsserviço e CLI de NDVI com Sentinel-2 L2A: lê só os pixels do talhão via range request e descarta cena nublada antes de baixar bandas.",
+      "Mostra, por imagem de satélite, em que parte do talhão a lavoura está mais fraca. Imagem com nuvem em cima, ele pula.",
     abertura: "Lê do Sentinel-2 só os pixels do talhão e descarta a cena nublada antes de baixar as bandas.",
+    simples: {
+      valor: "só o talhão",
+      rotulo: "é baixado do satélite, não a imagem inteira",
+    },
     resumo:
       "Serviço Python de análise de vigor agrícola por talhão (GeoJSON) sobre Sentinel-2 L2A, com mascaramento de nuvens via SCL, zoneamento em hectares, série temporal e exportação pronta para QGIS.",
     legenda: "lê SCL primeiro; se o talhão estiver nublado, pula a cena sem baixar B04/B08",
@@ -322,7 +330,6 @@ export const projetos: Projeto[] = [
     links: {
       repo: "https://github.com/RafaelMouraG/argos-ndvi",
     },
-    experimento: "argos-ndvi",
     case: {
       realidade:
         "Baixar cenas inteiras de satélite Sentinel-2 para acompanhar um talhão de dezenas de hectares desperdiça banda, disco e tempo — e classificar NDVI pixel a pixel sem limpar nuvem nem ruído gera mapas inutilizáveis no campo.",
@@ -353,7 +360,13 @@ export const projetos: Projeto[] = [
     papel: "Desenho experimental GQM, runner Docker isolado, proxy restrito, contrato e avaliador automatizado.",
     fronteiras: ["35 checks S/V/U", "Container isolado", "Normalização de tokens", "Proxy allowlist"],
     linha:
+      "Dá a mesma tarefa de programação a vários agentes de IA e confere, com os mesmos testes, o que cada um entregou.",
+    abertura:
       "Benchmark exploratório comparando configurações completas de agentes (modelo + harness + skills) sob 35 critérios automatizados.",
+    simples: {
+      valor: "35 testes",
+      rotulo: "automáticos para cada entrega · piloto em 24/09/2026",
+    },
     resumo:
       "Infraestrutura e protocolo GQM para avaliar agentes de programação construindo uma API do zero em container isolado, com congelamento de entrega, proxy auditado e 35 requisitos de aceitação verificáveis automaticamente.",
     legenda: "mesmo contrato congelado; só o avaliador decide S / V / U",
@@ -503,60 +516,84 @@ export const projetos: Projeto[] = [
     papel: "Concepção, máquina de estados, UI nativa em Rust/GPUI, persistência SQLite e integração macOS/Linux.",
     fronteiras: ["Vulkan & Metal", "NSGlassEffectView", "Force Touch", "MPRIS / AppleScript"],
     linha:
-      "App desktop de foco para macOS e Ubuntu escrito em Rust com GPUI (framework do Zed), com Liquid Glass, SQLite e Wrapped musical.",
+      "App de foco para macOS e Ubuntu em que a janela é um tanque de água: o nível é o tempo que falta. Nativo, em Rust.",
     resumo:
-      "Timer pomodoro nativo em Rust e GPUI para macOS (Apple Silicon) e Ubuntu, integrando tarefas, estatísticas, controle de música sem login (AppleScript/MPRIS), feedback tátil e retrospectiva do que tocou durante o foco.",
+      "Timer pomodoro nativo em Rust e GPUI para macOS (Apple Silicon) e Ubuntu. O foco esvazia um tanque de água, a pausa congela e o descanso enche de novo. Integra tarefas, estatísticas, controle de música sem login (AppleScript/MPRIS), feedback tátil e retrospectiva do que tocou durante o foco.",
     legenda: "ciclos de foco, tarefas e música local gravados em SQLite pronto para sync",
     metrica: {
       valor: "Rust · GPUI",
       rotulo: "macOS (Metal) + Ubuntu (Vulkan) · 100% nativo",
     },
-    stack: ["Rust", "GPUI", "SQLite", "Vulkan", "Metal", "MPRIS", "AppleScript"],
+    stack: ["Rust", "GPUI", "wgpu", "SQLite", "Vulkan", "Metal", "MPRIS", "AppleScript"],
     links: {
       repo: "https://github.com/RafaelMouraG/Enki",
     },
     capturas: [
       {
-        src: "/casos/enki-ubuntu.webp",
-        alt: "O timer do Enki no Ubuntu, em tema claro",
-        legenda: "O mesmo timer no Ubuntu, em tema claro. Capturas de tela do repositório do Enki.",
-        largura: 1280,
+        src: "/casos/enki-descanso.webp",
+        alt: "O Enki na pausa curta: chove e a água verde sobe",
+        legenda: "No descanso, chove e o tanque enche de novo. As telas usam dados de exemplo.",
+        largura: 1200,
         altura: 800,
       },
       {
-        src: "/casos/enki-stats.webp",
-        alt: "Tela de estatísticas do Enki",
+        src: "/casos/enki-pausa.webp",
+        alt: "O Enki pausado, com a superfície da água congelada",
+        legenda: "Pausado, a água congela.",
         largura: 1200,
-        altura: 799,
+        altura: 800,
       },
       {
-        src: "/casos/enki-mini.webp",
-        alt: "Modo mini do Enki, uma janela pequena que flutua sobre as outras",
+        src: "/casos/enki-estatisticas.webp",
+        alt: "Estatísticas do Enki: foco de hoje, sequência, últimos 7 dias e últimos 6 meses",
+        legenda: "Os últimos 7 dias são tubos que enchem; os últimos 6 meses, bolhas.",
         largura: 1200,
-        altura: 336,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-wrapped.webp",
+        alt: "Wrapped do Enki, com o artista e as músicas mais ouvidos no mês",
+        legenda: "O Wrapped mostra o que tocou durante o foco.",
+        largura: 1200,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-mini-agua.webp",
+        alt: "Modo mini do Enki, em foco e em pausa curta",
+        legenda: "Modo mini: a mesma água numa janela pequena.",
+        largura: 1200,
+        altura: 800,
+      },
+      {
+        src: "/casos/enki-ubuntu-agua.webp",
+        alt: "O Enki no Ubuntu, durante um foco",
+        legenda: "O mesmo app no Ubuntu.",
+        largura: 1176,
+        altura: 776,
       },
     ],
     case: {
       realidade:
         "Eu uso MacBook no estágio e Ubuntu no desktop pessoal, e queria um app de foco realmente rápido e bonito nos dois sistemas — sem carregar um navegador Electron inteiro só para rodar um timer e ver o que está tocando.",
       fronteiraFeia:
-        "Cross-platform nativo cobra preço nas bordas do sistema operacional: Wayland não deixa janela flutuar “sempre por cima” sozinha; bandeja no GNOME depende de StatusNotifierItem; macOS 26 oferece Liquid Glass nativo (NSGlassEffectView) e Force Touch, enquanto no Linux o vidro precisa ser desenhado pelo app.",
+        "Cross-platform nativo cobra preço nas bordas do sistema operacional: Wayland não deixa janela flutuar “sempre por cima” sozinha; bandeja no GNOME depende de StatusNotifierItem; macOS 26 oferece Liquid Glass nativo (NSGlassEffectView) e Force Touch, que não existem no Linux.",
       arquitetura:
-        "Lógica do timer isolada como máquina de estados pura e testada (timer.rs). Persistência em SQLite com UUIDs, updated_at e exclusão lógica (já preparada para sincronização entre máquinas sem migração destrutiva) + exportação CSV. Integração “tocando agora” sem login nem OAuth via AppleScript (macOS) e MPRIS (Linux), alimentando uma tela de Wrapped das músicas mais ouvidas durante o foco. Scripts dedicados de empacotamento (bundle-macos.sh, install-macos.sh, install-linux.sh) e flags ENKI_DEBUG_* para capturar screenshots reprodutíveis.",
+        "Lógica do timer isolada como máquina de estados pura e testada (timer.rs). A água e o vidro são uma cena em wgpu, com simulação e shaders próprios, desenhada numa thread separada da interface. Persistência em SQLite com UUIDs, updated_at e exclusão lógica (já preparada para sincronização entre máquinas sem migração destrutiva) + exportação CSV. Integração “tocando agora” sem login nem OAuth via AppleScript (macOS) e MPRIS (Linux), alimentando uma tela de Wrapped das músicas mais ouvidas durante o foco. Scripts dedicados de empacotamento (bundle-macos.sh, install-macos.sh, install-linux.sh) e flags ENKI_DEBUG_* para capturar screenshots reprodutíveis.",
       resultado:
-        "App leve rodando com Metal no macOS e Vulkan no Ubuntu, atalhos completos de teclado, modo mini flutuante, cor de destaque extraída do papel de parede, heatmap de 6 meses e testes com cargo test / cargo clippy.",
+        "App leve rodando com Metal no macOS e Vulkan no Ubuntu, atalhos completos de teclado, modo mini flutuante, cor de destaque extraída do papel de parede, histórico de 6 meses e testes com cargo test / cargo clippy.",
     },
     notas: {
       primeiraTomada:
         "Assumir que um comportamento de janela (como modo mini flutuante) funciona igual em macOS, X11 e Wayland quebra rápido. Documentar o limite do Wayland no README e desenhar fallback próprio de vidro no Linux manteve a experiência honesta.",
       regravariaHoje:
-        "Publicar releases assinadas/automatizadas via CI para .dmg e .deb e ativar a sincronização entre MacBook e LarpMachine aproveitando os UUIDs e tombstones já modelados no SQLite.",
+        "Assinar o app com uma conta da Apple, porque hoje o macOS pede um comando no terminal antes de abrir pela primeira vez, e ativar a sincronização entre MacBook e LarpMachine aproveitando os UUIDs e tombstones já modelados no SQLite.",
     },
     aprofundamento: [
       {
         titulo: "O que tem dentro",
         paragrafos: [
-          "Timer com anel de progresso e ciclos configuráveis: foco, pausa curta e pausa longa a cada N focos, com presets, extensão de +5 min e início automático opcional. Tarefas com estimativa em pomodoros (dá para digitar ~N no nome), edição inline e contagem automática quando um foco termina. Estatísticas com o foco do dia, a sequência de dias, o recorde, gráficos dos últimos 7 dias e um heatmap de 6 meses, além de exportação em CSV.",
+          "O relógio é a água: arrastar o nível com o timer parado muda a duração, e ela reage ao mouse, ao clique e ao movimento da janela. Quem preferir volta ao anel de progresso nas configurações. No fundo do tanque há uma pérola para cada pomodoro da meta do dia.",
+          "Timer com ciclos configuráveis: foco, pausa curta e pausa longa a cada N focos, com presets, extensão de +5 min e início automático opcional. Tarefas com estimativa em pomodoros (dá para digitar ~N no nome), edição inline e contagem automática quando um foco termina. Estatísticas com o foco do dia, a sequência de dias, o recorde, gráficos dos últimos 7 dias e dos últimos 6 meses, além de exportação em CSV.",
           "O Wrapped fecha o ciclo: uma retrospectiva das músicas e dos artistas mais ouvidos por período (7 dias, mês, ano ou tudo), com filtro para mostrar só o que tocou durante o foco.",
         ],
       },
@@ -569,14 +606,14 @@ export const projetos: Projeto[] = [
       {
         titulo: "Onde macOS e Ubuntu se separam",
         paragrafos: [
-          "No macOS 26 ou mais novo, a barra lateral flutuante, os cartões e os controles do timer usam o Liquid Glass do sistema (NSGlassEffectView), que refrata a imagem de fundo. No Ubuntu e em macOS mais antigos, o vidro é desenhado pelo próprio app: superfícies translúcidas com borda iluminada. No trackpad Force Touch, os botões do timer e os interruptores dão um toque, e os sliders das configurações travam em cada posição com um clique sentido no dedo.",
+          "O vidro é desenhado pelo próprio app, junto com a água, nos dois sistemas: ele entorta o que está atrás e separa as cores nas bordas. No Ubuntu, os menus e o que abre por cima do conteúdo são opacos. Com o relógio d’água desligado, o macOS 26 ou mais novo usa o Liquid Glass do sistema (NSGlassEffectView). No trackpad Force Touch, os botões do timer e os interruptores dão um toque, e os sliders das configurações travam em cada posição com um clique sentido no dedo.",
           "No GNOME com Wayland, o modo mini abre como janela comum, porque o Wayland não deixa um app se manter sempre por cima sozinho; o README explica como fixar a janela pelo próprio GNOME. No X11, ele flutua normalmente. O ícone da bandeja usa StatusNotifierItem e depende da extensão AppIndicator, que já vem ativa no Ubuntu.",
         ],
       },
       {
         titulo: "Como é empacotado",
         paragrafos: [
-          "O GPUI desenha com Metal no macOS e com Vulkan no Linux. Os shaders Metal são compilados em tempo de execução, então o build não depende do Metal Toolchain do Xcode. Ainda não há versão publicada: por enquanto, instala-se a partir do código, com scripts que põem o app em /Applications ou no menu de aplicativos do usuário. O workflow de release já está escrito e gera um .dmg para Apple Silicon, assinado ad-hoc, e um .deb e um .tar.gz para Linux x86_64.",
+          "O GPUI desenha com Metal no macOS e com Vulkan no Linux. Os shaders Metal são compilados em tempo de execução, então o build não depende do Metal Toolchain do Xcode. As versões saem pelo GitHub Actions, na aba Releases do repositório: um .dmg para Apple Silicon, assinado ad-hoc, e um .deb e um .tar.gz para Linux x86_64. A 1.1.0 é de 25/12/2026.",
           "Configurações ficam num settings.json, o histórico num banco SQLite (enki.db) e o cache de fundos e capas num diretório à parte, nos caminhos padrão de cada sistema. A variável ENKI_HOME junta tudo num lugar só, o que permite testar sem tocar nos dados reais.",
         ],
       },

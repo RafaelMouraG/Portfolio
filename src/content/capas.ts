@@ -133,16 +133,16 @@ export const CAPAS: Record<string, Capa> = {
   },
   enki: {
     tipo: "tela",
-    src: "/casos/enki-timer.webp",
+    src: "/casos/enki-foco.webp",
     largura: 1200,
-    altura: 799,
+    altura: 800,
     alt: {
-      pt: "O timer do Enki no macOS, com imagem de fundo e a lista de tarefas",
-      en: "The Enki timer on macOS, with a background image and the task list",
+      pt: "O Enki durante um foco: a janela é um tanque de água, e o nível marca os 16 min 58 s que faltam",
+      en: "Enki during a focus session: the window is a tank of water, and the level marks the 16 min 58 s left",
     },
     credito: {
-      pt: "Captura de tela do Enki no macOS · repositório do projeto",
-      en: "Enki screenshot on macOS · project repository",
+      pt: "Captura de tela do Enki 1.1 no macOS, com dados de exemplo · repositório do projeto",
+      en: "Enki 1.1 screenshot on macOS, with sample data (in Portuguese) · project repository",
     },
   },
   fieldflow: {
