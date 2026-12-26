@@ -529,8 +529,11 @@ function Abertura({
                 />
               </a>
             ))}
+            {/* Em tela estreita o aviso cairia sobre a imagem; a ficha o repete */}
             {projeto.links.privado && (
-              <span className="text-sm font-medium">
+              <span
+                className={`text-sm font-medium ${links.length > 0 ? "hidden lg:inline" : ""}`}
+              >
                 {t.caso.links.privado}
               </span>
             )}

@@ -37,7 +37,7 @@ export const perfilEn: Perfil = {
     papel: "Full-stack Development Intern, Java and Angular · remote",
     periodo: "Aug 2026 – Aug 2027",
     resumo30s:
-      "Working on the back end and front end of the company’s live systems, in Java and Angular: I documented Portal Useligas and now unify login and permissions across separate portals.",
+      "Working on the back end and front end of the company’s live systems, with Spring Boot and Angular: I documented Portal Useligas and now unify login and permissions across separate portals.",
     detalhe3min:
       "Day-to-day work inside an active legacy codebase (JSF, PrimeFaces, Hibernate, Tomcat), untangling workflows spread across separate portals and aligning access rules without disrupting existing operators.",
     notaLossless:
@@ -47,7 +47,7 @@ export const perfilEn: Perfil = {
       "Unified login & permissions across portals",
       "Production Java web maintenance and features",
     ],
-    stack: ["Java", "Angular", "TypeScript", "JSF", "PrimeFaces", "Hibernate", "Tomcat"],
+    stack: ["Java", "Spring Boot", "Angular", "TypeScript", "JSF", "PrimeFaces", "Hibernate", "Tomcat"],
   },
 
   sobreTitulo: "I’d rather measure right than polish a vanity metric.",
@@ -163,7 +163,7 @@ export const perfilEn: Perfil = {
         escala: "1 m",
         titulo: "Unifying login & permissions at Business Tec",
         detalhe:
-          "Consolidating authentication and role access across Portal Useligas and scheduling portals in Java web (JSF, PrimeFaces, Hibernate, Tomcat), following the Useligas documentation pass.",
+          "Building, with Spring Boot on the backend and Angular on the front end, the application that unifies login and permissions across Portal Useligas and the scheduling portals, following the Useligas documentation pass.",
       },
       {
         frente: "Research · 6th term",

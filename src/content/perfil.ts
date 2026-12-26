@@ -110,7 +110,7 @@ export const perfil: Perfil = {
     papel: "Estagiário de desenvolvimento full stack, Java e Angular · remoto",
     periodo: "ago/2026 – ago/2027",
     resumo30s:
-      "Atuo no backend e no front dos sistemas da empresa, em Java e Angular: escrevi a documentação do Portal Useligas e hoje unifico o login e as permissões entre diferentes portais.",
+      "Atuo no backend e no front dos sistemas da empresa, com Spring Boot e Angular: escrevi a documentação do Portal Useligas e hoje unifico o login e as permissões entre diferentes portais.",
     detalhe3min:
       "Rotina de engenharia dentro de base legada real (JSF, PrimeFaces, Hibernate e Tomcat), mapeando fluxos que antes viviam espalhados entre portais e alinhando regras de acesso sem interromper quem já usa o sistema.",
     notaLossless:
@@ -120,7 +120,7 @@ export const perfil: Perfil = {
       "Unificação de login e permissões entre portais",
       "Manutenção e evolução Java web em produção",
     ],
-    stack: ["Java", "Angular", "TypeScript", "JSF", "PrimeFaces", "Hibernate", "Tomcat"],
+    stack: ["Java", "Spring Boot", "Angular", "TypeScript", "JSF", "PrimeFaces", "Hibernate", "Tomcat"],
   },
 
   sobreTitulo: "Prefiro medir certo a mostrar um número bonito.",
@@ -236,7 +236,7 @@ export const perfil: Perfil = {
         escala: "1 m",
         titulo: "Unificação de login e permissões na Business Tec",
         detalhe:
-          "Consolidando autenticação e controle de acesso entre o Portal Useligas e os portais de programação em Java web (JSF, PrimeFaces, Hibernate, Tomcat), depois de fechar a documentação do Useligas.",
+          "Desenvolvendo, com Spring Boot no backend e Angular no front, a aplicação que unifica login e permissões do Portal Useligas e dos portais de programação, depois de fechar a documentação do Useligas.",
       },
       {
         frente: "Pesquisa · 6º período",
